@@ -16,7 +16,9 @@
       --bg: #0b1120;
       --surface: #131c31;
       --surface-2: #1b2742;
+      --surface-3: #223154;
       --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
       --text: #f1f5f9;
       --muted: #94a3b8;
       --green: #10b981;
@@ -26,6 +28,7 @@
       --indigo: #818cf8;
       --violet: #a855f7;
       --radius: 16px;
+      --radius-sm: 11px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -33,41 +36,51 @@
       background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
       font-size: 15px; line-height: 1.45;
-      overflow-x: hidden;
+      overflow-x: hidden; max-width: 100vw;
     }
     .hidden { display: none !important; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 14px 14px 56px; }
-    /* Sticky top bar */
-    .topbar {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(11, 17, 32, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+    .up { color: #34d399; }
+    .dn { color: #fb7185; }
+    .flat { color: #94a3b8; }
+
+    /* ===== Unified Sticky Header Chrome (Topbar + 4 Tabs + Job Banner) ===== */
+    .sticky-chrome {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
     }
+    .topbar { padding: 8px 14px; }
     .topbar-inner {
       max-width: 1080px; margin: 0 auto;
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .brand-title { font-weight: 800; font-size: 15.5px; letter-spacing: -0.02em; }
-    .live-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35);
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .brand-title {
+      font-weight: 800; font-size: 14.5px; letter-spacing: -0.02em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px;
     }
-    .live-pill.stale { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border-color: rgba(245, 158, 11, 0.35); }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: pulse 1.6s infinite; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.34);
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .live-pill.stale { background: rgba(245, 158, 11, 0.14); color: #fbbf24; border-color: rgba(245, 158, 11, 0.34); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse 1.6s infinite; flex-shrink: 0; }
     @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.82)} }
+    @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    @keyframes pendingPulse { 0%,100%{box-shadow:0 0 0 0 rgba(56,189,248,0.38)} 50%{box-shadow:0 0 0 5px rgba(56,189,248,0.08)} }
+
     .board-switcher {
-      display: inline-flex; align-items: center; gap: 4px;
-      background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
-      border-radius: 12px; padding: 3px;
+      display: inline-flex; align-items: center; gap: 3px;
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border);
+      border-radius: 11px; padding: 3px;
     }
     .board-tab {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 6px 11px; border-radius: 9px;
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 10px; border-radius: 8px;
       font-size: 12px; font-weight: 800; text-decoration: none;
       color: var(--muted); border: 1px solid transparent;
       transition: all 0.15s ease; white-space: nowrap;
@@ -81,22 +94,33 @@
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.26), rgba(168, 85, 247, 0.20));
       color: #fcd34d; border-color: rgba(245, 158, 11, 0.48);
     }
-    .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .ticker-mini { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .ticker-mini b { color: var(--text); }
+
+    .top-right { display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; }
+    .ticker-mini {
+      font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
+      white-space: nowrap; padding: 4px 9px; border-radius: 9px;
+      background: rgba(19, 28, 49, 0.72); border: 1px solid var(--border);
+    }
+    .ticker-mini b { color: var(--text); font-weight: 700; }
+
+    /* Buttons */
     .btn {
       background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      padding: 7px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-      transition: all 0.15s ease; white-space: nowrap;
+      padding: 6px 11px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      transition: all 0.15s ease; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
     }
-    .btn:active { transform: scale(0.97); }
+    .btn:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface-3); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
     .btn.active { background: rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; }
+    .btn-icon { width: 34px; height: 34px; padding: 0; justify-content: center; font-size: 15px; }
+    .btn-icon.spinning { animation: spin 0.8s linear infinite; }
     .btn-ctrl-lock.unlocked {
-      background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.48); color: #6ee7b7;
     }
     .btn-primary {
       background: linear-gradient(135deg, #2563eb, #0284c7); color: #fff; border: 1px solid rgba(56, 189, 248, 0.45);
     }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
     .btn-emerald {
       background: rgba(16, 185, 129, 0.20); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45);
     }
@@ -111,41 +135,174 @@
     }
     .btn:disabled { opacity: 0.42; cursor: not-allowed; }
 
-    /* Control Console Bar (only visible when unlocked) */
-    .ctrl-bar {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(15, 23, 42, 0.96));
-      border: 1px solid rgba(16, 185, 129, 0.36);
-      border-radius: var(--radius);
-      padding: 10px 14px;
-      margin-bottom: 10px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    .btn-sm {
+      background: var(--surface-2); color: #cbd5e1; border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+      transition: all 0.14s ease; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;
     }
-    .ctrl-bar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .ctrl-bar-title { font-size: 13px; font-weight: 800; color: #6ee7b7; }
-    .ctrl-bar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .btn-sm:hover:not(:disabled) { border-color: var(--border-strong); color: #fff; }
+    .btn-sm:active:not(:disabled) { transform: scale(0.97); }
+    .btn-sm.active { background: rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; }
+    .btn-sm.danger { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.44); color: #fda4af; }
+    .btn-sm.emerald { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+    .btn-sm.amber { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.44); color: #fcd34d; }
+    .btn-sm.violet { background: rgba(168, 85, 247, 0.16); border-color: rgba(168, 85, 247, 0.45); color: #d8b4fe; }
+    .btn-sm:disabled { opacity: 0.42; cursor: not-allowed; }
 
-    /* Live GitHub Actions Job Status Banner */
-    .job-banner {
-      border-radius: 14px; padding: 11px 14px; margin-bottom: 10px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.42);
-      font-size: 13px; font-weight: 700; color: #e0f2fe;
+    /* ===== 4 Main Navigation Tabs ===== */
+    .main-tabs-bar {
+      border-top: 1px solid rgba(148, 163, 184, 0.10);
+      padding: 0 14px;
     }
-    .job-banner.success { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.48); color: #d1fae5; }
+    .main-tabs-inner {
+      max-width: 1080px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      padding: 6px 0;
+    }
+    .main-tab {
+      min-height: 42px; padding: 8px 10px;
+      border-radius: 11px; border: 1px solid transparent;
+      background: transparent; color: var(--muted);
+      font-size: 13.5px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.16s ease; white-space: nowrap; position: relative;
+    }
+    .main-tab:hover { color: var(--text); background: rgba(148, 163, 184, 0.08); }
+    .main-tab.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.40);
+      color: #e0f2fe;
+      box-shadow: inset 0 -2px 0 #38bdf8;
+    }
+    .tab-badge {
+      font-size: 11px; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18); color: #cbd5e1; font-variant-numeric: tabular-nums;
+    }
+    .main-tab.active .tab-badge { background: rgba(56, 189, 248, 0.24); color: #7dd3fc; }
+    .tab-badge.has-draft { background: rgba(245, 158, 11, 0.28); color: #fde68a; }
+
+    /* Sticky Live GitHub Actions Job Status Banner (inside sticky-chrome) */
+    .job-banner-wrap { padding: 0 14px 8px; }
+    .job-banner {
+      max-width: 1080px; margin: 0 auto;
+      border-radius: 11px; padding: 9px 13px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: rgba(56, 189, 248, 0.13); border: 1px solid rgba(56, 189, 248, 0.42);
+      font-size: 12.5px; font-weight: 700; color: #e0f2fe;
+    }
+    .job-banner.success { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.48); color: #d1fae5; }
     .job-banner.error { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.48); color: #ffe4e6; }
     .job-banner a { color: #7dd3fc; text-decoration: underline; font-size: 12px; }
 
-    /* 1:1 Duel Comparison Section */
+    /* Main Container */
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 14px 14px 72px; }
+    .tab-pane { animation: fadeIn 0.18s ease; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(3px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ===== 1-Line Market Status Strip (Portfolio Tab Top) ===== */
+    .market-strip {
+      width: 100%; text-align: left; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; margin-bottom: 12px;
+      border-radius: 13px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .market-strip:hover { border-color: var(--border-strong); background: var(--surface-2); }
+    .market-strip.BEAR { border-left: 4px solid var(--red); background: linear-gradient(90deg, rgba(244,63,94,0.12), var(--surface) 45%); }
+    .market-strip.SIDEWAYS { border-left: 4px solid var(--amber); background: linear-gradient(90deg, rgba(245,158,11,0.12), var(--surface) 45%); }
+    .market-strip.BULL { border-left: 4px solid var(--green); background: linear-gradient(90deg, rgba(16,185,129,0.12), var(--surface) 45%); }
+    .strip-text {
+      font-size: 13px; font-weight: 700; color: #e2e8f0;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      font-variant-numeric: tabular-nums;
+    }
+    .strip-cta {
+      flex-shrink: 0; font-size: 12px; font-weight: 800; color: #7dd3fc;
+      padding: 3px 9px; border-radius: 8px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.30);
+    }
+
+    /* Section Header */
+    .sec-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      margin: 18px 2px 10px;
+    }
+    .sec-head.first { margin-top: 2px; }
+    .sec-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; color: #e2e8f0; }
+    .sec-sub { font-size: 12px; color: var(--muted); }
+
+    /* Cards & Badges */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 15px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .badge.red { background: rgba(244,63,94,0.18); color: #fda4af; }
+    .badge.amber { background: rgba(245,158,11,0.18); color: #fcd34d; }
+    .badge.green { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+    .badge.blue { background: rgba(56,189,248,0.18); color: #7dd3fc; }
+    .badge.violet { background: rgba(168,85,247,0.20); color: #e9d5ff; }
+    .badge.slate { background: rgba(148,163,184,0.16); color: #cbd5e1; }
+
+    /* Optimistic Pending Pill */
+    .pending-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      background: rgba(56, 189, 248, 0.18); color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.48);
+      animation: pendingPulse 1.5s infinite;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .slot-card.is-pending {
+      border-color: rgba(56, 189, 248, 0.65) !important;
+      animation: pendingPulse 1.8s infinite;
+    }
+
+    /* ===== Simplified Equity Chart Card ===== */
+    .chart-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 13px 15px;
+    }
+    .chart-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .chart-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .unit-seg {
+      display: inline-flex; background: rgba(11, 17, 32, 0.85);
+      border: 1px solid var(--border); border-radius: 9px; padding: 2px;
+    }
+    .unit-btn {
+      padding: 4px 10px; border-radius: 7px; border: none; background: transparent;
+      color: var(--muted); font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .unit-btn.active { background: rgba(56, 189, 248, 0.20); color: #7dd3fc; }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .leg-btn {
+      display: inline-flex; align-items: center; gap: 5px; font-weight: 700;
+      padding: 4px 9px; border-radius: 999px; cursor: pointer;
+      background: var(--surface-2); color: var(--text); border: 1px solid rgba(148,163,184,0.24);
+      font-size: 11.5px; font-variant-numeric: tabular-nums; transition: opacity 0.16s ease, transform 0.12s ease;
+    }
+    .leg-btn:active { transform: scale(0.96); }
+    .leg-btn.off { opacity: 0.34; background: rgba(15, 23, 42, 0.5); text-decoration: line-through; }
+    .leg-dot { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
+    .chart-svg-wrap { width: 100%; overflow: hidden; }
+    svg.eq-svg { width: 100%; height: 220px; display: block; }
+
+    /* ===== 1:1 Duel Comparison Card ===== */
     .duel-card {
       background: linear-gradient(180deg, rgba(30, 41, 59, 0.96), var(--surface));
       border: 1px solid rgba(168, 85, 247, 0.44);
-      border-radius: var(--radius); padding: 15px 16px; margin-top: 12px;
+      border-radius: var(--radius); padding: 14px 16px; margin-top: 12px;
       display: flex; flex-direction: column; gap: 12px;
     }
     .duel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .duel-selectors {
-      display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center;
-    }
+    .duel-selectors { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
     @media (max-width: 600px) { .duel-selectors { grid-template-columns: 1fr; } }
     .sel-input, .txt-input {
       width: 100%; background: rgba(11, 17, 32, 0.85); color: var(--text);
@@ -153,6 +310,7 @@
       padding: 8px 11px; font-size: 13.5px; font-weight: 600; outline: none;
     }
     .sel-input:focus, .txt-input:focus { border-color: #38bdf8; }
+    .sel-compact { width: auto; min-width: 138px; padding: 5px 9px; font-size: 12px; border-radius: 8px; }
     .duel-kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
     @media (max-width: 820px) { .duel-kpis { grid-template-columns: repeat(2, 1fr); } }
     .duel-kpi {
@@ -179,174 +337,203 @@
     }
     .duel-spec-table tr.diff-row td { color: #fef3c7; font-weight: 600; }
 
-    /* Collapsible Paused Slots Bar */
-    .paused-bar {
-      background: rgba(15, 23, 42, 0.72); border: 1px dashed rgba(148, 163, 184, 0.30);
-      border-radius: 14px; padding: 10px 14px; margin-top: 10px;
+    /* ===== Active Strategy Cards Grid ===== */
+    .slots-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    @media (max-width: 680px) { .slots-grid { grid-template-columns: 1fr; } }
+    .slot-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-top-width: 3px;
+      border-radius: var(--radius); padding: 14px 15px;
+      display: flex; flex-direction: column; gap: 10px;
+      cursor: pointer; transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease, background 0.16s ease;
     }
-    .paused-bar-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer;
-      user-select: none;
-    }
-    .paused-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px;
-    }
-    @media (max-width: 680px) { .paused-grid { grid-template-columns: 1fr; } }
-    .paused-chip {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    }
+    .slot-card:hover { background: #162138; border-color: var(--border-strong); }
+    .slot-card:active { transform: scale(0.992); }
+    .slot-card.featured-m4 { background: linear-gradient(155deg, rgba(16, 185, 129, 0.08), var(--surface) 58%); }
+    .slot-card.featured-m5 { background: linear-gradient(155deg, rgba(236, 72, 153, 0.08), var(--surface) 58%); }
+    .slot-card.featured-m6 { background: linear-gradient(155deg, rgba(6, 182, 212, 0.09), var(--surface) 58%); }
+    .slot-card.featured-m7 { background: linear-gradient(155deg, rgba(168, 85, 247, 0.11), var(--surface) 58%); }
+    .slot-card.custom-slot { background: linear-gradient(155deg, rgba(56, 189, 248, 0.08), var(--surface) 58%); }
+    .slot-card.selected { box-shadow: 0 0 0 2px #38bdf8; }
 
-    .sec-head {
-      display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      margin: 22px 2px 10px;
+    .slot-head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .slot-title-wrap { min-width: 0; }
+    .slot-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .slot-role { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .slot-quick-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .slot-gear-btn {
+      width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: #cbd5e1; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 14px;
     }
-    .sec-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; color: #e2e8f0; }
-    .sec-sub { font-size: 12px; color: var(--muted); }
+    .slot-gear-btn:hover { border-color: #38bdf8; color: #fff; }
 
-    /* Mode Hero Banner */
-    .mode-banner {
-      border-radius: var(--radius); padding: 16px 18px;
-      border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-      margin-top: 6px;
-    }
-    .mode-banner.BEAR { background: linear-gradient(135deg, rgba(244,63,94,0.16), rgba(19,28,49,0.95)); border-color: rgba(244,63,94,0.38); }
-    .mode-banner.SIDEWAYS { background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(19,28,49,0.95)); border-color: rgba(245,158,11,0.38); }
-    .mode-banner.BULL { background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(19,28,49,0.95)); border-color: rgba(16,185,129,0.38); }
-    .mode-main { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
-    .mode-desc { font-size: 13px; color: #cbd5e1; margin-top: 3px; }
-    .k5-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pill {
-      padding: 5px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
-      background: rgba(15, 23, 42, 0.72); border: 1px solid var(--border);
+    .slot-metrics-row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap;
       font-variant-numeric: tabular-nums;
     }
-    .pill.gold { border-color: rgba(245,158,11,0.45); color: #fcd34d; }
-    .pill.emerald { border-color: rgba(16,185,129,0.45); color: #6ee7b7; }
-    .pill.cyan { border-color: rgba(6,182,212,0.48); color: #67e8f9; }
-    .pill.violet { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.38); }
+    .slot-eq-val { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+    .slot-pnl { font-size: 13px; font-weight: 800; }
 
-    /* Macro 3 Alarms Grid */
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
-    @media (max-width: 760px) { .grid-3 { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 14px 15px;
+    .bar-wrap { display: flex; flex-direction: column; gap: 4px; }
+    .bar-labels {
+      display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted);
+      font-variant-numeric: tabular-nums; gap: 6px; flex-wrap: wrap;
     }
-    .alarm-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-    .alarm-label { font-size: 12px; font-weight: 700; color: var(--muted); }
-    .badge {
-      padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;
-    }
-    .badge.red { background: rgba(244,63,94,0.18); color: #fda4af; }
-    .badge.amber { background: rgba(245,158,11,0.18); color: #fcd34d; }
-    .badge.green { background: rgba(16,185,129,0.18); color: #6ee7b7; }
-    .badge.violet { background: rgba(168,85,247,0.20); color: #e9d5ff; }
-    .badge.slate { background: rgba(148,163,184,0.16); color: #cbd5e1; }
-    .alarm-status { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
-    .metrics-line { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .metrics-line b { color: #e2e8f0; }
+    .bar-labels b { color: #e2e8f0; }
+    .bar-track { height: 6px; border-radius: 999px; background: rgba(148,163,184,0.16); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
 
-    /* Equity Chart Card */
-    .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 15px; }
-    .chart-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-    .chart-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .btn-sm {
-      background: var(--surface-2); color: #cbd5e1; border: 1px solid var(--border);
-      padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    .holdings-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .hold-chip {
+      font-size: 11.5px; padding: 3px 8px; border-radius: 8px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
     }
-    .btn-sm:active { transform: scale(0.97); }
-    .btn-sm.active { background: rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; }
-    .btn-sm.danger { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.44); color: #fda4af; }
-    .btn-sm.emerald { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
-    .btn-sm.amber { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.44); color: #fcd34d; }
-    .legend { display: flex; flex-wrap: wrap; gap: 6px 8px; font-size: 12px; }
-    .leg-btn {
-      display: inline-flex; align-items: center; gap: 6px; font-weight: 700;
-      padding: 5px 10px; border-radius: 999px; cursor: pointer;
-      background: var(--surface-2); color: var(--text); border: 1px solid rgba(148,163,184,0.28);
-      font-size: 12px; font-variant-numeric: tabular-nums; transition: opacity 0.18s ease, transform 0.12s ease;
-    }
-    .leg-btn:active { transform: scale(0.96); }
-    .leg-btn.off { opacity: 0.36; background: rgba(15, 23, 42, 0.5); text-decoration: line-through; }
-    .leg-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
-    .chart-hint { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
-    .chart-svg-wrap { width: 100%; overflow: hidden; }
-    svg.eq-svg { width: 100%; height: 225px; display: block; }
 
-    /* Strategy Inspector Detail Panel */
-    .inspector-card {
-      background: linear-gradient(180deg, rgba(30,41,59,0.92), var(--surface));
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      border-radius: var(--radius); padding: 15px 16px; margin-top: 12px;
-      display: flex; flex-direction: column; gap: 12px;
+    /* Paused 1-line hint on Portfolio tab */
+    .paused-hint {
+      margin-top: 12px; padding: 11px 14px; border-radius: 13px;
+      background: rgba(15, 23, 42, 0.72); border: 1px dashed rgba(148, 163, 184, 0.30);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      font-size: 13px; color: #cbd5e1;
     }
-    .insp-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-    .insp-tab {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 7px 12px; border-radius: 10px; cursor: pointer;
-      background: var(--surface-2); color: #cbd5e1; border: 1px solid var(--border);
-      font-size: 13px; font-weight: 700; transition: all 0.15s ease;
+
+    /* ===== Real iOS/Tablet Toggle Switch ===== */
+    .toggle-switch {
+      position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; cursor: pointer;
     }
-    .insp-tab.active {
-      color: #fff; background: rgba(56, 189, 248, 0.16);
-      box-shadow: 0 0 0 1px currentColor inset;
+    .toggle-switch.sm { width: 38px; height: 21px; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .toggle-slider {
+      position: absolute; inset: 0; border-radius: 999px;
+      background: rgba(100, 116, 139, 0.45); border: 1px solid rgba(148, 163, 184, 0.28);
+      transition: background 0.18s ease, border-color 0.18s ease;
     }
-    .insp-head {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
-      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    .toggle-slider::before {
+      content: ""; position: absolute; left: 2px; top: 2px;
+      width: 18px; height: 18px; border-radius: 50%; background: #f8fafc;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .insp-actions-wrap { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
-    .insp-btn-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-    .insp-kpis {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    .toggle-switch.sm .toggle-slider::before { width: 15px; height: 15px; }
+    .toggle-switch input:checked + .toggle-slider {
+      background: rgba(16, 185, 129, 0.85); border-color: rgba(52, 211, 153, 0.7);
     }
-    @media (max-width: 720px) { .insp-kpis { grid-template-columns: repeat(2, 1fr); } }
+    .toggle-switch input:checked + .toggle-slider::before { transform: translateX(20px); }
+    .toggle-switch.sm input:checked + .toggle-slider::before { transform: translateX(17px); }
+    .toggle-switch.staged input:checked + .toggle-slider { background: rgba(56, 189, 248, 0.85); border-color: #7dd3fc; }
+    .toggle-switch.staged input:not(:checked) + .toggle-slider { background: rgba(245, 158, 11, 0.55); border-color: #fcd34d; }
+    .toggle-switch input:disabled + .toggle-slider { opacity: 0.52; cursor: not-allowed; }
+
+    /* ===== Slide-Over Detail Panel (Right Drawer on Tablet/PC · Bottom Sheet on Mobile) ===== */
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 70;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .slot-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 75;
+      width: min(560px, 92vw);
+      background: #0f172a; border-left: 1px solid var(--border-strong);
+      box-shadow: -18px 0 50px rgba(0, 0, 0, 0.65);
+      display: flex; flex-direction: column;
+      transform: translateX(102%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slot-drawer.open { transform: translateX(0); }
+    @media (max-width: 680px) {
+      .slot-drawer {
+        top: auto; left: 0; right: 0; bottom: 0;
+        width: 100%; max-height: 88vh;
+        border-left: none; border-top: 1px solid var(--border-strong);
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.7);
+        transform: translateY(102%);
+      }
+      .slot-drawer.open { transform: translateY(0); }
+    }
+    .drawer-handle {
+      display: none; width: 42px; height: 4px; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.36); margin: 8px auto 2px;
+    }
+    @media (max-width: 680px) { .drawer-handle { display: block; } }
+    .drawer-head {
+      padding: 14px 18px 12px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    }
+    .drawer-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .drawer-title { font-size: 17px; font-weight: 800; }
+    .drawer-sub-eq {
+      margin-top: 4px; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .drawer-head-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .drawer-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      padding: 10px 18px; border-bottom: 1px solid var(--border);
+      background: rgba(19, 28, 49, 0.6);
+    }
+    .drawer-tab {
+      padding: 8px 8px; border-radius: 10px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-size: 13px; font-weight: 800; cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .drawer-tab.active {
+      background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.44); color: #e0f2fe;
+    }
+    .drawer-body {
+      flex: 1; overflow-y: auto; padding: 16px 18px 28px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+
+    /* Drawer Internal Components */
+    .insp-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .insp-kpi {
-      background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px 11px; font-variant-numeric: tabular-nums;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 11px; padding: 10px 12px; font-variant-numeric: tabular-nums;
     }
-    .insp-kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .insp-kpi-val { font-size: 15.5px; font-weight: 800; margin-top: 3px; word-break: keep-all; }
+    .insp-kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .insp-kpi-val { font-size: 16px; font-weight: 800; margin-top: 3px; word-break: keep-all; }
     .insp-kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .alloc-bar {
-      display: flex; width: 100%; height: 14px; border-radius: 999px; overflow: hidden;
+      display: flex; width: 100%; height: 13px; border-radius: 999px; overflow: hidden;
       background: rgba(148,163,184,0.14); gap: 2px;
     }
     .alloc-seg { height: 100%; transition: width 0.3s ease; min-width: 3px; }
     .alloc-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: #cbd5e1; font-variant-numeric: tabular-nums; }
-    .alloc-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .alloc-table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
     .alloc-table th {
       text-align: left; font-size: 11px; color: var(--muted); font-weight: 700;
-      padding: 6px 6px; border-bottom: 1px solid var(--border);
+      padding: 6px 5px; border-bottom: 1px solid var(--border);
     }
     .alloc-table th.r, .alloc-table td.r { text-align: right; }
-    .alloc-table td { padding: 8px 6px; border-bottom: 1px solid rgba(148,163,184,0.10); }
+    .alloc-table td { padding: 8px 5px; border-bottom: 1px solid rgba(148,163,184,0.10); }
     .alloc-table tr:last-child td { border-bottom: none; }
 
-    /* Algorithm Spec Table inside Inspector */
+    /* Algorithm Spec Table */
     .algo-spec-box {
       background: rgba(11, 17, 32, 0.58);
       border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 12px;
-      padding: 12px 13px;
+      border-radius: 12px; padding: 12px 13px;
       display: flex; flex-direction: column; gap: 9px;
     }
-    .algo-spec-head {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-    }
+    .algo-spec-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .algo-spec-title { font-size: 13px; font-weight: 800; color: #e2e8f0; }
     .algo-diff-pill {
       font-size: 12px; font-weight: 700; color: #e2e8f0;
       background: rgba(56, 189, 248, 0.11); border: 1px solid rgba(56, 189, 248, 0.30);
-      border-radius: 9px; padding: 6px 10px; line-height: 1.45;
+      border-radius: 9px; padding: 7px 10px; line-height: 1.45;
     }
     .algo-spec-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     .algo-spec-table tr { border-bottom: 1px solid rgba(148, 163, 184, 0.10); }
     .algo-spec-table tr:last-child { border-bottom: none; }
-    .algo-spec-table td { padding: 7px 6px; vertical-align: top; }
-    .algo-spec-table td.spec-cat { width: 148px; white-space: nowrap; }
+    .algo-spec-table td { padding: 8px 6px; vertical-align: top; }
+    .algo-spec-table td.spec-cat { width: 132px; white-space: nowrap; }
     .spec-cat-badge {
       display: inline-block; padding: 3px 8px; border-radius: 7px;
       font-size: 11px; font-weight: 800;
@@ -357,56 +544,55 @@
     }
     .spec-val { color: #cbd5e1; line-height: 1.45; word-break: keep-all; }
     .spec-val.hi { color: #f8fafc; font-weight: 700; }
-    @media (max-width: 560px) {
-      .algo-spec-table td.spec-cat { width: 118px; }
-      .spec-cat-badge { font-size: 10.5px; padding: 2px 6px; }
-      .algo-spec-table { font-size: 12px; }
+
+    /* Drawer Control Cards */
+    .ctrl-action-list { display: flex; flex-direction: column; gap: 9px; }
+    .ctrl-action-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
+      padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .ctrl-action-card.danger-item { border-color: rgba(244, 63, 94, 0.30); background: rgba(244, 63, 94, 0.05); }
+    .ctrl-action-info b { display: block; font-size: 13.5px; }
+    .ctrl-action-info span { font-size: 11.5px; color: var(--muted); }
+    .locked-prompt-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.10), rgba(19, 28, 49, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.34); border-radius: 14px;
+      padding: 18px 16px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
     }
 
-    /* Slot Cards */
-    .slots-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
-    @media (max-width: 680px) { .slots-grid { grid-template-columns: 1fr; } }
-    .slot-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 14px 15px;
-      display: flex; flex-direction: column; gap: 10px;
-      cursor: pointer; transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+    /* ===== Tab 2: Market & Radar ===== */
+    .mode-banner {
+      border-radius: var(--radius); padding: 15px 17px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .slot-card:active { transform: scale(0.99); }
-    .slot-card.featured-m4 {
-      border-color: rgba(245, 158, 11, 0.56);
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.10), rgba(16, 185, 129, 0.09) 55%, var(--surface));
-    }
-    .slot-card.featured-m5 { border-color: rgba(236, 72, 153, 0.52); background: linear-gradient(180deg, rgba(236,72,153,0.08), var(--surface)); }
-    .slot-card.featured-m6 { border-color: rgba(6, 182, 212, 0.55); background: linear-gradient(180deg, rgba(6,182,212,0.09), var(--surface)); }
-    .slot-card.featured-m7 { border-color: rgba(168, 85, 247, 0.62); background: linear-gradient(180deg, rgba(168,85,247,0.11), var(--surface)); }
-    .slot-card.custom-slot { border-color: rgba(56, 189, 248, 0.42); background: linear-gradient(180deg, rgba(56,189,248,0.07), var(--surface)); }
-    .slot-card.selected { box-shadow: 0 0 0 2px #38bdf8; border-color: #38bdf8; }
-    .slot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .slot-title { font-size: 15px; font-weight: 800; }
-    .slot-role { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .slot-eq { text-align: right; font-variant-numeric: tabular-nums; }
-    .slot-eq-val { font-size: 17.5px; font-weight: 800; word-break: keep-all; }
-    .slot-pnl { font-size: 13px; font-weight: 700; }
-    .up { color: #34d399; }
-    .dn { color: #fb7185; }
-    .flat { color: #94a3b8; }
-
-    .bar-wrap { display: flex; flex-direction: column; gap: 4px; }
-    .bar-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; gap: 6px; flex-wrap: wrap; }
-    .bar-track { height: 7px; border-radius: 999px; background: rgba(148,163,184,0.16); overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
-
-    .holdings-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
-    .hold-chip {
-      font-size: 12px; padding: 4px 8px; border-radius: 8px;
-      background: var(--surface-2); border: 1px solid var(--border);
+    .mode-banner.BEAR { background: linear-gradient(135deg, rgba(244,63,94,0.16), rgba(19,28,49,0.95)); border-color: rgba(244,63,94,0.38); }
+    .mode-banner.SIDEWAYS { background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(19,28,49,0.95)); border-color: rgba(245,158,11,0.38); }
+    .mode-banner.BULL { background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(19,28,49,0.95)); border-color: rgba(16,185,129,0.38); }
+    .mode-main { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+    .mode-desc { font-size: 13px; color: #cbd5e1; margin-top: 3px; }
+    .k5-pills { display: flex; gap: 7px; flex-wrap: wrap; }
+    .pill {
+      padding: 5px 10px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      background: rgba(15, 23, 42, 0.72); border: 1px solid var(--border);
       font-variant-numeric: tabular-nums;
     }
+    .pill.gold { border-color: rgba(245,158,11,0.45); color: #fcd34d; }
+    .pill.emerald { border-color: rgba(16,185,129,0.45); color: #6ee7b7; }
+    .pill.cyan { border-color: rgba(6,182,212,0.48); color: #67e8f9; }
+    .pill.violet { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border-color: rgba(168, 85, 247, 0.38); }
 
-    /* Layer 3: Core + Radar + Orders */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+    @media (max-width: 760px) { .grid-3 { grid-template-columns: 1fr; } }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+    .alarm-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .alarm-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .alarm-status { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .metrics-line { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .metrics-line b { color: #e2e8f0; }
+
     .list-row {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       padding: 10px 0; border-bottom: 1px solid var(--border);
@@ -420,13 +606,100 @@
     .w-chip { font-size: 11px; padding: 2px 6px; border-radius: 6px; background: rgba(148,163,184,0.12); color: #cbd5e1; }
     .w-chip.on { background: rgba(56,189,248,0.18); color: #7dd3fc; font-weight: 700; }
 
-    /* Layer 4 scorecard */
+    /* ===== Tab 3: Scorecard ===== */
     .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     @media (max-width: 560px) { .score-grid { grid-template-columns: 1fr; } }
     .score-box { background: var(--surface-2); border-radius: 12px; padding: 11px 12px; }
     .score-val { font-size: 20px; font-weight: 800; margin: 2px 0; font-variant-numeric: tabular-nums; }
 
-    /* Modals */
+    /* ===== Tab 4: Strategy Management Switchboard + Danger Zone ===== */
+    .manage-top-bar {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), var(--surface));
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      border-radius: var(--radius); padding: 12px 15px; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .manage-locked-banner {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.10), var(--surface));
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .switchboard-list { display: flex; flex-direction: column; gap: 8px; }
+    .sb-row {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 13px; padding: 12px 14px;
+      display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 12px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .sb-row.staged {
+      border-color: rgba(245, 158, 11, 0.56);
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.08), var(--surface) 45%);
+    }
+    .sb-row.is-paused { opacity: 0.82; }
+    .sb-info { min-width: 0; }
+    .sb-title-line { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .sb-title { font-size: 14px; font-weight: 800; }
+    .sb-mods { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+    .mod-tag {
+      font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 6px;
+      background: rgba(148, 163, 184, 0.12); color: #cbd5e1;
+    }
+    .sb-metrics { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .sb-eq { font-size: 14px; font-weight: 800; }
+    .sb-ret { font-size: 12px; font-weight: 700; }
+    .sb-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    @media (max-width: 720px) {
+      .sb-row {
+        grid-template-columns: auto 1fr;
+        gap: 9px 11px;
+      }
+      .sb-metrics { text-align: left; grid-column: 2; }
+      .sb-actions { grid-column: 1 / -1; justify-content: flex-start; padding-top: 6px; border-top: 1px solid rgba(148,163,184,0.10); }
+    }
+
+    /* Sticky Batch Apply Bar */
+    .batch-apply-bar {
+      position: sticky; bottom: 14px; z-index: 35; margin-top: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.96), rgba(2, 132, 199, 0.96));
+      border: 1px solid rgba(110, 231, 183, 0.72);
+      border-radius: 15px; padding: 12px 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      color: #ffffff;
+    }
+    .batch-apply-text { font-size: 13.5px; font-weight: 800; }
+    .batch-apply-sub { font-size: 11.5px; color: #e0f2fe; font-weight: 600; margin-top: 2px; }
+    .batch-apply-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-white {
+      background: #ffffff; color: #0f172a; border: none;
+      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .btn-white:hover { filter: brightness(0.95); }
+    .btn-ghost-light {
+      background: rgba(15, 23, 42, 0.28); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 8px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Isolated Danger Zone Card */
+    .danger-zone {
+      margin-top: 22px; padding: 16px 17px; border-radius: var(--radius);
+      background: rgba(244, 63, 94, 0.05);
+      border: 1.5px dashed rgba(244, 63, 94, 0.45);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .danger-zone-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .danger-zone-title { font-size: 14.5px; font-weight: 800; color: #fda4af; }
+    .danger-zone-desc { font-size: 12px; color: #cbd5e1; }
+    .danger-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 640px) { .danger-grid { grid-template-columns: 1fr; } }
+    .danger-item-box {
+      background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(244, 63, 94, 0.28);
+      border-radius: 12px; padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+
+    /* ===== Modals ===== */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 90;
       background: rgba(2, 6, 23, 0.78);
@@ -444,11 +717,13 @@
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       padding-bottom: 10px; border-bottom: 1px solid var(--border);
     }
-    .modal-title { font-size: 16.5px; font-weight: 800; }
+    .modal-title { font-size: 16px; font-weight: 800; }
     .modal-close {
       background: transparent; color: var(--muted); border: 1px solid var(--border);
-      border-radius: 8px; width: 32px; height: 32px; cursor: pointer; font-size: 16px; font-weight: 700;
+      border-radius: 8px; width: 32px; height: 32px; cursor: pointer; font-size: 15px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
     }
+    .modal-close:hover { color: #fff; border-color: var(--border-strong); }
     .modal-tabs { display: flex; gap: 6px; background: rgba(15, 23, 42, 0.9); padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
     .modal-tab {
       flex: 1; padding: 8px 10px; border-radius: 9px; border: none; cursor: pointer;
@@ -501,212 +776,321 @@
     .toast.success { border-color: rgba(16, 185, 129, 0.6); color: #d1fae5; }
     .toast.error { border-color: rgba(244, 63, 94, 0.6); color: #ffe4e6; }
 
-    .foot { text-align: center; font-size: 12px; color: var(--muted); margin-top: 26px; line-height: 1.7; }
+    .foot { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 28px; line-height: 1.7; }
+
+    /* Mobile-specific refinements (390px) */
+    @media (max-width: 640px) {
+      .topbar { padding: 7px 10px; }
+      .brand-title { font-size: 13.5px; max-width: 170px; }
+      .ticker-mini { display: none; }
+      .main-tabs-bar { padding: 0 8px; }
+      .main-tabs-inner { gap: 4px; }
+      .main-tab { font-size: 12px; padding: 6px 4px; gap: 4px; }
+      .wrap { padding: 11px 10px 72px; }
+      .algo-spec-table td.spec-cat { width: 108px; }
+      .spec-cat-badge { font-size: 10.5px; padding: 2px 6px; }
+    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-title" id="brandTitle">업비트 모니터링 v2 · 5억 원 (2단계 시분할)</div>
-        <span id="livePill" class="live-pill stale"><span class="dot"></span><span id="liveText">연결 중...</span></span>
+  <div class="sticky-chrome">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-title" id="brandTitle">업비트 모니터링 v2 · 5억 원 (2단계 시분할)</div>
+          <span id="livePill" class="live-pill stale"><span class="dot"></span><span id="liveText">갱신</span></span>
+        </div>
+        <nav class="board-switcher" id="boardSwitcher" aria-label="운용 보드 전환"><a class="board-tab" href="../">💰 1,000만 원 보드</a><span class="board-tab active-500m">💎 5억 원</span></nav>
+        <div class="top-right">
+          <span class="ticker-mini">BTC <b id="topBtc">-</b> · ETH <b id="topEth">-</b></span>
+          <button class="btn btn-ctrl-lock" id="ctrlLockBtn" onclick="openAuthModal()">🔐 제어</button>
+          <button class="btn btn-icon" id="refreshBtn" onclick="manualRefresh()" title="새로고침" aria-label="새로고침">↻</button>
+        </div>
       </div>
-      <nav class="board-switcher" id="boardSwitcher" aria-label="운용 보드 전환"><a class="board-tab" href="../">💰 1,000만 원 보드</a><span class="board-tab active-500m">💎 5억 원</span></nav>
-      <div class="top-right">
-        <span class="ticker-mini">BTC <b id="topBtc">-</b> · ETH <b id="topEth">-</b></span>
-        <button class="btn" id="duelToggleBtn" onclick="toggleDuelSection()">⚔️ 1:1 비교</button>
-        <button class="btn btn-ctrl-lock" id="ctrlLockBtn" onclick="openAuthModal()">🔐 제어</button>
-        <button class="btn" id="refreshBtn" onclick="manualRefresh()">새로고침</button>
+    </header>
+
+    <nav class="main-tabs-bar" aria-label="메인 내비게이션">
+      <div class="main-tabs-inner">
+        <button class="main-tab active" id="navTab-portfolio" onclick="switchMainTab('portfolio')">📊 포트폴리오</button>
+        <button class="main-tab" id="navTab-market" onclick="switchMainTab('market')">📡 시장·레이더</button>
+        <button class="main-tab" id="navTab-activity" onclick="switchMainTab('activity')">📋 체결·채점</button>
+        <button class="main-tab" id="navTab-manage" onclick="switchMainTab('manage')">⚙️ 전략 관리 <span class="tab-badge" id="manageTabBadge">-</span></button>
+      </div>
+    </nav>
+
+    <div id="jobBannerWrap" class="job-banner-wrap hidden">
+      <div id="jobBanner" class="job-banner">
+        <div id="jobBannerText">🚀 명령 전송 중...</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a id="jobBannerLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden">실행 로그 ↗</a>
+          <button class="btn-sm" onclick="dismissJobBanner()">닫기</button>
+        </div>
       </div>
     </div>
-  </header>
+  </div>
 
   <main class="wrap">
-    <!-- Unlocked Control Console Bar (hidden by default for public read-only visitors) -->
-    <div id="ctrlConsoleBar" class="ctrl-bar hidden">
-      <div class="ctrl-bar-left">
-        <span class="ctrl-bar-title">🔓 제어 콘솔 ON</span>
-        <span class="badge slate" id="ctrlTransportBadge">GitHub Actions</span>
-      </div>
-      <div class="ctrl-bar-actions">
-        <button class="btn btn-primary" onclick="openModelModal('add')">➕ 모델 추가</button>
-        <button class="btn btn-emerald" onclick="confirmRunNow()">▶️ 즉시 실행 (Run Now)</button>
-        <button class="btn" onclick="toggleDuelSection(true)">⚔️ 1:1 비교</button>
-        <button class="btn btn-amber" onclick="openBoardDangerConfirm('reset_board')">🔄 보드 초기화</button>
-        <button class="btn btn-danger" onclick="openBoardDangerConfirm('panic_cash')">🛑 보드 긴급 현금화</button>
-      </div>
-    </div>
+    <!-- ==================== TAB 1: 포트폴리오 ==================== -->
+    <section id="pane-portfolio" class="tab-pane">
+      <!-- Compact 1-line Market Status Strip -->
+      <button type="button" id="marketStrip" class="market-strip SIDEWAYS" onclick="switchMainTab('market')">
+        <span class="strip-text" id="marketStripText">시장 상태 불러오는 중...</span>
+        <span class="strip-cta">시장 상세 ↗</span>
+      </button>
 
-    <!-- Live GitHub Actions Job Status Banner -->
-    <div id="jobBanner" class="job-banner hidden">
-      <div id="jobBannerText">🚀 명령 전송 중...</div>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <a id="jobBannerLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden">실행 로그 ↗</a>
-        <button class="btn-sm" onclick="dismissJobBanner()">닫기</button>
+      <!-- Simplified Equity Chart Card -->
+      <div class="chart-card">
+        <div class="chart-top">
+          <div class="chart-controls">
+            <button class="btn-sm active" id="btnPresetAll" onclick="applyChartPreset('all')">6군 전체</button>
+            <button class="btn-sm" id="btnPresetTop" title="핵심(M4·M5·M6·M7)" onclick="applyChartPreset('top')">핵심</button>
+            <button class="btn-sm" id="btnPresetDuel" onclick="applyChartPreset('duel')">M6 vs M7</button>
+            <button class="btn-sm violet" id="duelToggleBtn" onclick="toggleDuelSection()">⚔️ 1:1 비교</button>
+          </div>
+          <div class="unit-seg" role="group" aria-label="차트 단위">
+            <button class="unit-btn active" id="btnPct" onclick="setChartMode('pct')">%</button>
+            <button class="unit-btn" id="btnKrw" onclick="setChartMode('krw')">만원</button>
+          </div>
+        </div>
+        <div class="legend" id="chartLegend"></div>
+        <div class="chart-svg-wrap" id="chartWrap"></div>
       </div>
-    </div>
 
-    <!-- Layer 1 -->
-    <div id="modeBanner" class="mode-banner BEAR">
-      <div>
-        <div id="modeMain" class="mode-main">불러오는 중...</div>
-        <div id="modeDesc" class="mode-desc">최신 스냅샷을 불러오고 있습니다.</div>
+      <!-- 1:1 A/B Duel Comparison Card (opens inline below chart) -->
+      <section id="duelSection" class="duel-card hidden">
+        <div class="duel-head">
+          <div>
+            <div class="sec-title" style="font-size:15px;">⚔️ 1:1 전략 정밀 비교 (A vs B)</div>
+            <div class="sec-sub">임의의 2개 슬롯의 실시간 성과와 6대 알고리즘 스펙 차이를 비교합니다.</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn-sm active" onclick="viewDuelOnChart()">📈 차트에 A vs B만 보기</button>
+            <button class="btn-sm" onclick="toggleDuelSection(false)">✕ 닫기</button>
+          </div>
+        </div>
+        <div class="duel-selectors">
+          <select id="duelSelectA" class="sel-input" onchange="onDuelSelectionChange()"></select>
+          <button class="btn-sm" onclick="swapDuelSlots()" title="좌우 교체">⇄</button>
+          <select id="duelSelectB" class="sel-input" onchange="onDuelSelectionChange()"></select>
+        </div>
+        <div id="duelKpis" class="duel-kpis"></div>
+        <div class="algo-spec-box">
+          <div class="algo-spec-head">
+            <div class="algo-spec-title">🧩 6대 알고리즘 스펙 Diff</div>
+            <span class="badge violet" id="duelDiffCount">-</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="duel-spec-table">
+              <thead>
+                <tr>
+                  <th style="width:136px;">모듈 구분</th>
+                  <th id="duelHeadA">A</th>
+                  <th id="duelHeadB">B</th>
+                </tr>
+              </thead>
+              <tbody id="duelSpecBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Strategy Cards -->
+      <div class="sec-head">
+        <div class="sec-title" id="layer2Title">활성 전략 포트폴리오</div>
+        <div class="sec-sub" id="slotMeta">시작 1,000만 원 · B안 진화형 계단</div>
       </div>
-      <div id="k5Pills" class="k5-pills"></div>
-    </div>
 
-    <div class="grid-3" id="macroGrid"></div>
+      <div class="slots-grid" id="slotsGrid"></div>
 
-    <!-- 1:1 A/B Duel Comparison Section (available to all viewers) -->
-    <section id="duelSection" class="duel-card hidden">
-      <div class="duel-head">
+      <!-- 1-Line Paused Slots Hint -->
+      <div id="pausedHintBar" class="paused-hint hidden">
+        <span id="pausedHintText">⏸️ 비활성 / 일시정지 슬롯 0개</span>
+        <button class="btn-sm emerald" onclick="switchMainTab('manage')">⚙️ 전략 관리에서 켜기 →</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 시장·레이더 ==================== -->
+    <section id="pane-market" class="tab-pane hidden">
+      <div id="modeBanner" class="mode-banner SIDEWAYS">
         <div>
-          <div class="sec-title" style="font-size:15px;">⚔️ 1:1 전략 정밀 비교 (A vs B)</div>
-          <div class="sec-sub">임의의 2개 슬롯의 실시간 성과와 6대 알고리즘 스펙 차이를 즉시 비교합니다.</div>
+          <div id="modeMain" class="mode-main">불러오는 중...</div>
+          <div id="modeDesc" class="mode-desc">최신 시장 국면 데이터를 불러오고 있습니다.</div>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="btn-sm active" onclick="viewDuelOnChart()">📈 차트에서 A vs B만 보기</button>
-          <button class="btn-sm" onclick="toggleDuelSection(false)">닫기</button>
-        </div>
+        <div id="k5Pills" class="k5-pills"></div>
       </div>
-      <div class="duel-selectors">
-        <select id="duelSelectA" class="sel-input" onchange="onDuelSelectionChange()"></select>
-        <button class="btn-sm" onclick="swapDuelSlots()" title="좌우 교체">⇄</button>
-        <select id="duelSelectB" class="sel-input" onchange="onDuelSelectionChange()"></select>
+
+      <div class="grid-3" id="macroGrid"></div>
+
+      <div class="sec-head">
+        <div class="sec-title">코어 허들 · 알트 대기 레이더 TOP 5</div>
+        <div class="sec-sub" id="radarMeta">BTC 관문 확인 중</div>
       </div>
-      <div id="duelKpis" class="duel-kpis"></div>
-      <div class="algo-spec-box">
-        <div class="algo-spec-head">
-          <div class="algo-spec-title">🧩 6대 알고리즘 스펙 Diff</div>
-          <span class="badge violet" id="duelDiffCount">-</span>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="alarm-head">
+            <span class="alarm-label">코어 & 보유 종목 목표비중</span>
+            <span class="badge slate" id="hurdleRef">US3M 허들</span>
+          </div>
+          <div id="matrixList"></div>
         </div>
-        <div style="overflow-x:auto;">
-          <table class="duel-spec-table">
-            <thead>
-              <tr>
-                <th style="width:140px;">모듈 구분</th>
-                <th id="duelHeadA">A</th>
-                <th id="duelHeadB">B</th>
-              </tr>
-            </thead>
-            <tbody id="duelSpecBody"></tbody>
-          </table>
+        <div class="card">
+          <div class="alarm-head">
+            <span class="alarm-label">알트 대기 레이더 TOP 5</span>
+            <span class="badge slate" id="btcGateBadge">BTC 관문</span>
+          </div>
+          <div id="radarList"></div>
         </div>
       </div>
     </section>
 
-    <!-- Layer 2 -->
-    <div class="sec-head">
-      <div class="sec-title" id="layer2Title">2계층 · 6개 정예군 (M0·M1·M4~M7) 실시간 가상 자산</div>
-      <div class="sec-sub" id="slotMeta">시작 1,000만 원 · B안 진화형 계단 (승격 +10% / 하향 -10%)</div>
-    </div>
-
-    <div class="chart-card">
-      <div class="chart-top">
-        <div class="legend" id="chartLegend"></div>
-        <div class="chart-controls">
-          <button class="btn-sm" id="btnPresetAll" onclick="applyChartPreset('all')">6군 전체</button>
-          <button class="btn-sm" id="btnPresetTop" onclick="applyChartPreset('top')">핵심(M4·M5·M6·M7)</button>
-          <button class="btn-sm" id="btnPresetDuel" onclick="applyChartPreset('duel')">M6 vs M7</button>
-          <span style="width:1px;height:18px;background:var(--border);margin:0 2px;"></span>
-          <button class="btn-sm active" id="btnPct" onclick="setChartMode('pct')">수익률 %</button>
-          <button class="btn-sm" id="btnKrw" onclick="setChartMode('krw')">자산(만 원)</button>
+    <!-- ==================== TAB 3: 체결·채점 ==================== -->
+    <section id="pane-activity" class="tab-pane hidden">
+      <div class="sec-head first">
+        <div class="sec-title" id="ordersTitle">최근 모의 체결 내역 (전체 통합)</div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <button class="btn-sm active" id="ordAllBtn" onclick="setOrderFilter('all')">전체 통합</button>
+          <select id="ordSlotSelect" class="sel-input sel-compact" onchange="onOrderSlotSelect()" aria-label="전략별 체결 필터">
+            <option value="all">전략 선택...</option>
+          </select>
         </div>
       </div>
-      <div class="chart-hint">💡 위 범례 칩(M0·M1·M4~M7)을 탭하면 차트에서 해당 전략 곡선을 개별 ON/OFF 할 수 있습니다.</div>
-      <div class="chart-svg-wrap" id="chartWrap"></div>
-    </div>
+      <div class="card" id="ordersList"></div>
 
-    <div class="slots-grid" id="slotsGrid"></div>
-
-    <!-- Collapsible Paused / Disabled Slots Bar -->
-    <div id="pausedBar" class="paused-bar hidden">
-      <div class="paused-bar-head" onclick="togglePausedBar()">
-        <div style="font-size:13px;font-weight:800;color:#cbd5e1;" id="pausedBarTitle">⏸️ 비활성 / 일시정지 슬롯 (0개)</div>
-        <span class="badge slate" id="pausedBarToggleLbl">펼치기 ▾</span>
-      </div>
-      <div id="pausedGrid" class="paused-grid hidden"></div>
-    </div>
-
-    <!-- Selected Strategy Detail Inspector -->
-    <div class="inspector-card" id="slotInspector">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <div class="sec-title" style="font-size:14px;">🔍 선택한 전략 상세 보기 (보유 자산 비중 · 적용 알고리즘 스펙)</div>
-        <div class="insp-tabs" id="inspTabs"></div>
-      </div>
-      <div id="inspBody"></div>
-    </div>
-
-    <!-- Layer 3 -->
-    <div class="sec-head">
-      <div class="sec-title">3계층 · 코어 허들 · 알트 대기 레이더 TOP 5</div>
-      <div class="sec-sub" id="radarMeta">BTC 관문 확인 중</div>
-    </div>
-
-    <div class="grid-2">
-      <div class="card">
-        <div class="alarm-head">
-          <span class="alarm-label">코어 & 보유 종목 목표비중</span>
-          <span class="badge slate" id="hurdleRef">US3M 허들</span>
-        </div>
-        <div id="matrixList"></div>
+      <div class="sec-head">
+        <div class="sec-title">시장 모드별 & 시차별 자동 채점</div>
+        <div class="sec-sub" id="scoreMeta">누적 기록 집계</div>
       </div>
       <div class="card">
-        <div class="alarm-head">
-          <span class="alarm-label">알트 대기 레이더 TOP 5</span>
-          <span class="badge slate" id="btcGateBadge">BTC 관문</span>
+        <div class="score-grid" id="scoreGrid"></div>
+        <div id="scoreNotes" style="margin-top:10px;font-size:12px;color:var(--muted);"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 전략 관리 ==================== -->
+    <section id="pane-manage" class="tab-pane hidden">
+      <!-- Unlocked Management Top Bar -->
+      <div id="manageUnlockedBar" class="manage-top-bar hidden">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:13.5px;font-weight:800;color:#6ee7b7;">🔓 제어 콘솔 ON</span>
+          <span class="badge slate" id="ctrlTransportBadge">GitHub Actions</span>
         </div>
-        <div id="radarList"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="openModelModal('add')">➕ 새 모델 추가</button>
+          <button class="btn btn-emerald" onclick="confirmRunNow()">▶️ 지금 1회 실행 (Run Now)</button>
+        </div>
       </div>
-    </div>
 
-    <div class="sec-head">
-      <div class="sec-title" id="ordersTitle">최근 모의 체결 내역 (6군 통합)</div>
-      <div style="display:flex;gap:6px;align-items:center;">
-        <button class="btn-sm active" id="ordAllBtn" onclick="setOrderFilter('all')">6군 통합</button>
-        <button class="btn-sm" id="ordSelBtn" onclick="setOrderFilter('selected')">선택 전략만</button>
+      <!-- Locked Read-Only Banner -->
+      <div id="manageLockedBanner" class="manage-locked-banner">
+        <div style="font-size:13px;color:#cbd5e1;line-height:1.5;">
+          <b style="color:#f8fafc;">🔒 읽기 전용 모드입니다.</b> 내 기기에 GitHub 토큰을 1회 등록하면 웹에서 바로 전략을 ON/OFF·추가·초기화할 수 있습니다.
+        </div>
+        <button class="btn btn-primary" onclick="openAuthModal()">🔐 제어 모드 켜기</button>
       </div>
-    </div>
-    <div class="card" id="ordersList"></div>
 
-    <!-- Layer 4 -->
-    <div class="sec-head">
-      <div class="sec-title">4계층 · 시장 모드별 & 시차별 자동 채점</div>
-      <div class="sec-sub" id="scoreMeta">누적 기록 집계</div>
-    </div>
-    <div class="card">
-      <div class="score-grid" id="scoreGrid"></div>
-      <div id="scoreNotes" style="margin-top:10px;font-size:12px;color:var(--muted);"></div>
-    </div>
+      <div class="sec-head first">
+        <div class="sec-title">🎛️ 전략 ON/OFF 스위치보드</div>
+        <div class="sec-sub" id="switchboardMeta">여러 전략을 한 번에 ON/OFF 선택한 뒤 1회 실행으로 일괄 적용하세요.</div>
+      </div>
+
+      <div id="switchboardList" class="switchboard-list"></div>
+
+      <!-- Sticky Batch Apply Bar -->
+      <div id="batchApplyBar" class="batch-apply-bar hidden">
+        <div>
+          <div class="batch-apply-text" id="batchApplyTitle">변경사항 0건 대기 중</div>
+          <div class="batch-apply-sub" id="batchApplySummary"></div>
+        </div>
+        <div class="batch-apply-btns">
+          <button class="btn-ghost-light" onclick="resetBatchDraft()">되돌리기</button>
+          <button class="btn-white" onclick="applyBatchToggle()">✅ 변경사항 일괄 적용 (1회 실행)</button>
+        </div>
+      </div>
+
+      <!-- Isolated Danger Zone Card -->
+      <div id="dangerZone" class="danger-zone">
+        <div class="danger-zone-head">
+          <div>
+            <div class="danger-zone-title">⚠️ 위험 구역 (Danger Zone)</div>
+            <div class="danger-zone-desc">보드 전체에 영향을 미치는 파괴적 작업입니다. 실행 전 보드 ID 2차 입력 확인이 필요합니다.</div>
+          </div>
+          <span class="badge red">2차 확인 보호</span>
+        </div>
+        <div class="danger-grid">
+          <div class="danger-item-box">
+            <div>
+              <div style="font-size:13.5px;font-weight:800;color:#fcd34d;">🔄 보드 전체 초기화</div>
+              <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">모든 슬롯 포지션·수익률을 초기 원금으로 리셋</div>
+            </div>
+            <button class="btn btn-amber" id="dangerResetBoardBtn" onclick="onDangerBoardAction('reset_board')">보드 초기화</button>
+          </div>
+          <div class="danger-item-box">
+            <div>
+              <div style="font-size:13.5px;font-weight:800;color:#fda4af;">🛑 보드 전체 긴급 현금화</div>
+              <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">보유 중인 모든 코인을 즉시 100% KRW로 청산</div>
+            </div>
+            <button class="btn btn-danger" id="dangerPanicCashBtn" onclick="onDangerBoardAction('panic_cash')">긴급 현금화</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <footer class="foot">
       전략 판단·체결: 매시간 GitHub Actions 자동 갱신 (<span id="footSnap">-</span>)<br/>
-      현재가·평가손익: 업비트 공개 시세 5초 주기 실시간 반영 (<span id="footLive">-</span>)<br/>
-      태블릿 브라우저 메뉴에서 <b>'홈 화면에 추가'</b>하시면 앱처럼 1탭으로 열립니다.
+      현재가·평가손익: 업비트 공개 시세 5초 주기 실시간 반영 (<span id="footLive">-</span>)
     </footer>
   </main>
 
-  <!-- PAT Auth Modal -->
+  <!-- ==================== SLIDE-OVER DETAIL DRAWER ==================== -->
+  <div id="slotDrawerBackdrop" class="drawer-backdrop" onclick="closeSlotDrawer()"></div>
+  <aside id="slotDrawer" class="slot-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-handle"></div>
+    <div class="drawer-head">
+      <div style="min-width:0;">
+        <div class="drawer-title-row">
+          <span id="drawerColorDot" class="leg-dot" style="width:11px;height:11px;"></span>
+          <span id="drawerTitle" class="drawer-title">-</span>
+          <span id="drawerStatusBadge"></span>
+          <span id="drawerPendingBadge"></span>
+        </div>
+        <div id="drawerSubEq" class="drawer-sub-eq"></div>
+      </div>
+      <div class="drawer-head-actions">
+        <button class="btn-sm" id="drawerChartSoloBtn" onclick="viewDrawerSlotOnChart()">📈 차트에 이 전략만</button>
+        <button class="modal-close" onclick="closeSlotDrawer()" aria-label="닫기">✕</button>
+      </div>
+    </div>
+    <div class="drawer-tabs">
+      <button class="drawer-tab active" id="drawerTab-holdings" onclick="switchDrawerTab('holdings')">💼 보유자산</button>
+      <button class="drawer-tab" id="drawerTab-specs" onclick="switchDrawerTab('specs')">🧩 알고리즘 스펙</button>
+      <button class="drawer-tab" id="drawerTab-control" onclick="switchDrawerTab('control')">🎛️ 개별 제어</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+  </aside>
+
+  <!-- ==================== PAT AUTH MODAL ==================== -->
   <div id="authModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeAuthModal()">
     <div class="modal-box">
       <div class="modal-head">
         <div class="modal-title">🔐 제어 콘솔 인증 (GitHub Fine-grained PAT)</div>
         <button class="modal-close" onclick="closeAuthModal()">✕</button>
       </div>
-      <div style="font-size:12.5px;color:#cbd5e1;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.28);border-radius:11px;padding:10px 12px;">
-        공개 대시보드는 기본 <b>100% 읽기 전용</b>입니다. 아래 3단계로 발급한 Fine-grained PAT를 입력하면 현재 기기 브라우저에만 안전하게 저장되어 제어 기능이 열립니다.
+      <div style="font-size:12.5px;color:#cbd5e1;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.28);border-radius:11px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span>공개 대시보드는 기본 <b>100% 읽기 전용</b>입니다. Fine-grained PAT를 현재 기기 브라우저에만 저장해 제어 기능을 엽니다.</span>
+        <a class="btn-sm active" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">GitHub 토큰 발급 ↗</a>
       </div>
       <ol class="step-list">
-        <li>GitHub → <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens</b> → <i>Generate new token</i> 클릭</li>
-        <li><b>Repository access</b>에서 <i>Only select repositories</i> 선택 후 <b id="authRepoText">rucianii2-afk/upbit-scalp-lab</b> 1개만 지정</li>
-        <li><b>Repository permissions → Actions</b>를 <b>Read and write</b>로 설정 후 생성된 토큰 복사 (다른 권한 불필요)</li>
+        <li>위 <b>GitHub 토큰 발급 ↗</b> 링크에서 새 Fine-grained Token 생성 시작</li>
+        <li><b>Repository access</b> → <i>Only select repositories</i>에서 <b id="authRepoText">rucianii2-afk/upbit-scalp-lab</b> 1개 지정</li>
+        <li><b>Repository permissions → Actions</b>를 <b>Read and write</b>로 설정 후 생성된 토큰 복사</li>
       </ol>
       <div class="field">
         <label for="patInput">GitHub Fine-grained PAT (브라우저 localStorage 전용 · 외부 전송 없음)</label>
         <input id="patInput" type="password" class="txt-input" placeholder="github_pat_..." autocomplete="off" />
       </div>
       <details style="background:rgba(15,23,42,0.7);border:1px solid var(--border);border-radius:11px;padding:9px 12px;">
-        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--muted);">고급 · 제어 Transport 전환 (FastAPI 직접 연동 · Oracle/AWS 마이그레이션용)</summary>
+        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--muted);">고급 · 제어 Transport 전환 (FastAPI 직접 연동 · Oracle/AWS용)</summary>
         <div class="field" style="margin-top:8px;">
           <label for="fastapiUrlInput">FastAPI Base URL (비워두면 기본 GitHub Actions dispatch 사용)</label>
           <input id="fastapiUrlInput" type="url" class="txt-input" placeholder="https://api.example.com (선택)" />
@@ -714,14 +1098,14 @@
       </details>
       <div id="authTestResult" style="font-size:12.5px;min-height:20px;"></div>
       <div class="modal-foot">
-        <button class="btn btn-danger" onclick="clearPatAndLock()">🔓 잠금 / 토큰 삭제</button>
+        <button class="btn btn-danger" onclick="clearPatAndLock()">🔒 잠금 / 토큰 삭제</button>
         <button class="btn" onclick="testPatConnection()">연결 테스트</button>
         <button class="btn btn-primary" onclick="savePatAndUnlock()">저장 및 제어 ON</button>
       </div>
     </div>
   </div>
 
-  <!-- Add / Clone Model Modal -->
+  <!-- ==================== ADD / CLONE MODEL MODAL ==================== -->
   <div id="modelModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModelModal()">
     <div class="modal-box">
       <div class="modal-head">
@@ -734,12 +1118,10 @@
         <button class="modal-tab" id="tabBtnModule" onclick="switchModelTab('module')">🧩 고급 모듈 조합</button>
       </div>
 
-      <!-- Tab 1: Preset Chips (populated dynamically from DATA.backtest_5y_catalog.presets) -->
       <div id="tabPresetPane">
         <div class="preset-grid" id="presetChipsGrid"></div>
       </div>
 
-      <!-- Common Identity & Capital Fields -->
       <div class="form-grid">
         <div class="field">
           <label for="mKey">슬롯 키 (영문/숫자, 예: C1, M7B)</label>
@@ -772,7 +1154,6 @@
         </div>
       </div>
 
-      <!-- Tab 2: Advanced Module Selectors -->
       <div id="tabModulePane" class="hidden">
         <div class="form-grid">
           <div class="field">
@@ -836,7 +1217,6 @@
         </div>
       </div>
 
-      <!-- Live 5Y Backtest Summary Preview Box -->
       <div class="bt-preview" id="btPreviewBox">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div style="font-size:13px;font-weight:800;color:#e2e8f0;">📊 5년 백테스트 요약 미리보기</div>
@@ -870,7 +1250,7 @@
     </div>
   </div>
 
-  <!-- Confirmation / Double-Confirmation Modal -->
+  <!-- ==================== CONFIRMATION MODAL ==================== -->
   <div id="confirmModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeConfirmModal()">
     <div class="modal-box" style="max-width:460px;">
       <div class="modal-head">
@@ -896,9 +1276,11 @@
     let LIVE_PRICES = {};
     let CHART_MODE = 'pct';
     let LIVE_OK = false;
+    let ACTIVE_MAIN_TAB = 'portfolio';
     let SELECTED_SLOT = 'M7';
-    let ORDER_FILTER = 'all';
-    let PAUSED_EXPANDED = false;
+    let DRAWER_OPEN = false;
+    let DRAWER_TAB = 'holdings';
+    let ORDER_FILTER_KEY = 'all';
     let DUEL_OPEN = false;
     let DUEL_A = '';
     let DUEL_B = '';
@@ -908,8 +1290,23 @@
     let PENDING_CONFIRM_FN = null;
     let PENDING_DOUBLE_TOKEN = '';
     let JOB_POLL_TIMER = null;
+    let PENDING_TICK_TIMER = null;
     let TOAST_TIMER = null;
 
+    // Batch ON/OFF switchboard staged draft: { [slotId]: boolean }
+    const BATCH_DRAFT = {};
+
+    // Optimistic pending state for running GitHub Actions / FastAPI jobs
+    const OPTIMISTIC_PENDING = {
+      active: false,
+      label: '',
+      startedMs: 0,
+      allBoard: false,
+      slotKeys: new Set(),
+      targetEnabled: {},
+    };
+
+    const MAIN_TAB_STORAGE_KEY = 'upbit_v4_main_tab';
     const SLOT_KEYS_DEFAULT = ['M0', 'M1', 'M4', 'M5', 'M6', 'M7'];
     const VISIBLE_SLOTS = { M0: true, M1: true, M4: true, M5: true, M6: true, M7: true };
     const ASSET_PALETTE = ['#f59e0b', '#38bdf8', '#a855f7', '#ec4899', '#10b981', '#f97316', '#06b6d4', '#eab308'];
@@ -941,9 +1338,7 @@
       return `${sign}${Math.round(absV / 10000).toLocaleString('ko-KR')}만`;
     };
     const fmtChartKrwTick = (manVal) => {
-      if (Math.abs(manVal) >= 10000) {
-        return (manVal / 10000).toFixed(2) + '억';
-      }
+      if (Math.abs(manVal) >= 10000) return (manVal / 10000).toFixed(2) + '억';
       return Math.round(manVal).toLocaleString('ko-KR') + '만';
     };
     const fmtSigned = (v, unit = '%') => (v > 0 ? '+' : '') + Number(v).toFixed(2) + unit;
@@ -1070,37 +1465,101 @@
     function getBoardId() {
       return (DATA && DATA.board_meta && DATA.board_meta.board_id) || '10m';
     }
-
     function getInitCapitalKrw() {
       const cap = DATA && DATA.board_meta && DATA.board_meta.initial_capital_krw;
       return cap ? Number(cap) : 10000000;
     }
-
     function getAllSlots() {
       return (DATA && DATA.slots) ? DATA.slots : [];
     }
-
     function getActiveSlots() {
       return getAllSlots().filter(s => s.enabled !== false);
     }
-
     function getPausedSlots() {
       return getAllSlots().filter(s => s.enabled === false);
     }
+    function getSlotId(slot) {
+      return slot.id || `${getBoardId()}_${slot.key}`;
+    }
 
+    // ===== 4 Main Navigation Tabs =====
+    function switchMainTab(tabId) {
+      const valid = ['portfolio', 'market', 'activity', 'manage'];
+      if (!valid.includes(tabId)) tabId = 'portfolio';
+      ACTIVE_MAIN_TAB = tabId;
+      try { sessionStorage.setItem(MAIN_TAB_STORAGE_KEY, tabId); } catch (e) {}
+      valid.forEach(t => {
+        const btn = document.getElementById('navTab-' + t);
+        const pane = document.getElementById('pane-' + t);
+        if (btn) btn.classList.toggle('active', t === tabId);
+        if (pane) pane.classList.toggle('hidden', t !== tabId);
+      });
+      window.scrollTo(0, 0);
+    }
+
+    function restoreMainTab() {
+      let saved = 'portfolio';
+      try { saved = sessionStorage.getItem(MAIN_TAB_STORAGE_KEY) || 'portfolio'; } catch (e) {}
+      switchMainTab(saved);
+    }
+
+    // ===== Optimistic Pending State =====
+    function getPendingElapsedSec() {
+      if (!OPTIMISTIC_PENDING.active || !OPTIMISTIC_PENDING.startedMs) return 0;
+      return Math.max(1, Math.round((Date.now() - OPTIMISTIC_PENDING.startedMs) / 1000));
+    }
+
+    function isSlotPending(slotKey) {
+      if (!OPTIMISTIC_PENDING.active) return false;
+      return OPTIMISTIC_PENDING.allBoard || OPTIMISTIC_PENDING.slotKeys.has(slotKey);
+    }
+
+    function pendingPillHtml() {
+      const sec = getPendingElapsedSec();
+      return `<span class="pending-pill">⏳ 적용 중 (Actions <span class="pending-elapsed">${sec}</span>초)...</span>`;
+    }
+
+    function setOptimisticPending({ label, slotKeys = [], allBoard = false, targetEnabled = {} }) {
+      OPTIMISTIC_PENDING.active = true;
+      OPTIMISTIC_PENDING.label = label || '적용 중';
+      OPTIMISTIC_PENDING.startedMs = Date.now();
+      OPTIMISTIC_PENDING.allBoard = Boolean(allBoard);
+      OPTIMISTIC_PENDING.slotKeys = new Set(slotKeys);
+      OPTIMISTIC_PENDING.targetEnabled = { ...(targetEnabled || {}) };
+      if (PENDING_TICK_TIMER) clearInterval(PENDING_TICK_TIMER);
+      PENDING_TICK_TIMER = setInterval(() => {
+        if (!OPTIMISTIC_PENDING.active) return;
+        const sec = getPendingElapsedSec();
+        document.querySelectorAll('.pending-elapsed').forEach(el => { el.textContent = String(sec); });
+      }, 1000);
+      if (DATA) renderLiveDynamic();
+    }
+
+    function clearOptimisticPending() {
+      OPTIMISTIC_PENDING.active = false;
+      OPTIMISTIC_PENDING.label = '';
+      OPTIMISTIC_PENDING.startedMs = 0;
+      OPTIMISTIC_PENDING.allBoard = false;
+      OPTIMISTIC_PENDING.slotKeys = new Set();
+      OPTIMISTIC_PENDING.targetEnabled = {};
+      if (PENDING_TICK_TIMER) { clearInterval(PENDING_TICK_TIMER); PENDING_TICK_TIMER = null; }
+      if (DATA) renderLiveDynamic();
+    }
+
+    // ===== Control UI Sync =====
     function syncControlUi() {
       const unlocked = ControlTransport.isUnlocked();
       const lockBtn = document.getElementById('ctrlLockBtn');
-      const bar = document.getElementById('ctrlConsoleBar');
+      const unBar = document.getElementById('manageUnlockedBar');
+      const lkBar = document.getElementById('manageLockedBanner');
       const badge = document.getElementById('ctrlTransportBadge');
+
       if (lockBtn) {
         lockBtn.textContent = unlocked ? '🔓 제어 ON' : '🔐 제어';
         lockBtn.className = 'btn btn-ctrl-lock' + (unlocked ? ' unlocked' : '');
       }
-      if (bar) {
-        if (unlocked) bar.classList.remove('hidden');
-        else bar.classList.add('hidden');
-      }
+      if (unBar) unBar.classList.toggle('hidden', !unlocked);
+      if (lkBar) lkBar.classList.toggle('hidden', unlocked);
       if (badge) {
         const meta = ControlTransport.getMeta();
         badge.textContent = meta.transport === 'fastapi' ? 'FastAPI 직접 연동' : `GitHub Actions (${meta.workflow_file})`;
@@ -1144,7 +1603,7 @@
       closeAuthModal();
       syncControlUi();
       if (ControlTransport.isUnlocked()) {
-        showToast('🔓 제어 콘솔이 활성화되었습니다.', 'success');
+        showToast('🔓 제어 모드가 활성화되었습니다.', 'success');
       } else {
         showToast('🔐 토큰이 비어 있어 읽기 전용 모드를 유지합니다.', 'info');
       }
@@ -1155,21 +1614,25 @@
       ControlTransport.setFastApiUrl('');
       document.getElementById('patInput').value = '';
       document.getElementById('fastapiUrlInput').value = '';
+      resetBatchDraft();
       closeAuthModal();
       syncControlUi();
       showToast('🔒 토큰이 삭제되고 읽기 전용 모드로 잠겼습니다.', 'info');
     }
 
-    // ===== Job Status Polling Banner =====
+    // ===== Job Status Polling Banner (Sticky across ALL tabs) =====
     function dismissJobBanner() {
       if (JOB_POLL_TIMER) { clearInterval(JOB_POLL_TIMER); JOB_POLL_TIMER = null; }
-      document.getElementById('jobBanner').classList.add('hidden');
+      document.getElementById('jobBannerWrap').classList.add('hidden');
+      clearOptimisticPending();
     }
 
     function showJobBanner(text, state = 'running', runUrl = '') {
+      const wrap = document.getElementById('jobBannerWrap');
       const banner = document.getElementById('jobBanner');
       const txtEl = document.getElementById('jobBannerText');
       const linkEl = document.getElementById('jobBannerLink');
+      wrap.classList.remove('hidden');
       banner.className = 'job-banner' + (state === 'success' ? ' success' : (state === 'error' ? ' error' : ''));
       txtEl.textContent = text;
       if (runUrl) {
@@ -1180,17 +1643,25 @@
       }
     }
 
-    async function dispatchControlCommand(action, actionLabel, opts = {}) {
+    async function dispatchControlCommand(action, actionLabel, opts = {}, pendingMeta = {}) {
       try {
+        setOptimisticPending({
+          label: actionLabel,
+          slotKeys: pendingMeta.slotKeys || [],
+          allBoard: Boolean(pendingMeta.allBoard),
+          targetEnabled: pendingMeta.targetEnabled || {},
+        });
         showJobBanner(`🚀 명령 전송 중 (${actionLabel})...`, 'running');
         const res = await ControlTransport.dispatch(action, opts);
         if (res.transport === 'fastapi') {
           showJobBanner(`✅ ${actionLabel} 완료 (FastAPI) · 최신 데이터를 갱신합니다...`, 'success');
+          clearOptimisticPending();
           await fetchSnapshot();
           showToast(`🎉 ${actionLabel} 완료!`, 'success');
           return;
         }
         const startedMs = res.dispatchedAtMs;
+        OPTIMISTIC_PENDING.startedMs = startedMs;
         showJobBanner(`🚀 명령 전송 완료 (${actionLabel}) → GitHub Actions 실행 대기 중... (0초)`, 'running');
         if (JOB_POLL_TIMER) clearInterval(JOB_POLL_TIMER);
         JOB_POLL_TIMER = setInterval(async () => {
@@ -1212,6 +1683,7 @@
             if (st === 'completed') {
               clearInterval(JOB_POLL_TIMER);
               JOB_POLL_TIMER = null;
+              clearOptimisticPending();
               if (run.conclusion === 'success') {
                 showJobBanner(`✅ ${actionLabel} 완료 (${elapsed}초) → 최신 대시보드를 자동 갱신했습니다!`, 'success', url);
                 await fetchSnapshot();
@@ -1229,6 +1701,7 @@
           }
         }, 5000);
       } catch (e) {
+        clearOptimisticPending();
         showJobBanner(`❌ 명령 전송 실패: ${e.message || e}`, 'error');
         showToast(`❌ ${e.message || e}`, 'error', 5500);
       }
@@ -1277,11 +1750,20 @@
     function confirmRunNow() {
       const bId = getBoardId();
       openConfirmModal({
-        title: '▶️ 즉시 실행 (Run Now)',
+        title: '▶️ 지금 1회 실행 (Run Now)',
         desc: `현재 보드(<b>${escHtml(bId)}</b>)의 활성 슬롯 전체에 대해 즉시 전략 평가 및 대시보드 갱신을 실행할까요?`,
-        okLabel: '▶️ 즉시 실행',
-        onConfirm: () => dispatchControlCommand('run_now', `즉시 실행 (${bId})`, { board_id: bId }),
+        okLabel: '▶️ 지금 실행',
+        onConfirm: () => dispatchControlCommand('run_now', `지금 실행 (${bId})`, { board_id: bId }, { allBoard: true }),
       });
+    }
+
+    function onDangerBoardAction(action) {
+      if (!ControlTransport.isUnlocked()) {
+        showToast('🔐 먼저 제어 모드를 켜주세요.', 'info');
+        openAuthModal();
+        return;
+      }
+      openBoardDangerConfirm(action);
     }
 
     function openBoardDangerConfirm(action) {
@@ -1292,7 +1774,7 @@
           desc: `<b>${escHtml(bId)}</b> 보드의 모든 모의 계좌 포지션·수익률·기록을 초기 원금 상태로 되돌립니다.<br/>이 작업은 되돌릴 수 없습니다.`,
           okLabel: '🔄 보드 초기화 실행',
           doubleToken: bId,
-          onConfirm: () => dispatchControlCommand('reset_board', `보드 초기화 (${bId})`, { board_id: bId }),
+          onConfirm: () => dispatchControlCommand('reset_board', `보드 초기화 (${bId})`, { board_id: bId }, { allBoard: true }),
         });
       } else {
         openConfirmModal({
@@ -1300,7 +1782,7 @@
           desc: `<b>${escHtml(bId)}</b> 보드 내 보유 중인 모든 코인 포지션을 즉시 100% KRW 현금으로 청산합니다.`,
           okLabel: '🛑 긴급 현금화 실행',
           doubleToken: bId,
-          onConfirm: () => dispatchControlCommand('panic_cash', `보드 긴급 현금화 (${bId})`, { board_id: bId }),
+          onConfirm: () => dispatchControlCommand('panic_cash', `보드 긴급 현금화 (${bId})`, { board_id: bId }, { allBoard: true }),
         });
       }
     }
@@ -1309,29 +1791,31 @@
       const slot = getAllSlots().find(s => s.key === slotKey);
       if (!slot) return;
       const lbl = targetEnabled ? `${slot.key} 활성화/재개` : `${slot.key} 일시정지`;
-      dispatchControlCommand('toggle_slot', lbl, {
-        slot_id: slot.id || `${getBoardId()}_${slot.key}`,
-        enabled: Boolean(targetEnabled),
-      });
+      dispatchControlCommand(
+        'toggle_slot',
+        lbl,
+        { slot_id: getSlotId(slot), enabled: Boolean(targetEnabled) },
+        { slotKeys: [slot.key], targetEnabled: { [slot.key]: Boolean(targetEnabled) } }
+      );
     }
 
     function confirmSlotAction(action, slotKey) {
       const slot = getAllSlots().find(s => s.key === slotKey);
       if (!slot) return;
-      const sid = slot.id || `${getBoardId()}_${slot.key}`;
+      const sid = getSlotId(slot);
       if (action === 'reset_slot') {
         openConfirmModal({
-          title: `🔄 ${slot.key} 슬롯 리셋`,
+          title: `🔄 ${slot.key} 슬롯 초기화`,
           desc: `<b>${escHtml(slot.title)}</b> 슬롯의 포지션과 가상 원금을 초기 설정(${fmtKrw(slot.capital_krw || getInitCapitalKrw())})으로 초기화합니다.`,
-          okLabel: '🔄 리셋 실행',
-          onConfirm: () => dispatchControlCommand('reset_slot', `${slot.key} 리셋`, { slot_id: sid }),
+          okLabel: '🔄 초기화 실행',
+          onConfirm: () => dispatchControlCommand('reset_slot', `${slot.key} 초기화`, { slot_id: sid }, { slotKeys: [slot.key] }),
         });
       } else if (action === 'panic_cash') {
         openConfirmModal({
           title: `🛑 ${slot.key} 긴급 현금화`,
           desc: `<b>${escHtml(slot.title)}</b> 슬롯의 보유 코인을 즉시 전량 매도하여 KRW 현금 100%로 전환합니다.`,
           okLabel: '🛑 긴급 현금화',
-          onConfirm: () => dispatchControlCommand('panic_cash', `${slot.key} 긴급 현금화`, { slot_id: sid }),
+          onConfirm: () => dispatchControlCommand('panic_cash', `${slot.key} 긴급 현금화`, { slot_id: sid }, { slotKeys: [slot.key] }),
         });
       } else if (action === 'remove_slot') {
         const isBuiltin = slot.builtin !== false;
@@ -1341,8 +1825,452 @@
             ? `<b>${escHtml(slot.title)}</b>은 기본 내장 슬롯입니다. 삭제 명령 시 설정이 보존된 채 <b>비활성(일시정지)</b> 상태로 이동하며 언제든 재개할 수 있습니다.`
             : `<b>${escHtml(slot.title)}</b> 커스텀 슬롯을 보드 설정에서 영구 삭제합니다.`,
           okLabel: isBuiltin ? '비활성화 실행' : '🗑️ 삭제 실행',
-          onConfirm: () => dispatchControlCommand('remove_slot', `${slot.key} 삭제`, { slot_id: sid }),
+          onConfirm: () => dispatchControlCommand('remove_slot', `${slot.key} 삭제`, { slot_id: sid }, { slotKeys: [slot.key] }),
         });
+      }
+    }
+
+    // ===== Batch ON/OFF Switchboard (Tab 4: 전략 관리) =====
+    function getBatchPendingDiffs() {
+      const diffs = [];
+      getAllSlots().forEach(s => {
+        const sid = getSlotId(s);
+        const saved = s.enabled !== false;
+        if (Object.prototype.hasOwnProperty.call(BATCH_DRAFT, sid) && Boolean(BATCH_DRAFT[sid]) !== saved) {
+          diffs.push({ slot: s, sid, from: saved, to: Boolean(BATCH_DRAFT[sid]) });
+        }
+      });
+      return diffs;
+    }
+
+    function toggleBatchDraft(slotId, nextEnabled) {
+      if (!ControlTransport.isUnlocked()) {
+        showToast('🔐 전략 ON/OFF 변경은 제어 모드를 켠 뒤 사용할 수 있습니다.', 'info');
+        openAuthModal();
+        if (DATA) renderSwitchboard(getAllSlots().map(computeLiveSlot));
+        return;
+      }
+      const slot = getAllSlots().find(s => getSlotId(s) === slotId);
+      if (!slot) return;
+      const saved = slot.enabled !== false;
+      if (Boolean(nextEnabled) === saved) {
+        delete BATCH_DRAFT[slotId];
+      } else {
+        BATCH_DRAFT[slotId] = Boolean(nextEnabled);
+      }
+      renderSwitchboard(getAllSlots().map(computeLiveSlot));
+      updateManageTabBadge();
+    }
+
+    function resetBatchDraft() {
+      Object.keys(BATCH_DRAFT).forEach(k => { delete BATCH_DRAFT[k]; });
+      if (DATA) {
+        renderSwitchboard(getAllSlots().map(computeLiveSlot));
+        updateManageTabBadge();
+      }
+    }
+
+    async function applyBatchToggle() {
+      if (!ControlTransport.isUnlocked()) {
+        openAuthModal();
+        return;
+      }
+      const diffs = getBatchPendingDiffs();
+      if (!diffs.length) return;
+      const changes = {};
+      const affectedKeys = [];
+      const targetEnabled = {};
+      const summaryParts = [];
+      diffs.forEach(d => {
+        changes[d.sid] = d.to;
+        affectedKeys.push(d.slot.key);
+        targetEnabled[d.slot.key] = d.to;
+        summaryParts.push(`${d.slot.key} ${d.to ? '켜기' : '끄기'}`);
+      });
+      const boardId = getBoardId();
+      const label = `일괄 ON/OFF (${summaryParts.join(', ')})`;
+      resetBatchDraft();
+      await dispatchControlCommand(
+        'batch_toggle',
+        label,
+        { board_id: boardId, changes },
+        { slotKeys: affectedKeys, targetEnabled }
+      );
+    }
+
+    function formatSlotModuleBadges(slot) {
+      const m = slot.modules || {};
+      const tsMap = {
+        ema: 'EMA 20/60',
+        kalman_std: '표준칼만',
+        kalman_asym: '비대칭칼만',
+        kalman_asym_hyst010: '비대칭칼만 +0.10σ',
+      };
+      const uniMap = { top3: 'TOP3', top5_guarded: 'TOP5+가드' };
+      const macMap = { none: '거시없음', fw2_hrdl: 'FW2+허들', k5_blend: 'K5 반반', k5_full: 'K5 풀방어' };
+      const allocMap = { static_60_40: '고정 60:40', d2_linear: 'D2-Lin' };
+      const sellMap = { '4h_batch': '4H매도', s8_15m_trail: 'S8 15m' };
+      const tags = [
+        tsMap[m.ts_type] || m.ts_type,
+        uniMap[m.universe] || m.universe,
+        macMap[m.macro_filter] || m.macro_filter,
+        allocMap[m.allocation] || m.allocation,
+        sellMap[m.sell_exec] || m.sell_exec,
+      ].filter(Boolean);
+      if (slot.base_mode === 'full_compound') tags.push('전액복리');
+      return tags;
+    }
+
+    function updateManageTabBadge() {
+      const badge = document.getElementById('manageTabBadge');
+      if (!badge || !DATA) return;
+      const all = getAllSlots();
+      const activeCnt = all.filter(s => s.enabled !== false).length;
+      const diffCnt = getBatchPendingDiffs().length;
+      if (diffCnt > 0) {
+        badge.textContent = `${activeCnt}/${all.length} · ${diffCnt}`;
+        badge.className = 'tab-badge has-draft';
+      } else {
+        badge.textContent = `${activeCnt}/${all.length}`;
+        badge.className = 'tab-badge';
+      }
+    }
+
+    function renderSwitchboard(allLiveSlots) {
+      const listEl = document.getElementById('switchboardList');
+      const metaEl = document.getElementById('switchboardMeta');
+      const applyBar = document.getElementById('batchApplyBar');
+      if (!listEl) return;
+
+      const unlocked = ControlTransport.isUnlocked();
+      const activeCnt = allLiveSlots.filter(s => s.enabled !== false).length;
+      const pausedCnt = allLiveSlots.length - activeCnt;
+      if (metaEl) {
+        metaEl.textContent = `실행 중 ${activeCnt}개 · 일시정지 ${pausedCnt}개 · 전체 ${allLiveSlots.length}개`;
+      }
+
+      listEl.innerHTML = allLiveSlots.map(s => {
+        const sid = getSlotId(s);
+        const savedEnabled = s.enabled !== false;
+        const pending = isSlotPending(s.key);
+        const hasPendingTarget = pending && Object.prototype.hasOwnProperty.call(OPTIMISTIC_PENDING.targetEnabled, s.key);
+        const hasDraft = !pending && Object.prototype.hasOwnProperty.call(BATCH_DRAFT, sid) && Boolean(BATCH_DRAFT[sid]) !== savedEnabled;
+        const displayChecked = hasPendingTarget ? Boolean(OPTIMISTIC_PENDING.targetEnabled[s.key]) : (hasDraft ? Boolean(BATCH_DRAFT[sid]) : savedEnabled);
+        const kEsc = escJsAttr(s.key);
+        const sidEsc = escJsAttr(sid);
+        const modTags = formatSlotModuleBadges(s).map(t => `<span class="mod-tag">${escHtml(t)}</span>`).join('');
+
+        let statusBadgeHtml = '';
+        if (pending) {
+          statusBadgeHtml = pendingPillHtml();
+        } else if (hasDraft) {
+          statusBadgeHtml = `<span class="badge amber">변경 대기 (${savedEnabled ? 'ON→OFF' : 'OFF→ON'})</span>`;
+        } else if (savedEnabled) {
+          statusBadgeHtml = '<span class="badge green">실행 중</span>';
+        } else {
+          statusBadgeHtml = '<span class="badge slate">일시정지</span>';
+        }
+
+        const customTag = s.builtin === false ? '<span class="badge violet">커스텀</span>' : '';
+
+        return `
+          <div class="sb-row ${hasDraft ? 'staged' : ''} ${!displayChecked && !hasDraft ? 'is-paused' : ''}">
+            <label class="toggle-switch ${hasDraft ? 'staged' : ''}" title="${unlocked ? 'ON/OFF 전환' : '제어 모드를 켜면 전환할 수 있습니다'}">
+              <input type="checkbox" ${displayChecked ? 'checked' : ''} ${(!unlocked || pending) ? 'disabled' : ''} onchange="toggleBatchDraft('${sidEsc}', this.checked)" />
+              <span class="toggle-slider"></span>
+            </label>
+            <div class="sb-info">
+              <div class="sb-title-line">
+                <span class="leg-dot" style="background:${s.color};"></span>
+                <span class="sb-title" style="color:${displayChecked ? '#f8fafc' : 'var(--muted)'};">${escHtml(s.title)}</span>
+                ${customTag}
+                ${statusBadgeHtml}
+              </div>
+              <div class="sb-mods">${modTags}</div>
+            </div>
+            <div class="sb-metrics">
+              <div class="sb-eq">${fmtKrw(s.live_eq)}</div>
+              <div class="sb-ret ${clsSign(s.live_ret)}">${fmtSigned(s.live_ret)}</div>
+            </div>
+            <div class="sb-actions">
+              <button class="btn-sm" onclick="openSlotDrawer('${kEsc}', 'specs')">🔍 상세</button>
+              ${unlocked ? `
+                <button class="btn-sm" onclick="openModelModal('clone', '${kEsc}')" title="설정 복제">📋</button>
+                <button class="btn-sm" onclick="confirmSlotAction('reset_slot', '${kEsc}')" title="초기화">🔄</button>
+                <button class="btn-sm danger" onclick="confirmSlotAction('remove_slot', '${kEsc}')" title="삭제">🗑️</button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Batch Apply Sticky Bar
+      const diffs = getBatchPendingDiffs();
+      if (applyBar) {
+        if (diffs.length > 0 && unlocked) {
+          applyBar.classList.remove('hidden');
+          document.getElementById('batchApplyTitle').textContent = `변경사항 ${diffs.length}건 대기 중`;
+          const descList = diffs.map(d => `${d.slot.key} ${d.to ? '켜기' : '끄기'}`).join(', ');
+          document.getElementById('batchApplySummary').textContent = descList;
+        } else {
+          applyBar.classList.add('hidden');
+        }
+      }
+      updateManageTabBadge();
+    }
+
+    // ===== Slide-Over Detail Panel (Right Drawer / Mobile Bottom Sheet) =====
+    function openSlotDrawer(slotKey, initialTab = 'holdings') {
+      SELECTED_SLOT = slotKey;
+      DRAWER_TAB = initialTab || 'holdings';
+      DRAWER_OPEN = true;
+      document.getElementById('slotDrawerBackdrop').classList.add('open');
+      document.getElementById('slotDrawer').classList.add('open');
+      syncDrawerTabsUi();
+      if (DATA) {
+        const allLive = getAllSlots().map(computeLiveSlot);
+        renderDrawerContent(allLive);
+        // Highlight selected card gently
+        document.querySelectorAll('.slot-card').forEach(el => {
+          el.classList.toggle('selected', el.dataset.slotKey === SELECTED_SLOT);
+        });
+      }
+    }
+
+    function closeSlotDrawer() {
+      DRAWER_OPEN = false;
+      document.getElementById('slotDrawerBackdrop').classList.remove('open');
+      document.getElementById('slotDrawer').classList.remove('open');
+    }
+
+    function switchDrawerTab(tab) {
+      DRAWER_TAB = tab;
+      syncDrawerTabsUi();
+      if (DATA && DRAWER_OPEN) {
+        renderDrawerContent(getAllSlots().map(computeLiveSlot));
+      }
+    }
+
+    function syncDrawerTabsUi() {
+      ['holdings', 'specs', 'control'].forEach(t => {
+        const el = document.getElementById('drawerTab-' + t);
+        if (el) el.classList.toggle('active', t === DRAWER_TAB);
+      });
+    }
+
+    function viewDrawerSlotOnChart() {
+      if (!SELECTED_SLOT) return;
+      applyChartPreset(SELECTED_SLOT);
+      closeSlotDrawer();
+      if (ACTIVE_MAIN_TAB !== 'portfolio') switchMainTab('portfolio');
+      showToast(`📈 차트를 ${SELECTED_SLOT} 단독 보기로 전환했습니다.`, 'info', 2800);
+    }
+
+    function renderDrawerContent(allLiveSlots) {
+      if (!DRAWER_OPEN || !allLiveSlots.length) return;
+      const sel = allLiveSlots.find(s => s.key === SELECTED_SLOT) || allLiveSlots[0];
+      if (!sel) return;
+
+      const isEnabled = sel.enabled !== false;
+      const pending = isSlotPending(sel.key);
+      document.getElementById('drawerColorDot').style.background = sel.color;
+      document.getElementById('drawerTitle').textContent = sel.title;
+      document.getElementById('drawerTitle').style.color = sel.color;
+      document.getElementById('drawerStatusBadge').innerHTML = isEnabled
+        ? '<span class="badge green">실행 중</span>'
+        : '<span class="badge slate">⏸️ 일시정지</span>';
+      document.getElementById('drawerPendingBadge').innerHTML = pending ? pendingPillHtml() : '';
+      document.getElementById('drawerSubEq').innerHTML = `
+        <span>${fmtKrw(sel.live_eq)}</span>
+        <span class="${clsSign(sel.live_ret)}">${fmtSignedKrw(sel.live_pnl)} (${fmtSigned(sel.live_ret)})</span>
+        <span class="coin-sub" style="margin:0;">· 낙폭 -${sel.drawdown_pct.toFixed(2)}%</span>
+      `;
+
+      const bodyEl = document.getElementById('drawerBody');
+      if (DRAWER_TAB === 'holdings') {
+        const segments = [];
+        sel.live_positions.forEach((p, idx) => {
+          segments.push({
+            label: p.market.replace('KRW-', ''),
+            role: p.role === 'core' ? '코어' : '알트',
+            pct: p.actual_w_pct,
+            targetPct: p.target_w_pct,
+            val: p.live_val,
+            avgEntry: p.avg_entry,
+            px: p.live_px,
+            pnlPct: p.pnl_pct,
+            pnlKrw: p.pnl_krw,
+            color: ASSET_PALETTE[idx % ASSET_PALETTE.length],
+            isCash: false,
+          });
+        });
+        segments.push({
+          label: 'KRW 현금',
+          role: '현금',
+          pct: sel.live_cash_ratio,
+          targetPct: Math.max(0, 100 - sel.live_positions.reduce((a, b) => a + b.target_w_pct, 0)),
+          val: sel.cash_krw,
+          color: '#475569',
+          isCash: true,
+        });
+
+        const barHtml = segments
+          .filter(sg => sg.pct > 0.05)
+          .map(sg => `<div class="alloc-seg" style="width:${sg.pct.toFixed(2)}%;background:${sg.color};" title="${escHtml(sg.label)} ${sg.pct.toFixed(1)}%"></div>`)
+          .join('');
+        const legHtml = segments
+          .filter(sg => sg.pct > 0.05)
+          .map(sg => `<span><span class="leg-dot" style="display:inline-block;vertical-align:middle;margin-right:4px;background:${sg.color}"></span>${escHtml(sg.label)} <b>${sg.pct.toFixed(1)}%</b></span>`)
+          .join('');
+        const rowsHtml = segments.map(sg => {
+          if (sg.isCash) {
+            return `
+              <tr>
+                <td><span class="leg-dot" style="display:inline-block;vertical-align:middle;margin-right:6px;background:${sg.color}"></span><b>KRW 현금</b> <span class="badge slate">현금</span></td>
+                <td class="r"><b>${sg.pct.toFixed(1)}%</b> <span class="coin-sub">(목표 ${sg.targetPct.toFixed(1)}%)</span></td>
+                <td class="r"><b>${fmtKrw(sg.val)}</b></td>
+                <td class="r" style="color:var(--muted);">-</td>
+                <td class="r flat">-</td>
+              </tr>
+            `;
+          }
+          return `
+            <tr>
+              <td><span class="leg-dot" style="display:inline-block;vertical-align:middle;margin-right:6px;background:${sg.color}"></span><b>${escHtml(sg.label)}</b> <span class="badge slate">${escHtml(sg.role)}</span></td>
+              <td class="r"><b>${sg.pct.toFixed(1)}%</b> <span class="coin-sub">(목표 ${sg.targetPct.toFixed(1)}%)</span></td>
+              <td class="r"><b>${fmtKrw(sg.val)}</b></td>
+              <td class="r">${fmtPx(sg.avgEntry)} → <b>${fmtPx(sg.px)}</b></td>
+              <td class="r ${clsSign(sg.pnlPct)}"><b>${fmtSigned(sg.pnlPct)}</b><div class="coin-sub">${fmtSignedKrw(sg.pnlKrw)}</div></td>
+            </tr>
+          `;
+        }).join('');
+        const baseLbl = sel.base_mode === 'full_compound' ? '운용 Base (전액 복리)' : '운용 Base (B안)';
+
+        bodyEl.innerHTML = `
+          <div class="insp-kpis">
+            <div class="insp-kpi">
+              <div class="insp-kpi-lbl">실시간 총자산</div>
+              <div class="insp-kpi-val">${fmtKrw(sel.live_eq)}</div>
+              <div class="insp-kpi-sub ${clsSign(sel.live_ret)}">${fmtSignedKrw(sel.live_pnl)} (${fmtSigned(sel.live_ret)})</div>
+            </div>
+            <div class="insp-kpi">
+              <div class="insp-kpi-lbl">코인 평가액 / 현금</div>
+              <div class="insp-kpi-val">${fmtKrw(sel.live_hold)}</div>
+              <div class="insp-kpi-sub">현금 ${fmtKrw(sel.cash_krw)} (${sel.live_cash_ratio.toFixed(1)}%)</div>
+            </div>
+            <div class="insp-kpi">
+              <div class="insp-kpi-lbl">${escHtml(baseLbl)}</div>
+              <div class="insp-kpi-val">${fmtMan(sel.base_krw)}</div>
+              <div class="insp-kpi-sub">승격 ↑${fmtMan(sel.next_up_krw)} · 하향 ↓${fmtMan(sel.next_down_krw)}</div>
+            </div>
+            <div class="insp-kpi">
+              <div class="insp-kpi-lbl">납입원금 / 쿠션현금</div>
+              <div class="insp-kpi-val">${fmtKrw(sel.contributed_krw)}</div>
+              <div class="insp-kpi-sub">쿠션 ${fmtKrw(sel.live_buf)} (↑${sel.step_ups}/↓${sel.step_downs})</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="font-size:12px;font-weight:700;color:var(--muted);">보유 자산 실제 비중 분포 (${sel.live_positions.length}종목 + 현금)</div>
+            <div class="alloc-bar">${barHtml}</div>
+            <div class="alloc-legend">${legHtml}</div>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table class="alloc-table">
+              <thead>
+                <tr>
+                  <th>자산</th>
+                  <th class="r">실제 비중 (목표)</th>
+                  <th class="r">평가금액</th>
+                  <th class="r">평단 → 현재가</th>
+                  <th class="r">평가손익</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
+      } else if (DRAWER_TAB === 'specs') {
+        const specRowsHtml = (sel.algo_specs || []).map(sp => `
+          <tr>
+            <td class="spec-cat"><span class="spec-cat-badge ${sp.highlight ? 'hi' : ''}">${escHtml(sp.category)}</span></td>
+            <td class="spec-val ${sp.highlight ? 'hi' : ''}">${escHtml(sp.value)}</td>
+          </tr>
+        `).join('');
+        const summaryDiffHtml = sel.summary_diff
+          ? `<div class="algo-diff-pill" style="border-color:${sel.color}66;">💡 <b>${escHtml(sel.key)} 핵심 차별점:</b> ${escHtml(sel.summary_diff)}</div>`
+          : '';
+        bodyEl.innerHTML = `
+          <div class="algo-spec-box">
+            <div class="algo-spec-head">
+              <div class="algo-spec-title">⚙️ 적용 알고리즘 스펙 (${escHtml(sel.key)})</div>
+              <span class="badge slate">6대 핵심 모듈 구성</span>
+            </div>
+            ${summaryDiffHtml}
+            <table class="algo-spec-table">
+              <tbody>${specRowsHtml}</tbody>
+            </table>
+          </div>
+          <div style="font-size:12px;color:var(--muted);padding:0 2px;">
+            브레이크 상태: <b>${escHtml(sel.dd_stage)}</b> (${sel.dd_mult.toFixed(2)}x) · 월 적립금 ${fmtKrw(sel.monthly_dca_krw || 0)}
+          </div>
+        `;
+      } else {
+        const unlocked = ControlTransport.isUnlocked();
+        const kEsc = escJsAttr(sel.key);
+        if (!unlocked) {
+          bodyEl.innerHTML = `
+            <div class="locked-prompt-box">
+              <div style="font-size:26px;">🔐</div>
+              <div style="font-size:15px;font-weight:800;">제어 모드가 잠겨 있습니다</div>
+              <div style="font-size:12.5px;color:#cbd5e1;max-width:340px;">
+                GitHub Fine-grained PAT를 이 기기에 1회 등록하면 <b>${escHtml(sel.key)}</b> 전략의 일시정지·초기화·복제·긴급 현금화를 바로 실행할 수 있습니다.
+              </div>
+              <button class="btn btn-primary" onclick="openAuthModal()">🔐 제어 모드 켜고 조작하기</button>
+            </div>
+          `;
+        } else {
+          bodyEl.innerHTML = `
+            <div class="ctrl-action-list">
+              <div class="ctrl-action-card">
+                <div class="ctrl-action-info">
+                  <b>${isEnabled ? '⏸️ 이 전략 일시정지' : '▶️ 이 전략 시작(재개)'}</b>
+                  <span>${isEnabled ? '매시간 리밸런싱에서 제외하고 일시정지 상태로 전환합니다.' : '전략을 다시 활성화하여 다음 주기부터 자동 운용합니다.'}</span>
+                </div>
+                <button class="btn ${isEnabled ? 'btn-amber' : 'btn-emerald'}" onclick="dispatchToggleSlot('${kEsc}', ${!isEnabled})">${isEnabled ? '⏸️ 일시정지' : '▶️ 시작(재개)'}</button>
+              </div>
+              <div class="ctrl-action-card">
+                <div class="ctrl-action-info">
+                  <b>🔄 이 슬롯 초기화</b>
+                  <span>포지션과 누적 수익률을 초기 원금(${fmtKrw(sel.capital_krw || getInitCapitalKrw())})으로 되돌립니다.</span>
+                </div>
+                <button class="btn" onclick="confirmSlotAction('reset_slot', '${kEsc}')">🔄 초기화</button>
+              </div>
+              <div class="ctrl-action-card">
+                <div class="ctrl-action-info">
+                  <b>📋 설정 복제</b>
+                  <span>현재 모듈 구성을 그대로 복사해 새 커스텀 슬롯을 만듭니다.</span>
+                </div>
+                <button class="btn btn-primary" onclick="closeSlotDrawer(); openModelModal('clone', '${kEsc}')">📋 복제</button>
+              </div>
+              <div class="ctrl-action-card danger-item">
+                <div class="ctrl-action-info">
+                  <b style="color:#fda4af;">🛑 긴급 현금화</b>
+                  <span>이 슬롯이 보유한 코인을 즉시 100% KRW 현금으로 청산합니다.</span>
+                </div>
+                <button class="btn btn-danger" onclick="confirmSlotAction('panic_cash', '${kEsc}')">🛑 현금화</button>
+              </div>
+              <div class="ctrl-action-card danger-item">
+                <div class="ctrl-action-info">
+                  <b style="color:#fda4af;">🗑️ 슬롯 삭제</b>
+                  <span>${sel.builtin !== false ? '기본 내장 슬롯은 설정을 보존한 채 비활성 상태로 이동합니다.' : '커스텀 슬롯을 보드 설정에서 영구 삭제합니다.'}</span>
+                </div>
+                <button class="btn btn-danger" onclick="confirmSlotAction('remove_slot', '${kEsc}')">🗑️ 삭제</button>
+              </div>
+            </div>
+          `;
+        }
       }
     }
 
@@ -1422,7 +2350,7 @@
 
       if (mode === 'clone' && sourceSlotKey) {
         const src = getAllSlots().find(s => s.key === sourceSlotKey);
-        MODEL_CLONE_SOURCE_ID = src ? (src.id || `${getBoardId()}_${src.key}`) : '';
+        MODEL_CLONE_SOURCE_ID = src ? getSlotId(src) : '';
         document.getElementById('modelModalTitle').textContent = `📋 전략 복제 (${sourceSlotKey} 기반)`;
         document.getElementById('modelSubmitBtn').textContent = '📋 복제 모델 명령 전송';
         if (src) {
@@ -1477,8 +2405,7 @@
     function onSlipModeChange() {
       const isCustom = document.getElementById('mSlipMode').value === 'custom';
       const inp = document.getElementById('mSlipCustom');
-      if (isCustom) inp.classList.remove('hidden');
-      else inp.classList.add('hidden');
+      inp.classList.toggle('hidden', !isCustom);
       updateBacktestPreview();
     }
 
@@ -1636,7 +2563,7 @@
             modules: modulesPayload,
           };
       closeModelModal();
-      await dispatchControlCommand(action, label, payload);
+      await dispatchControlCommand(action, label, payload, { allBoard: true });
     }
 
     // ===== 1:1 A/B Duel Comparison =====
@@ -1645,6 +2572,7 @@
       const sec = document.getElementById('duelSection');
       const btn = document.getElementById('duelToggleBtn');
       if (DUEL_OPEN) {
+        if (ACTIVE_MAIN_TAB !== 'portfolio') switchMainTab('portfolio');
         sec.classList.remove('hidden');
         if (btn) btn.classList.add('active');
         if (DATA) {
@@ -1715,41 +2643,11 @@
       const b = allLiveSlots.find(s => s.key === DUEL_B) || allLiveSlots[allLiveSlots.length - 1];
 
       const kpiItems = [
-        {
-          lbl: '실시간 총자산',
-          va: fmtKrw(a.live_eq),
-          vb: fmtKrw(b.live_eq),
-          diffVal: b.live_eq - a.live_eq,
-          diffTxt: fmtSignedKrw(b.live_eq - a.live_eq),
-        },
-        {
-          lbl: '누적 수익률',
-          va: fmtSigned(a.live_ret),
-          vb: fmtSigned(b.live_ret),
-          diffVal: b.live_ret - a.live_ret,
-          diffTxt: fmtSigned(b.live_ret - a.live_ret, '%p'),
-        },
-        {
-          lbl: '순손익',
-          va: fmtSignedKrw(a.live_pnl),
-          vb: fmtSignedKrw(b.live_pnl),
-          diffVal: b.live_pnl - a.live_pnl,
-          diffTxt: fmtSignedKrw(b.live_pnl - a.live_pnl),
-        },
-        {
-          lbl: '현금 비중',
-          va: a.live_cash_ratio.toFixed(1) + '%',
-          vb: b.live_cash_ratio.toFixed(1) + '%',
-          diffVal: b.live_cash_ratio - a.live_cash_ratio,
-          diffTxt: fmtSigned(b.live_cash_ratio - a.live_cash_ratio, '%p'),
-        },
-        {
-          lbl: '현재 낙폭',
-          va: '-' + a.drawdown_pct.toFixed(2) + '%',
-          vb: '-' + b.drawdown_pct.toFixed(2) + '%',
-          diffVal: a.drawdown_pct - b.drawdown_pct,
-          diffTxt: fmtSigned(b.drawdown_pct - a.drawdown_pct, '%p'),
-        },
+        { lbl: '실시간 총자산', va: fmtKrw(a.live_eq), vb: fmtKrw(b.live_eq), diffVal: b.live_eq - a.live_eq, diffTxt: fmtSignedKrw(b.live_eq - a.live_eq) },
+        { lbl: '누적 수익률', va: fmtSigned(a.live_ret), vb: fmtSigned(b.live_ret), diffVal: b.live_ret - a.live_ret, diffTxt: fmtSigned(b.live_ret - a.live_ret, '%p') },
+        { lbl: '순손익', va: fmtSignedKrw(a.live_pnl), vb: fmtSignedKrw(b.live_pnl), diffVal: b.live_pnl - a.live_pnl, diffTxt: fmtSignedKrw(b.live_pnl - a.live_pnl) },
+        { lbl: '현금 비중', va: a.live_cash_ratio.toFixed(1) + '%', vb: b.live_cash_ratio.toFixed(1) + '%', diffVal: b.live_cash_ratio - a.live_cash_ratio, diffTxt: fmtSigned(b.live_cash_ratio - a.live_cash_ratio, '%p') },
+        { lbl: '현재 낙폭', va: '-' + a.drawdown_pct.toFixed(2) + '%', vb: '-' + b.drawdown_pct.toFixed(2) + '%', diffVal: a.drawdown_pct - b.drawdown_pct, diffTxt: fmtSigned(b.drawdown_pct - a.drawdown_pct, '%p') },
       ];
 
       document.getElementById('duelKpis').innerHTML = kpiItems.map(item => `
@@ -1792,43 +2690,7 @@
       document.getElementById('duelDiffCount').textContent = diffCount > 0 ? `총 ${maxLen}개 중 ${diffCount}개 항목 차이` : '알고리즘 스펙 동일';
     }
 
-    // ===== Collapsible Paused Slots Bar =====
-    function togglePausedBar() {
-      PAUSED_EXPANDED = !PAUSED_EXPANDED;
-      renderPausedBar(getAllSlots().map(computeLiveSlot));
-    }
-
-    function renderPausedBar(allLiveSlots) {
-      const paused = allLiveSlots.filter(s => s.enabled === false);
-      const bar = document.getElementById('pausedBar');
-      const grid = document.getElementById('pausedGrid');
-      if (!paused.length) {
-        bar.classList.add('hidden');
-        return;
-      }
-      bar.classList.remove('hidden');
-      document.getElementById('pausedBarTitle').textContent = `⏸️ 비활성 / 일시정지 슬롯 (${paused.length}개)`;
-      document.getElementById('pausedBarToggleLbl').textContent = PAUSED_EXPANDED ? '접기 ▴' : '펼치기 ▾';
-      if (!PAUSED_EXPANDED) {
-        grid.classList.add('hidden');
-        return;
-      }
-      grid.classList.remove('hidden');
-      const unlocked = ControlTransport.isUnlocked();
-      grid.innerHTML = paused.map(s => `
-        <div class="paused-chip">
-          <div>
-            <div style="font-weight:800;font-size:13.5px;color:${s.color};">${escHtml(s.title)}</div>
-            <div class="coin-sub">${escHtml(s.role)} · ${fmtMan(s.capital_krw || getInitCapitalKrw())} · ${fmtSigned(s.live_ret)}</div>
-          </div>
-          <div style="display:flex;gap:6px;align-items:center;">
-            <button class="btn-sm" onclick="selectSlot('${escJsAttr(s.key)}', true)">🔍 스펙</button>
-            ${unlocked ? `<button class="btn-sm emerald" onclick="dispatchToggleSlot('${escJsAttr(s.key)}', true)">▶️ 활성화/재개</button>` : ''}
-          </div>
-        </div>
-      `).join('');
-    }
-
+    // ===== Board Chrome & Snapshot Loading =====
     function renderBoardChrome() {
       if (!DATA) return;
       const bm = DATA.board_meta || {};
@@ -1860,26 +2722,31 @@
       const activeCount = getActiveSlots().length;
       const layer2El = document.getElementById('layer2Title');
       if (layer2El) {
-        const activeKeysStr = getActiveSlots().map(s => s.key).join('·');
-        layer2El.textContent = `2계층 · 활성 ${activeCount}개 전략 (${activeKeysStr}) 실시간 가상 자산`;
+        layer2El.textContent = `활성 전략 (${activeCount}개) · 카드를 탭해 상세·제어`;
       }
       const btnAll = document.getElementById('btnPresetAll');
-      if (btnAll) {
-        btnAll.textContent = activeCount === 6 ? '6군 전체' : `${activeCount}군 전체`;
-      }
+      if (btnAll) btnAll.textContent = activeCount === 6 ? '6군 전체' : `${activeCount}군 전체`;
 
       const pr = DATA.phase_router;
       const is500m = (pr && Number(pr.tier || 1) >= 2) || initCap >= 500000000;
       const tierLabel = is500m ? '2단계 Phase 0+3 시분할' : '1단계 Phase 0 단독';
       const metaEl = document.getElementById('slotMeta');
-      if (metaEl) {
-        metaEl.textContent = `시작 ${fmtMan(initCap)} 원 · B안 진화형 계단 (승격 +10% / 하향 -10%) · ${tierLabel}`;
-      }
+      if (metaEl) metaEl.textContent = `시작 ${fmtMan(initCap)} 원 · B안 계단 · ${tierLabel}`;
 
       const krwBtn = document.getElementById('btnKrw');
-      if (krwBtn) {
-        krwBtn.textContent = initCap >= 100000000 ? '자산(억 원)' : '자산(만 원)';
+      if (krwBtn) krwBtn.textContent = initCap >= 100000000 ? '억원' : '만원';
+
+      // Populate Order slot filter select
+      const ordSel = document.getElementById('ordSlotSelect');
+      if (ordSel) {
+        const prev = ORDER_FILTER_KEY;
+        const opts = ['<option value="all">전략별 필터...</option>'].concat(
+          getAllSlots().map(s => `<option value="${escHtml(s.key)}">${escHtml(s.key)} · ${escHtml(s.title)}</option>`)
+        );
+        ordSel.innerHTML = opts.join('');
+        ordSel.value = getAllSlots().some(s => s.key === prev) ? prev : 'all';
       }
+      updateManageTabBadge();
     }
 
     async function fetchSnapshot() {
@@ -1891,6 +2758,13 @@
       if (all.length && !all.some(s => s.key === SELECTED_SLOT)) {
         SELECTED_SLOT = active.length ? active[active.length - 1].key : all[all.length - 1].key;
       }
+      // Reconcile staged batch draft with fresh server state
+      all.forEach(s => {
+        const sid = getSlotId(s);
+        if (Object.prototype.hasOwnProperty.call(BATCH_DRAFT, sid) && Boolean(BATCH_DRAFT[sid]) === (s.enabled !== false)) {
+          delete BATCH_DRAFT[sid];
+        }
+      });
       syncControlUi();
       renderAll();
       await fetchLivePrices();
@@ -1912,13 +2786,13 @@
         LIVE_OK = true;
         const nowStr = new Date().toLocaleTimeString('ko-KR', { hour12: false });
         document.getElementById('livePill').className = 'live-pill';
-        document.getElementById('liveText').textContent = 'LIVE · ' + nowStr;
+        document.getElementById('liveText').textContent = 'LIVE';
         document.getElementById('footLive').textContent = nowStr + ' 실시간 수신';
         renderLiveDynamic();
       } catch (e) {
         LIVE_OK = false;
         document.getElementById('livePill').className = 'live-pill stale';
-        document.getElementById('liveText').textContent = '스냅샷 모드';
+        document.getElementById('liveText').textContent = '스냅샷';
         document.getElementById('footLive').textContent = '스냅샷 가격 표시';
       }
     }
@@ -1946,19 +2820,18 @@
       return { ...slot, live_eq: eq, live_hold: hold, live_pnl: pnl, live_ret: retPct, live_cash_ratio: cashRatio, live_buf: bufCash, live_positions: posList };
     }
 
-    function selectSlot(key, scrollToInspector = false) {
-      SELECTED_SLOT = key;
-      renderOrders();
-      renderLiveDynamic();
-      if (scrollToInspector) {
-        const el = document.getElementById('slotInspector');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
+    // ===== Chart Controls =====
+    function getChartPool() {
+      return getAllSlots().filter(s => s.enabled !== false || VISIBLE_SLOTS[s.key] === true);
     }
 
     function toggleChartSlot(key) {
       VISIBLE_SLOTS[key] = (VISIBLE_SLOTS[key] === false);
-      if (DATA) renderChart(getActiveSlots().map(computeLiveSlot));
+      ['btnPresetAll', 'btnPresetTop', 'btnPresetDuel'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active');
+      });
+      if (DATA) renderChart(getChartPool().map(computeLiveSlot));
     }
 
     function applyChartPreset(preset) {
@@ -1966,11 +2839,14 @@
       const isNamedPreset = (preset === 'all' || preset === 'top' || preset === 'duel');
       allSlots.forEach(s => {
         const k = s.key;
-        if (preset === 'all') VISIBLE_SLOTS[k] = true;
+        if (preset === 'all') VISIBLE_SLOTS[k] = (s.enabled !== false);
         else if (preset === 'top') VISIBLE_SLOTS[k] = (k === 'M4' || k === 'M5' || k === 'M6' || k === 'M7');
         else if (preset === 'duel') VISIBLE_SLOTS[k] = (k === 'M6' || k === 'M7');
         else VISIBLE_SLOTS[k] = (k === preset);
       });
+      document.getElementById('btnPresetAll').classList.toggle('active', preset === 'all');
+      document.getElementById('btnPresetTop').classList.toggle('active', preset === 'top');
+      document.getElementById('btnPresetDuel').classList.toggle('active', preset === 'duel');
       if (DATA) {
         const chartPool = isNamedPreset
           ? getActiveSlots()
@@ -1979,10 +2855,26 @@
       }
     }
 
+    function setChartMode(mode) {
+      CHART_MODE = mode;
+      document.getElementById('btnPct').classList.toggle('active', mode === 'pct');
+      document.getElementById('btnKrw').classList.toggle('active', mode === 'krw');
+      if (DATA) renderChart(getChartPool().map(computeLiveSlot));
+    }
+
+    // ===== Orders Filter (Tab 3) =====
     function setOrderFilter(mode) {
-      ORDER_FILTER = mode;
-      document.getElementById('ordAllBtn').className = 'btn-sm' + (mode === 'all' ? ' active' : '');
-      document.getElementById('ordSelBtn').className = 'btn-sm' + (mode === 'selected' ? ' active' : '');
+      ORDER_FILTER_KEY = mode === 'all' ? 'all' : mode;
+      const sel = document.getElementById('ordSlotSelect');
+      if (sel) sel.value = ORDER_FILTER_KEY;
+      document.getElementById('ordAllBtn').classList.toggle('active', ORDER_FILTER_KEY === 'all');
+      renderOrders();
+    }
+
+    function onOrderSlotSelect() {
+      const sel = document.getElementById('ordSlotSelect');
+      ORDER_FILTER_KEY = sel ? sel.value : 'all';
+      document.getElementById('ordAllBtn').classList.toggle('active', ORDER_FILTER_KEY === 'all');
       renderOrders();
     }
 
@@ -1992,17 +2884,15 @@
       const activeKeySet = new Set(getActiveSlots().map(s => s.key));
       const allOrders = DATA.recent_orders || [];
       const activeOrders = allOrders.filter(o => !o.slot_key || activeKeySet.has(o.slot_key));
-      const list = ORDER_FILTER === 'selected'
-        ? allOrders.filter(o => o.slot_key === SELECTED_SLOT)
-        : activeOrders.slice(0, 12);
+      const list = ORDER_FILTER_KEY !== 'all'
+        ? allOrders.filter(o => o.slot_key === ORDER_FILTER_KEY)
+        : activeOrders.slice(0, 15);
       const cnt = activeKeySet.size || 6;
-      document.getElementById('ordersTitle').textContent = ORDER_FILTER === 'selected'
-        ? `최근 모의 체결 내역 (${SELECTED_SLOT} 단독)`
+      document.getElementById('ordersTitle').textContent = ORDER_FILTER_KEY !== 'all'
+        ? `최근 모의 체결 내역 (${ORDER_FILTER_KEY} 단독)`
         : `최근 모의 체결 내역 (${cnt}군 통합)`;
-      const ordAllBtn = document.getElementById('ordAllBtn');
-      if (ordAllBtn) ordAllBtn.textContent = `${cnt}군 통합`;
       if (!list.length) {
-        ordEl.innerHTML = `<div style="color:var(--muted);font-size:13px;">${ORDER_FILTER === 'selected' ? escHtml(SELECTED_SLOT) + ' 전략의 체결 내역이 아직 없습니다 (현금 100% 방어 대기 중).' : '아직 체결 내역이 없습니다.'}</div>`;
+        ordEl.innerHTML = `<div style="color:var(--muted);font-size:13px;">${ORDER_FILTER_KEY !== 'all' ? escHtml(ORDER_FILTER_KEY) + ' 전략의 체결 내역이 아직 없습니다 (현금 100% 방어 대기 중).' : '아직 체결 내역이 없습니다.'}</div>`;
         return;
       }
       ordEl.innerHTML = list.map(o => `
@@ -2022,17 +2912,42 @@
       `).join('');
     }
 
+    // ===== Render Static Snapshot Sections =====
     function renderAll() {
       if (!DATA) return;
       renderBoardChrome();
 
-      const m = DATA.macro;
+      const m = DATA.macro || {};
       const g2 = m.g2 || {};
       const mm = DATA.market_mode || 'SIDEWAYS';
+      const d2 = DATA.d2_linear;
+      const s8 = DATA.s8_trailing_sell;
+      const pr = DATA.phase_router;
 
-      // Layer 1 banner
+      // 1-Line Market Status Strip on Portfolio Tab
+      const stripEl = document.getElementById('marketStrip');
+      const stripTxtEl = document.getElementById('marketStripText');
+      const shortModeMap = {
+        BULL: '🟢 BULL 상승장',
+        SIDEWAYS: '🟡 SIDEWAYS 횡보장',
+        BEAR: '🔴 BEAR 하락장',
+      };
+      if (stripEl) stripEl.className = 'market-strip ' + mm;
+      if (stripTxtEl) {
+        const scoreStr = `${Number(m.v2_score || 0) >= 0 ? '+' : ''}${Number(m.v2_score || 0)}`;
+        const parts = [
+          shortModeMap[mm] || shortModeMap.SIDEWAYS,
+          `거시 ${m.v2_regime || 'NEUTRAL'}(${scoreStr})`,
+          `K5 코어 ${Number(g2.k5_core_mult ?? 1).toFixed(2)}x / 알트 ${Number(g2.k5_alt_mult ?? 1).toFixed(2)}x`,
+        ];
+        if (d2) parts.push(`확산도 ${Number(d2.alt_breadth_pct || 0).toFixed(0)}%`);
+        if (s8) parts.push(`M7 S8 ${Number(s8.active_count || 0)}건`);
+        stripTxtEl.textContent = parts.join(' · ');
+      }
+
+      // Tab 2: Mode Hero Banner
       const banner = document.getElementById('modeBanner');
-      banner.className = 'mode-banner ' + mm;
+      if (banner) banner.className = 'mode-banner ' + mm;
       const modeMap = {
         BULL: ['🟢 상승 모드 (BULL)', 'BTC 1D·4H EMA∩칼만 동시 상승 — 추세 추격 가동'],
         SIDEWAYS: ['🟡 횡보 모드 (SIDEWAYS)', 'BTC 1D·4H 추세 혼조 — 칼만/허들 선별 방어'],
@@ -2040,11 +2955,8 @@
       };
       document.getElementById('modeMain').textContent = (modeMap[mm] || modeMap.SIDEWAYS)[0];
       document.getElementById('modeDesc').textContent = `${(modeMap[mm] || modeMap.SIDEWAYS)[1]} · 거시 v2 ${m.v2_regime} (${m.v2_score >= 0 ? '+' : ''}${m.v2_score}점)`;
-      const m4Core = (1 - 0.5 * (1 - g2.k5_core_mult)).toFixed(2);
-      const m4Alt = (1 - 0.5 * (1 - g2.k5_alt_mult)).toFixed(2);
-      const d2 = DATA.d2_linear;
-      const s8 = DATA.s8_trailing_sell;
-      const pr = DATA.phase_router;
+      const m4Core = (1 - 0.5 * (1 - Number(g2.k5_core_mult ?? 1))).toFixed(2);
+      const m4Alt = (1 - 0.5 * (1 - Number(g2.k5_alt_mult ?? 1))).toFixed(2);
       const d2Pill = d2
         ? `<span class="pill cyan">🚀 M6/M7 확산도 ${Number(d2.alt_breadth_pct || 0).toFixed(0)}% → ${Math.round(Number(d2.eff_core_budget || 0.6) * 100)}:${Math.round(Number(d2.eff_alt_budget || 0.4) * 100)}</span>`
         : '';
@@ -2052,13 +2964,13 @@
         ? `<span class="pill violet">✨ M7(V7) +${Number(s8.kf_z_enter || 0.1).toFixed(2)}σ · S8 15m추적(${Number(s8.active_count || 0)}건) · ${(pr && pr.active_phases ? 'P' + pr.active_phases.join('+P') : 'P0')}</span>`
         : '';
       document.getElementById('k5Pills').innerHTML = `
-        <span class="pill gold">👑 M5/M6/M7(K5) 코어 ${Number(g2.k5_core_mult).toFixed(2)}x · 알트 ${Number(g2.k5_alt_mult).toFixed(2)}x</span>
+        <span class="pill gold">👑 M5/M6/M7(K5) 코어 ${Number(g2.k5_core_mult ?? 1).toFixed(2)}x · 알트 ${Number(g2.k5_alt_mult ?? 1).toFixed(2)}x</span>
         <span class="pill emerald">⚖️ M4(반반) 코어 ${m4Core}x · 알트 ${m4Alt}x</span>
         ${d2Pill}
         ${v7Pill}
       `;
 
-      // Macro 3 alarms
+      // Tab 2: Macro 3 alarms
       const fwBadge = m.fedwatch_stance === 'HAWKISH_HIKE' ? ['red', '매파 · FW-2'] : (m.fedwatch_stance === 'DOVISH_CUT' ? ['green', '비둘기 완화'] : ['slate', '동결 중립']);
       const infBadge = g2.us_infl_hot ? ['red', '인플레 ON'] : ['green', '안정 OFF'];
       const jpBadge = g2.jp_carry_shock ? ['red', '🚨 엔캐리 폭탄'] : (g2.jp_boj_tight ? ['amber', '⚠️ BOJ 긴축 경계'] : ['green', '안정']);
@@ -2066,45 +2978,45 @@
       document.getElementById('macroGrid').innerHTML = `
         <div class="card">
           <div class="alarm-head"><span class="alarm-label">경보 1 · 미국 연준 & 채권</span><span class="badge ${fwBadge[0]}">${fwBadge[1]}</span></div>
-          <div class="alarm-status">미3M ${m.us3m.toFixed(2)}% · 미2Y ${m.us2y.toFixed(2)}%</div>
+          <div class="alarm-status">미3M ${Number(m.us3m || 0).toFixed(2)}% · 미2Y ${Number(m.us2y || 0).toFixed(2)}%</div>
           <div class="metrics-line">
-            <span>미10Y <b>${m.us10y.toFixed(2)}%</b></span>
-            <span>실질 <b>${m.real10y.toFixed(2)}%</b></span>
-            <span>DXY <b>${m.dxy.toFixed(1)}</b></span>
-            <span>금 <b>$${Math.round(m.gold).toLocaleString()}</b></span>
+            <span>미10Y <b>${Number(m.us10y || 0).toFixed(2)}%</b></span>
+            <span>실질 <b>${Number(m.real10y || 0).toFixed(2)}%</b></span>
+            <span>DXY <b>${Number(m.dxy || 0).toFixed(1)}</b></span>
+            <span>금 <b>$${Math.round(Number(m.gold || 0)).toLocaleString()}</b></span>
           </div>
         </div>
         <div class="card">
           <div class="alarm-head"><span class="alarm-label">경보 2 · 미국 물가 파이프라인</span><span class="badge ${infBadge[0]}">${infBadge[1]}</span></div>
           <div class="alarm-status">${g2.us_infl_hot ? '코어 0.90x · 알트 0.65x 감속' : '물가 안정 (1.00x)'}</div>
           <div class="metrics-line">
-            <span>CPI <b>${g2.us_cpi_yoy.toFixed(2)}%</b></span>
-            <span>PPI <b>${g2.us_ppi_yoy.toFixed(2)}%</b></span>
-            <span>Core PCE <b>${g2.us_core_pce_yoy.toFixed(2)}%</b></span>
-            <span>5Y BEI <b>${g2.us_t5yie.toFixed(2)}%</b></span>
+            <span>CPI <b>${Number(g2.us_cpi_yoy || 0).toFixed(2)}%</b></span>
+            <span>PPI <b>${Number(g2.us_ppi_yoy || 0).toFixed(2)}%</b></span>
+            <span>Core PCE <b>${Number(g2.us_core_pce_yoy || 0).toFixed(2)}%</b></span>
+            <span>5Y BEI <b>${Number(g2.us_t5yie || 0).toFixed(2)}%</b></span>
           </div>
         </div>
         <div class="card">
           <div class="alarm-head"><span class="alarm-label">경보 3 · 일본 자금 / 엔 캐리</span><span class="badge ${jpBadge[0]}">${jpBadge[1]}</span></div>
           <div class="alarm-status">${g2.jp_carry_shock ? '코어 0.65x · 알트 0.45x 긴급방어' : (g2.jp_boj_tight ? '코어 1.0x · 알트 0.85x 경계' : '엔캐리 안정 (1.00x)')}</div>
           <div class="metrics-line">
-            <span>일 단기 <b>${g2.jp_rate.toFixed(2)}%</b></span>
-            <span>일 10Y <b>${g2.jp_10y.toFixed(2)}%</b></span>
-            <span>일 CPI <b>${g2.jp_cpi_yoy.toFixed(2)}%</b></span>
-            <span>USD/JPY <b>${g2.usdjpy.toFixed(1)}</b></span>
+            <span>일 단기 <b>${Number(g2.jp_rate || 0).toFixed(2)}%</b></span>
+            <span>일 10Y <b>${Number(g2.jp_10y || 0).toFixed(2)}%</b></span>
+            <span>일 CPI <b>${Number(g2.jp_cpi_yoy || 0).toFixed(2)}%</b></span>
+            <span>USD/JPY <b>${Number(g2.usdjpy || 0).toFixed(1)}</b></span>
           </div>
         </div>
       `;
 
-      document.getElementById('hurdleRef').textContent = `US3M 허들 ${m.us3m.toFixed(2)}%`;
+      document.getElementById('hurdleRef').textContent = `US3M 허들 ${Number(m.us3m || 0).toFixed(2)}%`;
       document.getElementById('btcGateBadge').textContent = DATA.btc_gate_open ? 'BTC 관문 열림 🟢' : 'BTC 관문 닫힘 🔴';
       document.getElementById('btcGateBadge').className = 'badge ' + (DATA.btc_gate_open ? 'green' : 'red');
       document.getElementById('radarMeta').textContent = DATA.btc_gate_open ? 'BTC 4H 칼만 상승 — 알트 출격 가능' : 'BTC 4H 칼만 닫힘 — 관문 열리면 즉시 출격 대기';
-      document.getElementById('footSnap').textContent = DATA.updated_kst + ' KST';
+      document.getElementById('footSnap').textContent = (DATA.updated_kst || '-') + ' KST';
 
       renderOrders();
 
-      // Layer 4 Scorecard
+      // Tab 3: Layer 4 Scorecard
       const sc = DATA.scorecard || {};
       document.getElementById('scoreMeta').textContent = `누적 판단 ${DATA.total_decisions}건 · 채점 완료 ${DATA.total_scored}건`;
       const modes = sc.by_market_mode || [];
@@ -2114,7 +3026,7 @@
         boxes += `
           <div class="score-box">
             <div class="alarm-label">${escHtml(bm.label)} (${bm.count}건)</div>
-            <div class="score-val">${bm.avg_score.toFixed(1)}점</div>
+            <div class="score-val">${Number(bm.avg_score || 0).toFixed(1)}점</div>
             <div class="coin-sub">적중률 ${bm.hit_rate_pct}% · 전략 ${fmtSigned(bm.avg_strat_ret)}</div>
           </div>
         `;
@@ -2123,7 +3035,7 @@
         boxes += `
           <div class="score-box">
             <div class="alarm-label">시차 ${escHtml(h.label)} (${h.count}건)</div>
-            <div class="score-val">${h.avg_score.toFixed(1)}점</div>
+            <div class="score-val">${Number(h.avg_score || 0).toFixed(1)}점</div>
             <div class="coin-sub">적중률 ${h.hit_rate_pct}% · B&H대비 ${fmtSigned(h.avg_edge_bh, '%p')}</div>
           </div>
         `;
@@ -2134,190 +3046,9 @@
       renderLiveDynamic();
     }
 
-    function renderInspector(allLiveSlots, activeLiveSlots) {
-      const tabsEl = document.getElementById('inspTabs');
-      const bodyEl = document.getElementById('inspBody');
-      if (!tabsEl || !bodyEl || !allLiveSlots.length) return;
-
-      const sel = allLiveSlots.find(s => s.key === SELECTED_SLOT) || activeLiveSlots[0] || allLiveSlots[0];
-      const tabSlots = [...activeLiveSlots];
-      if (sel && sel.enabled === false && !tabSlots.some(t => t.key === sel.key)) {
-        tabSlots.push(sel);
-      }
-
-      tabsEl.innerHTML = tabSlots.map(s => `
-        <button class="insp-tab ${s.key === sel.key ? 'active' : ''}" style="${s.key === sel.key ? 'color:' + s.color + ';border-color:' + s.color : ''}" onclick="selectSlot('${escJsAttr(s.key)}')">
-          <span class="leg-dot" style="background:${s.color}"></span>${escHtml(s.key)}${s.enabled === false ? ' ⏸️' : ''}
-        </button>
-      `).join('');
-
-      const segments = [];
-      sel.live_positions.forEach((p, idx) => {
-        segments.push({
-          label: p.market.replace('KRW-', ''),
-          role: p.role === 'core' ? '코어' : '알트',
-          pct: p.actual_w_pct,
-          targetPct: p.target_w_pct,
-          val: p.live_val,
-          qty: p.qty,
-          avgEntry: p.avg_entry,
-          px: p.live_px,
-          pnlPct: p.pnl_pct,
-          pnlKrw: p.pnl_krw,
-          color: ASSET_PALETTE[idx % ASSET_PALETTE.length],
-          isCash: false,
-        });
-      });
-      segments.push({
-        label: 'KRW 현금',
-        role: '현금',
-        pct: sel.live_cash_ratio,
-        targetPct: Math.max(0, 100 - sel.live_positions.reduce((a, b) => a + b.target_w_pct, 0)),
-        val: sel.cash_krw,
-        qty: sel.cash_krw,
-        avgEntry: 1,
-        px: 1,
-        pnlPct: 0,
-        pnlKrw: 0,
-        color: '#475569',
-        isCash: true,
-      });
-
-      const barHtml = segments
-        .filter(sg => sg.pct > 0.05)
-        .map(sg => `<div class="alloc-seg" style="width:${sg.pct.toFixed(2)}%;background:${sg.color};" title="${escHtml(sg.label)} ${sg.pct.toFixed(1)}%"></div>`)
-        .join('');
-
-      const legHtml = segments
-        .filter(sg => sg.pct > 0.05)
-        .map(sg => `<span class="leg-item"><span class="leg-dot" style="background:${sg.color}"></span>${escHtml(sg.label)} <b>${sg.pct.toFixed(1)}%</b></span>`)
-        .join('');
-
-      const rowsHtml = segments.map(sg => {
-        if (sg.isCash) {
-          return `
-            <tr>
-              <td><span class="leg-dot" style="display:inline-block;vertical-align:middle;margin-right:6px;background:${sg.color}"></span><b>KRW 현금</b> <span class="badge slate">현금</span></td>
-              <td class="r"><b>${sg.pct.toFixed(1)}%</b> <span class="coin-sub">(목표 ${sg.targetPct.toFixed(1)}%)</span></td>
-              <td class="r"><b>${fmtKrw(sg.val)}</b></td>
-              <td class="r" style="color:var(--muted);">-</td>
-              <td class="r flat">-</td>
-            </tr>
-          `;
-        }
-        return `
-          <tr>
-            <td><span class="leg-dot" style="display:inline-block;vertical-align:middle;margin-right:6px;background:${sg.color}"></span><b>${escHtml(sg.label)}</b> <span class="badge slate">${escHtml(sg.role)}</span></td>
-            <td class="r"><b>${sg.pct.toFixed(1)}%</b> <span class="coin-sub">(목표 ${sg.targetPct.toFixed(1)}%)</span></td>
-            <td class="r"><b>${fmtKrw(sg.val)}</b></td>
-            <td class="r">${fmtPx(sg.avgEntry)} → <b>${fmtPx(sg.px)}</b></td>
-            <td class="r ${clsSign(sg.pnlPct)}"><b>${fmtSigned(sg.pnlPct)}</b><div class="coin-sub">${fmtSignedKrw(sg.pnlKrw)}</div></td>
-          </tr>
-        `;
-      }).join('');
-
-      const specRowsHtml = (sel.algo_specs || []).map(sp => `
-        <tr>
-          <td class="spec-cat"><span class="spec-cat-badge ${sp.highlight ? 'hi' : ''}">${escHtml(sp.category)}</span></td>
-          <td class="spec-val ${sp.highlight ? 'hi' : ''}">${escHtml(sp.value)}</td>
-        </tr>
-      `).join('');
-
-      const summaryDiffHtml = sel.summary_diff
-        ? `<div class="algo-diff-pill" style="border-color:${sel.color}66;">💡 <b>${escHtml(sel.key)} 핵심 차별점:</b> ${escHtml(sel.summary_diff)}</div>`
-        : '';
-
-      const unlocked = ControlTransport.isUnlocked();
-      const kEsc = escJsAttr(sel.key);
-      const isEnabled = sel.enabled !== false;
-      const adminRowHtml = unlocked ? `
-        <div class="insp-btn-row">
-          <button class="btn-sm ${isEnabled ? 'amber' : 'emerald'}" onclick="dispatchToggleSlot('${kEsc}', ${!isEnabled})">${isEnabled ? '⏸️ 일시정지' : '▶️ 시작(재개)'}</button>
-          <button class="btn-sm" onclick="confirmSlotAction('reset_slot', '${kEsc}')">🔄 리셋</button>
-          <button class="btn-sm" onclick="openModelModal('clone', '${kEsc}')">📋 복제</button>
-          <button class="btn-sm danger" onclick="confirmSlotAction('panic_cash', '${kEsc}')">🛑 긴급 현금화</button>
-          <button class="btn-sm danger" onclick="confirmSlotAction('remove_slot', '${kEsc}')">🗑️ 삭제</button>
-        </div>
-      ` : '';
-
-      const statusTag = !isEnabled ? ' <span class="badge amber">⏸️ 일시정지</span>' : (sel.builtin === false ? ' <span class="badge violet">커스텀</span>' : '');
-      const baseLbl = sel.base_mode === 'full_compound' ? '운용 Base (전액 복리)' : '운용 Base (B안)';
-
-      bodyEl.innerHTML = `
-        <div class="insp-head">
-          <div>
-            <div style="font-size:17px;font-weight:800;color:${sel.color};">${escHtml(sel.title)}${statusTag}</div>
-            <div class="slot-role">${escHtml(sel.role)} · 낙폭 -${sel.drawdown_pct.toFixed(2)}% (브레이크 ${escHtml(sel.dd_stage)} ${sel.dd_mult.toFixed(2)}x)</div>
-          </div>
-          <div class="insp-actions-wrap">
-            <div class="insp-btn-row">
-              <button class="btn-sm" onclick="applyChartPreset('${kEsc}')">📈 차트에 ${escHtml(sel.key)}만 표시</button>
-              <button class="btn-sm" onclick="applyChartPreset('all')">전체 복원</button>
-            </div>
-            ${adminRowHtml}
-          </div>
-        </div>
-
-        <div class="insp-kpis">
-          <div class="insp-kpi">
-            <div class="insp-kpi-lbl">실시간 총자산</div>
-            <div class="insp-kpi-val">${fmtKrw(sel.live_eq)}</div>
-            <div class="insp-kpi-sub ${clsSign(sel.live_ret)}">${fmtSignedKrw(sel.live_pnl)} (${fmtSigned(sel.live_ret)})</div>
-          </div>
-          <div class="insp-kpi">
-            <div class="insp-kpi-lbl">코인 평가액 / 현금</div>
-            <div class="insp-kpi-val">${fmtKrw(sel.live_hold)}</div>
-            <div class="insp-kpi-sub">현금 ${fmtKrw(sel.cash_krw)} (${sel.live_cash_ratio.toFixed(1)}%)</div>
-          </div>
-          <div class="insp-kpi">
-            <div class="insp-kpi-lbl">${escHtml(baseLbl)}</div>
-            <div class="insp-kpi-val">${fmtMan(sel.base_krw)}</div>
-            <div class="insp-kpi-sub">승격 ↑${fmtMan(sel.next_up_krw)} · 하향 ↓${fmtMan(sel.next_down_krw)}</div>
-          </div>
-          <div class="insp-kpi">
-            <div class="insp-kpi-lbl">납입원금 / 쿠션현금</div>
-            <div class="insp-kpi-val">${fmtKrw(sel.contributed_krw)}</div>
-            <div class="insp-kpi-sub">쿠션 ${fmtKrw(sel.live_buf)} (↑${sel.step_ups}/↓${sel.step_downs})</div>
-          </div>
-        </div>
-
-        <div class="algo-spec-box">
-          <div class="algo-spec-head">
-            <div class="algo-spec-title">⚙️ 적용 알고리즘 스펙 (${escHtml(sel.key)})</div>
-            <span class="badge slate">6대 핵심 모듈 구성</span>
-          </div>
-          ${summaryDiffHtml}
-          <table class="algo-spec-table">
-            <tbody>${specRowsHtml}</tbody>
-          </table>
-        </div>
-
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          <div style="font-size:12px;font-weight:700;color:var(--muted);">보유 자산 실제 비중 분포 (${sel.live_positions.length}종목 + 현금)</div>
-          <div class="alloc-bar">${barHtml}</div>
-          <div class="alloc-legend">${legHtml}</div>
-        </div>
-
-        <div style="overflow-x:auto;">
-          <table class="alloc-table">
-            <thead>
-              <tr>
-                <th>자산</th>
-                <th class="r">실제 비중 (목표)</th>
-                <th class="r">평가금액</th>
-                <th class="r">평단 → 현재가</th>
-                <th class="r">평가손익</th>
-              </tr>
-            </thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-        </div>
-      `;
-    }
-
+    // ===== Render Live Price & Interactive Dynamic Views =====
     function renderLiveDynamic() {
       if (!DATA) return;
-      // Top mini ticker
       const btcRow = (DATA.matrix || []).find(x => x.market === 'KRW-BTC');
       const ethRow = (DATA.matrix || []).find(x => x.market === 'KRW-ETH');
       if (btcRow) document.getElementById('topBtc').textContent = fmtPx(getPx('KRW-BTC', btcRow.snap_price));
@@ -2325,33 +3056,56 @@
 
       const allLiveSlots = getAllSlots().map(computeLiveSlot);
       const activeLiveSlots = allLiveSlots.filter(s => s.enabled !== false);
+      const pausedLiveSlots = allLiveSlots.filter(s => s.enabled === false);
+      const unlocked = ControlTransport.isUnlocked();
 
-      // Render active slot cards
+      // Tab 1: Active Strategy Cards
       document.getElementById('slotsGrid').innerHTML = activeLiveSlots.map(s => {
         const clsFeat = s.key === 'M4' ? ' featured-m4' : (s.key === 'M5' ? ' featured-m5' : (s.key === 'M6' ? ' featured-m6' : (s.key === 'M7' ? ' featured-m7' : (s.builtin === false ? ' custom-slot' : ''))));
-        const clsSel = s.key === SELECTED_SLOT ? ' selected' : '';
+        const clsSel = (DRAWER_OPEN && s.key === SELECTED_SLOT) ? ' selected' : '';
+        const pending = isSlotPending(s.key);
+        const clsPend = pending ? ' is-pending' : '';
         const stepSpan = Math.max(1, s.next_up_krw - s.base_krw);
         const stepProg = Math.max(0, Math.min(100, ((s.live_eq - s.base_krw) / stepSpan) * 100));
         const holdsHtml = s.live_positions.length
           ? s.live_positions.map(p => `<span class="hold-chip"><b>${escHtml(p.market.replace('KRW-',''))}</b> ${p.actual_w_pct.toFixed(1)}% <span class="${clsSign(p.pnl_pct)}">(${fmtSigned(p.pnl_pct)})</span></span>`).join('')
           : `<span class="hold-chip" style="color:var(--muted);">현금 100% 대기 중</span>`;
 
+        const kEsc = escJsAttr(s.key);
+        const cardChecked = (pending && Object.prototype.hasOwnProperty.call(OPTIMISTIC_PENDING.targetEnabled, s.key))
+          ? Boolean(OPTIMISTIC_PENDING.targetEnabled[s.key])
+          : true;
+        const quickCtrlHtml = unlocked ? `
+          <div class="slot-quick-actions" onclick="event.stopPropagation()">
+            <label class="toggle-switch sm" title="${escHtml(s.key)} 일시정지">
+              <input type="checkbox" ${cardChecked ? 'checked' : ''} ${pending ? 'disabled' : ''} onchange="dispatchToggleSlot('${kEsc}', this.checked)" />
+              <span class="toggle-slider"></span>
+            </label>
+            <button type="button" class="slot-gear-btn" title="${escHtml(s.key)} 개별 제어" onclick="event.stopPropagation(); openSlotDrawer('${kEsc}', 'control')">⚙️</button>
+          </div>
+        ` : '';
+
         return `
-          <div class="slot-card${clsFeat}${clsSel}" onclick="selectSlot('${escJsAttr(s.key)}', true)">
-            <div class="slot-top">
-              <div>
-                <div class="slot-title" style="color:${s.featured ? s.color : '#f1f5f9'}">${escHtml(s.title)}</div>
+          <div class="slot-card${clsFeat}${clsSel}${clsPend}" data-slot-key="${escHtml(s.key)}" style="border-top-color:${s.color};" onclick="openSlotDrawer('${kEsc}', 'holdings')">
+            <div class="slot-head-row">
+              <div class="slot-title-wrap">
+                <div class="slot-title" style="color:${s.featured ? s.color : '#f1f5f9'}">
+                  <span>${escHtml(s.title)}</span>
+                  ${s.builtin === false ? '<span class="badge violet">커스텀</span>' : ''}
+                  ${pending ? pendingPillHtml() : ''}
+                </div>
                 <div class="slot-role">${escHtml(s.role)}</div>
               </div>
-              <div class="slot-eq">
-                <div class="slot-eq-val">${fmtKrw(s.live_eq)}</div>
-                <div class="slot-pnl ${clsSign(s.live_ret)}">${fmtSignedKrw(s.live_pnl)} (${fmtSigned(s.live_ret)})</div>
-              </div>
+              ${quickCtrlHtml}
+            </div>
+            <div class="slot-metrics-row">
+              <div class="slot-eq-val">${fmtKrw(s.live_eq)}</div>
+              <div class="slot-pnl ${clsSign(s.live_ret)}">${fmtSignedKrw(s.live_pnl)} (${fmtSigned(s.live_ret)})</div>
             </div>
             <div class="bar-wrap">
               <div class="bar-labels">
-                <span>운용 Base <b>${fmtMan(s.base_krw)}</b> (↑${fmtMan(s.next_up_krw)})</span>
-                <span>쿠션 <b>${fmtKrw(s.live_buf)}</b> · 현금 <b>${s.live_cash_ratio.toFixed(1)}%</b></span>
+                <span>Base <b>${fmtMan(s.base_krw)}</b> (↑${fmtMan(s.next_up_krw)})</span>
+                <span>현금 <b>${s.live_cash_ratio.toFixed(1)}%</b> · 쿠션 <b>${fmtKrw(s.live_buf)}</b></span>
               </div>
               <div class="bar-track">
                 <div class="bar-fill" style="width:${Math.max(4, stepProg)}%;background:${s.color};"></div>
@@ -2360,18 +3114,31 @@
             <div class="holdings-wrap">${holdsHtml}</div>
           </div>
         `;
-      }).join('') || '<div class="card" style="color:var(--muted);font-size:13px;">활성화된 전략 슬롯이 없습니다.</div>';
+      }).join('') || '<div class="card" style="color:var(--muted);font-size:13px;">활성화된 전략 슬롯이 없습니다. ⚙️ 전략 관리 탭에서 전략을 켜주세요.</div>';
 
-      // Render Collapsible Paused Slots Bar
-      renderPausedBar(allLiveSlots);
+      // Tab 1: Paused 1-Line Hint
+      const pHint = document.getElementById('pausedHintBar');
+      const pHintText = document.getElementById('pausedHintText');
+      if (pHint && pHintText) {
+        if (pausedLiveSlots.length > 0) {
+          pHint.classList.remove('hidden');
+          const keysStr = pausedLiveSlots.map(s => s.key).join(', ');
+          pHintText.textContent = `⏸️ 비활성 / 일시정지 슬롯 ${pausedLiveSlots.length}개 (${keysStr})`;
+        } else {
+          pHint.classList.add('hidden');
+        }
+      }
 
-      // Render Selected Strategy Detail Inspector
-      renderInspector(allLiveSlots, activeLiveSlots);
-
-      // Render 1:1 Duel Comparison if open
+      // Tab 1: 1:1 Duel Comparison if open
       if (DUEL_OPEN) renderDuel(allLiveSlots);
 
-      // Render Layer 3 matrix & radar with live prices (active slots only in weight chips)
+      // Slide-Over Drawer if open
+      if (DRAWER_OPEN) renderDrawerContent(allLiveSlots);
+
+      // Tab 4: Switchboard
+      renderSwitchboard(allLiveSlots);
+
+      // Tab 2: Matrix & Radar
       const slotKeys = activeLiveSlots.length ? activeLiveSlots.map(s => s.key) : SLOT_KEYS_DEFAULT;
       document.getElementById('matrixList').innerHTML = (DATA.matrix || []).map(row => {
         const px = getPx(row.market, row.snap_price);
@@ -2383,7 +3150,7 @@
         }).join('');
         return `
           <div class="list-row" style="flex-direction:column;align-items:stretch;gap:6px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
               <div>
                 <span class="badge slate" style="margin-right:5px;">${escHtml(row.role)}</span>
                 <span class="coin-name">${escHtml(row.market.replace('KRW-',''))}</span>
@@ -2405,7 +3172,7 @@
           <div class="list-row">
             <div>
               <div class="coin-name">#${idx + 1} ${escHtml(r.market.replace('KRW-',''))} ${hBadge}</div>
-              <div class="coin-sub">RS <b>+${r.rs_7d_pct.toFixed(1)}%p</b> · 거래대금 ${r.val24h_eok}억 · 칼만 +${r.kf_z_4h.toFixed(2)}σ</div>
+              <div class="coin-sub">RS <b>+${Number(r.rs_7d_pct || 0).toFixed(1)}%p</b> · 거래대금 ${r.val24h_eok}억 · 칼만 +${Number(r.kf_z_4h || 0).toFixed(2)}σ</div>
             </div>
             <div class="coin-right">
               <div style="font-weight:800;">${fmtPx(px)}</div>
@@ -2415,19 +3182,12 @@
         `;
       }).join('') || '<div class="coin-sub">현재 조건 통과 대기 알트가 없습니다.</div>';
 
-      renderChart(activeLiveSlots);
+      renderChart(allLiveSlots.filter(s => s.enabled !== false || VISIBLE_SLOTS[s.key] === true));
     }
 
-    function setChartMode(mode) {
-      CHART_MODE = mode;
-      document.getElementById('btnPct').className = 'btn-sm' + (mode === 'pct' ? ' active' : '');
-      document.getElementById('btnKrw').className = 'btn-sm' + (mode === 'krw' ? ' active' : '');
-      if (DATA) renderChart(getActiveSlots().map(computeLiveSlot));
-    }
-
+    // ===== Responsive SVG Equity Chart =====
     function renderChart(liveSlots) {
       const series = DATA.equity_series || {};
-      // Interactive ON/OFF legend toggle buttons
       document.getElementById('chartLegend').innerHTML = liveSlots.map(s => {
         const isOn = VISIBLE_SLOTS[s.key] !== false;
         return `
@@ -2438,14 +3198,12 @@
         `;
       }).join('');
 
-      // Filter to visible slots only
       const visibleSlots = liveSlots.filter(s => VISIBLE_SLOTS[s.key] !== false);
       if (!visibleSlots.length) {
-        document.getElementById('chartWrap').innerHTML = '<div style="height:225px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;">표시할 전략을 위 범례에서 1개 이상 선택하세요.</div>';
+        document.getElementById('chartWrap').innerHTML = '<div style="height:220px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;">표시할 전략을 위 범례에서 1개 이상 선택하세요.</div>';
         return;
       }
 
-      // Build unified sorted timestamp axis across visible slots so late-joining slots align at true time
       const tsSet = new Set();
       const slotLines = visibleSlots.map(s => {
         const pts = (series[s.key] || []).map(p => {
@@ -2469,7 +3227,7 @@
       const pad = Math.max(minPad, (maxV - minV) * 0.18);
       minV -= pad; maxV += pad;
 
-      const W = 720, H = 225, PL = 64, PR = 20, PT = 16, PB = 28;
+      const W = 720, H = 220, PL = 62, PR = 18, PT = 14, PB = 26;
       const PW = W - PL - PR, PH = H - PT - PB;
       const xOfTs = (ts) => {
         const idx = tsIndex[ts] !== undefined ? tsIndex[ts] : (allTs.length - 1);
@@ -2477,7 +3235,6 @@
       };
       const yOf = (v) => PT + (1 - (v - minV) / (maxV - minV)) * PH;
 
-      // Grid lines (4 ticks)
       let gridSvg = '';
       for (let g = 0; g <= 3; g++) {
         const v = minV + ((maxV - minV) * g) / 3;
@@ -2486,22 +3243,19 @@
         gridSvg += `<line x1="${PL}" y1="${y}" x2="${W - PR}" y2="${y}" stroke="rgba(148,163,184,0.12)" stroke-width="1"/>`;
         gridSvg += `<text x="${PL - 8}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="11">${lbl}</text>`;
       }
-      // Baseline (0% or initial capital)
       const yBase = yOf(baseRef);
       gridSvg += `<line x1="${PL}" y1="${yBase}" x2="${W - PR}" y2="${yBase}" stroke="rgba(148,163,184,0.35)" stroke-dasharray="4 4" stroke-width="1"/>`;
 
-      // Lines (aligned to true timestamp X)
       let linesSvg = '';
       slotLines.forEach(l => {
         if (!l.pts.length) return;
         const d = l.pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOfTs(p.ts).toFixed(1)},${yOf(p.val).toFixed(1)}`).join(' ');
-        const sw = l.key === SELECTED_SLOT ? 3.5 : (l.key === 'M7' ? 3.0 : (l.key === 'M6' ? 2.8 : (l.key === 'M5' ? 2.6 : (l.key === 'M4' ? 2.6 : 1.9))));
+        const sw = l.key === SELECTED_SLOT ? 3.4 : (l.key === 'M7' ? 3.0 : (l.key === 'M6' ? 2.8 : (l.key === 'M5' ? 2.5 : (l.key === 'M4' ? 2.5 : 1.9))));
         linesSvg += `<path d="${d}" fill="none" stroke="${l.color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" opacity="${l.featured || l.key === SELECTED_SLOT ? 1 : 0.85}"/>`;
         const last = l.pts[l.pts.length - 1];
-        linesSvg += `<circle cx="${xOfTs(last.ts).toFixed(1)}" cy="${yOf(last.val).toFixed(1)}" r="${l.key === SELECTED_SLOT ? 5.0 : (l.featured ? 4.2 : 3.4)}" fill="${l.color}"/>`;
+        linesSvg += `<circle cx="${xOfTs(last.ts).toFixed(1)}" cy="${yOf(last.val).toFixed(1)}" r="${l.key === SELECTED_SLOT ? 4.8 : (l.featured ? 4.0 : 3.2)}" fill="${l.color}"/>`;
       });
 
-      // X-axis labels (start, mid, LIVE)
       const lblStart = allTs[0] && allTs[0] !== 'LIVE' ? allTs[0].slice(5, 16) : '';
       const lblMid = allTs.length > 2 ? allTs[Math.floor(allTs.length / 2)].slice(5, 16) : '';
       const xSvg = `
@@ -2521,10 +3275,32 @@
 
     async function manualRefresh() {
       const btn = document.getElementById('refreshBtn');
-      btn.textContent = '갱신 중...';
-      try { await fetchSnapshot(); } finally { btn.textContent = '새로고침'; }
+      if (btn) btn.classList.add('spinning');
+      try {
+        await fetchSnapshot();
+        showToast('최신 스냅샷을 갱신했습니다.', 'info', 2200);
+      } catch (e) {
+        showToast('갱신 중 오류가 발생했습니다.', 'error', 3000);
+      } finally {
+        if (btn) btn.classList.remove('spinning');
+      }
     }
 
+    // Close topmost overlay on Escape key
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'Escape') return;
+      if (!document.getElementById('confirmModal').classList.contains('hidden')) {
+        closeConfirmModal();
+      } else if (!document.getElementById('modelModal').classList.contains('hidden')) {
+        closeModelModal();
+      } else if (!document.getElementById('authModal').classList.contains('hidden')) {
+        closeAuthModal();
+      } else if (DRAWER_OPEN) {
+        closeSlotDrawer();
+      }
+    });
+
+    restoreMainTab();
     syncControlUi();
     fetchSnapshot();
     setInterval(fetchLivePrices, 5000);
