@@ -12,5 +12,5 @@
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
   <path d="M96 340 L185 258 L258 298 L398 156" fill="none" stroke="url(#gold)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="398" cy="156" r="24" fill="#10b981"/>
-  <text x="256" y="438" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="68" font-weight="800">M0~M6</text>
+  <text x="256" y="438" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="68" font-weight="800">M0~M7</text>
 </svg>
