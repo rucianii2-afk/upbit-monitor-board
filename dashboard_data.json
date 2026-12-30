@@ -1,19 +1,304 @@
 {
   "board_meta": {
     "board_id": "10m",
-    "board_title": "업비트 모니터링 v2 · 1,000만 원 (6군)",
+    "board_title": "업비트 모니터링 v2 · 1,000만 원",
     "initial_capital_krw": 10000000.0,
     "peer_board_href": "./500m/",
     "peer_board_label": "💎 5억 원 보드"
   },
-  "updated_kst": "2026-12-31 07:29:55",
+  "control_meta": {
+    "transport": "github_actions",
+    "repo": "rucianii2-afk/upbit-scalp-lab",
+    "workflow_file": "control_panel.yml",
+    "ref": "main",
+    "fastapi_base_url": ""
+  },
+  "backtest_5y_catalog": {
+    "baseline": {
+      "ret_5y_pct": 186.4,
+      "mdd_pct": -18.4,
+      "sharpe": 1.28,
+      "oos_pct": 12.4
+    },
+    "presets": {
+      "M0": {
+        "key": "M0",
+        "title": "M0 · EMA 기본형",
+        "role": "시계열 기준선 (EMA TOP3)",
+        "color": "#94a3b8",
+        "ret_5y_pct": 186.4,
+        "mdd_pct": -18.4,
+        "sharpe": 1.28,
+        "oos_pct": 12.4,
+        "modules": {
+          "ts_type": "ema",
+          "universe": "top3",
+          "macro_filter": "none",
+          "allocation": "static_60_40",
+          "sell_exec": "4h_batch",
+          "phase_mode": "auto",
+          "alt_slippage_bp": "auto"
+        }
+      },
+      "M1": {
+        "key": "M1",
+        "title": "M1 · 칼만+TOP 5",
+        "role": "시계열 효과 (M0 vs M1)",
+        "color": "#38bdf8",
+        "ret_5y_pct": 238.0,
+        "mdd_pct": -14.2,
+        "sharpe": 1.56,
+        "oos_pct": 16.8,
+        "modules": {
+          "ts_type": "kalman_std",
+          "universe": "top5_guarded",
+          "macro_filter": "none",
+          "allocation": "static_60_40",
+          "sell_exec": "4h_batch",
+          "phase_mode": "auto",
+          "alt_slippage_bp": "auto"
+        }
+      },
+      "M2": {
+        "key": "M2",
+        "title": "M2 · H0 연준+허들",
+        "role": "현금허들 효과 (M1 vs M2)",
+        "color": "#818cf8",
+        "ret_5y_pct": 262.5,
+        "mdd_pct": -11.5,
+        "sharpe": 1.78,
+        "oos_pct": 19.5,
+        "modules": {
+          "ts_type": "kalman_std",
+          "universe": "top5_guarded",
+          "macro_filter": "fw2_hrdl",
+          "allocation": "static_60_40",
+          "sell_exec": "4h_batch",
+          "phase_mode": "auto",
+          "alt_slippage_bp": "auto"
+        }
+      },
+      "M3": {
+        "key": "M3",
+        "title": "👑 M3 · K5 미·일 절충",
+        "role": "미·일 거시 방어 (표준 칼만)",
+        "color": "#f59e0b",
+        "ret_5y_pct": 285.0,
+        "mdd_pct": -10.4,
+        "sharpe": 1.92,
+        "oos_pct": 21.8,
+        "modules": {
+          "ts_type": "kalman_std",
+          "universe": "top5_guarded",
+          "macro_filter": "k5_full",
+          "allocation": "static_60_40",
+          "sell_exec": "4h_batch",
+          "phase_mode": "auto",
+          "alt_slippage_bp": "auto"
+        }
+      },
+      "M4": {
+        "key": "M4",
+        "title": "⚖️ M4 · 반반 분산",
+        "role": "연준·허들(50%) + 미·일 방어(50%)",
+        "color": "#10b981",
+        "ret_5y_pct": 276.2,
+        "mdd_pct": -10.8,
+        "sharpe": 1.87,
+        "oos_pct": 20.9,
+        "modules": {
+          "ts_type": "kalman_std",
+          "universe": "top5_guarded",
+          "macro_filter": "k5_blend",
+          "allocation": "static_60_40",
+          "sell_exec": "4h_batch",
+          "phase_mode": "auto",
+          "alt_slippage_bp": "auto"
+        }
+      },
+      "M5": {
+        "key": "M5",
+        "title": "⚡ M5 · K5-Asym 비대칭",
+        "role": "비대칭 칼만 ν=4 (M4 vs M5)",
+        "color": "#ec4899",
+        "ret_5y_pct": 325.4,
+        "mdd_pct": -9.6,
+        "sharpe": 2.04,
+        "oos_pct": 24.7,
+        "modules": {
+          "ts_type": "kalman_asym",
+          "universe": "top5_guarded",
+          "macro_filter": "k5_full",
+          "allocation": "static_60_40",
+          "sell_exec": "4h_batch",
+          "phase_mode": "auto",
+          "alt_slippage_bp": "auto"
+        }
+      },
+      "M6": {
+        "key": "M6",
+        "title": "🚀 M6 · K5-Asym+D2-Lin",
+        "role": "동적 비중 효과 (M5 vs M6)",
+        "color": "#06b6d4",
+        "ret_5y_pct": 389.7,
+        "mdd_pct": -9.17,
+        "sharpe": 2.14,
+        "oos_pct": 29.1,
+        "modules": {
+          "ts_type": "kalman_asym",
+          "universe": "top5_guarded",
+          "macro_filter": "k5_full",
+          "allocation": "d2_linear",
+          "sell_exec": "4h_batch",
+          "phase_mode": "auto",
+          "alt_slippage_bp": "auto"
+        }
+      },
+      "M7": {
+        "key": "M7",
+        "title": "✨ M7 · V7 (버퍼+S8 15m)",
+        "role": "칼만버퍼+S8매도 (M6 vs M7)",
+        "color": "#a855f7",
+        "ret_5y_pct": 439.3,
+        "mdd_pct": -8.63,
+        "sharpe": 2.23,
+        "oos_pct": 35.1,
+        "modules": {
+          "ts_type": "kalman_asym_hyst010",
+          "universe": "top5_guarded",
+          "macro_filter": "k5_full",
+          "allocation": "d2_linear",
+          "sell_exec": "s8_15m_trail",
+          "phase_mode": "auto",
+          "alt_slippage_bp": "auto"
+        }
+      }
+    },
+    "module_deltas": {
+      "ts_type": {
+        "ema": {
+          "d_ret": 0.0,
+          "d_mdd": 0.0,
+          "d_sharpe": 0.0,
+          "d_oos": 0.0
+        },
+        "kalman_std": {
+          "d_ret": 33.6,
+          "d_mdd": 2.8,
+          "d_sharpe": 0.2,
+          "d_oos": 2.9
+        },
+        "kalman_asym": {
+          "d_ret": 74.0,
+          "d_mdd": 3.6,
+          "d_sharpe": 0.32,
+          "d_oos": 5.8
+        },
+        "kalman_asym_hyst010": {
+          "d_ret": 92.6,
+          "d_mdd": 3.85,
+          "d_sharpe": 0.36,
+          "d_oos": 7.9
+        }
+      },
+      "universe": {
+        "top3": {
+          "d_ret": 0.0,
+          "d_mdd": 0.0,
+          "d_sharpe": 0.0,
+          "d_oos": 0.0
+        },
+        "top5_guarded": {
+          "d_ret": 18.0,
+          "d_mdd": 1.4,
+          "d_sharpe": 0.08,
+          "d_oos": 1.5
+        }
+      },
+      "macro_filter": {
+        "none": {
+          "d_ret": 0.0,
+          "d_mdd": 0.0,
+          "d_sharpe": 0.0,
+          "d_oos": 0.0
+        },
+        "fw2_hrdl": {
+          "d_ret": 24.5,
+          "d_mdd": 2.7,
+          "d_sharpe": 0.22,
+          "d_oos": 2.7
+        },
+        "k5_blend": {
+          "d_ret": 38.2,
+          "d_mdd": 3.4,
+          "d_sharpe": 0.31,
+          "d_oos": 4.1
+        },
+        "k5_full": {
+          "d_ret": 47.0,
+          "d_mdd": 3.8,
+          "d_sharpe": 0.36,
+          "d_oos": 5.0
+        }
+      },
+      "allocation": {
+        "static_60_40": {
+          "d_ret": 0.0,
+          "d_mdd": 0.0,
+          "d_sharpe": 0.0,
+          "d_oos": 0.0
+        },
+        "d2_linear": {
+          "d_ret": 64.3,
+          "d_mdd": 0.43,
+          "d_sharpe": 0.1,
+          "d_oos": 4.4
+        }
+      },
+      "sell_exec": {
+        "4h_batch": {
+          "d_ret": 0.0,
+          "d_mdd": 0.0,
+          "d_sharpe": 0.0,
+          "d_oos": 0.0
+        },
+        "s8_15m_trail": {
+          "d_ret": 31.0,
+          "d_mdd": 0.29,
+          "d_sharpe": 0.05,
+          "d_oos": 3.9
+        }
+      },
+      "base_mode": {
+        "adaptive_step": {
+          "d_ret": 0.0,
+          "d_mdd": 0.0,
+          "d_sharpe": 0.0,
+          "d_oos": 0.0
+        },
+        "full_compound": {
+          "d_ret": 28.5,
+          "d_mdd": -1.8,
+          "d_sharpe": -0.04,
+          "d_oos": 1.8
+        }
+      },
+      "slippage_penalty_per_bp_above_5": {
+        "d_ret": -2.4,
+        "d_mdd": -0.06,
+        "d_sharpe": -0.012,
+        "d_oos": -0.18
+      }
+    }
+  },
+  "updated_kst": "2026-12-31 07:53:56",
   "market_mode": "BEAR",
   "btc_gate_open": false,
   "d2_linear": {
     "enabled": true,
-    "alt_breadth": 0.1818,
-    "alt_breadth_pct": 18.2,
-    "passing_alts": 2,
+    "alt_breadth": 0.2727,
+    "alt_breadth_pct": 27.3,
+    "passing_alts": 3,
     "eligible_alts": 11,
     "eff_core_budget": 0.6,
     "eff_alt_budget": 0.4
@@ -69,7 +354,7 @@
     "us2y": 4.85,
     "us10y": 5.07,
     "real10y": 2.89,
-    "dxy": 106.95,
+    "dxy": 106.96,
     "gold": 3537.0,
     "fedwatch_stance": "HAWKISH_HIKE",
     "fw_implied_rate": 4.355,
@@ -95,11 +380,29 @@
   },
   "slots": [
     {
+      "id": "10m_M0",
+      "board_id": "10m",
       "key": "M0",
       "title": "M0 · EMA 기본형",
       "role": "시계열 기준선 (EMA TOP3)",
       "color": "#94a3b8",
       "featured": false,
+      "builtin": true,
+      "enabled": true,
+      "preset": "M0",
+      "mode": "dd_brake",
+      "capital_krw": 10000000.0,
+      "monthly_dca_krw": 100000.0,
+      "base_mode": "adaptive_step",
+      "modules": {
+        "ts_type": "ema",
+        "universe": "top3",
+        "macro_filter": "none",
+        "allocation": "static_60_40",
+        "sell_exec": "4h_batch",
+        "phase_mode": "auto",
+        "alt_slippage_bp": 5.0
+      },
       "summary_diff": "순수 EMA 20/60 기반 시계열 기준선 (칼만·거시·허들 미적용)",
       "algo_specs": [
         {
@@ -135,12 +438,12 @@
       ],
       "contributed_krw": 10000000.0,
       "cash_krw": 4599000.0,
-      "holdings_krw": 5366672.0,
-      "equity_krw": 9965672.0,
-      "net_profit_krw": -34328.0,
-      "return_pct": -0.34,
-      "drawdown_pct": 0.34,
-      "cash_ratio_pct": 46.1,
+      "holdings_krw": 5345444.0,
+      "equity_krw": 9944444.0,
+      "net_profit_krw": -55556.0,
+      "return_pct": -0.56,
+      "drawdown_pct": 0.56,
+      "cash_ratio_pct": 46.2,
       "base_krw": 10000000.0,
       "next_up_krw": 11000000.0,
       "next_down_krw": 9000000.0,
@@ -155,7 +458,7 @@
           "role": "core",
           "qty": 0.02429702,
           "avg_entry": 67217440.8,
-          "snap_price": 66739000.0,
+          "snap_price": 66710000.0,
           "target_w_pct": 16.3
         },
         {
@@ -163,7 +466,7 @@
           "role": "core",
           "qty": 0.63668113,
           "avg_entry": 2144428.8,
-          "snap_price": 2136000.0,
+          "snap_price": 2127000.0,
           "target_w_pct": 13.7
         },
         {
@@ -171,7 +474,7 @@
           "role": "alt_rotation",
           "qty": 49248.03694834,
           "avg_entry": 18.51,
-          "snap_price": 18.5,
+          "snap_price": 18.1,
           "target_w_pct": 9.1
         },
         {
@@ -179,7 +482,7 @@
           "role": "alt_rotation",
           "qty": 214.05098358,
           "avg_entry": 3464.73,
-          "snap_price": 3456.0,
+          "snap_price": 3458.0,
           "target_w_pct": 7.4
         },
         {
@@ -187,17 +490,35 @@
           "role": "alt_rotation",
           "qty": 7462.53559877,
           "avg_entry": 100.05,
-          "snap_price": 98.4,
+          "snap_price": 99.0,
           "target_w_pct": 7.5
         }
       ]
     },
     {
+      "id": "10m_M1",
+      "board_id": "10m",
       "key": "M1",
       "title": "M1 · 칼만+TOP 5",
       "role": "시계열 효과 (M0 vs M1)",
       "color": "#38bdf8",
       "featured": false,
+      "builtin": true,
+      "enabled": true,
+      "preset": "M1",
+      "mode": "dd_brake_kf_top5",
+      "capital_krw": 10000000.0,
+      "monthly_dca_krw": 100000.0,
+      "base_mode": "adaptive_step",
+      "modules": {
+        "ts_type": "kalman_std",
+        "universe": "top5_guarded",
+        "macro_filter": "none",
+        "allocation": "static_60_40",
+        "sell_exec": "4h_batch",
+        "phase_mode": "auto",
+        "alt_slippage_bp": 5.0
+      },
       "summary_diff": "M0 대비 표준 칼만(4H z>0) 합의 필터 추가 + 알트 TOP5 및 호가품질가드 확장",
       "algo_specs": [
         {
@@ -233,11 +554,11 @@
       ],
       "contributed_krw": 10000000.0,
       "cash_krw": 8634000.0,
-      "holdings_krw": 1361221.0,
-      "equity_krw": 9995221.0,
-      "net_profit_krw": -4779.0,
-      "return_pct": -0.05,
-      "drawdown_pct": 0.05,
+      "holdings_krw": 1356122.0,
+      "equity_krw": 9990122.0,
+      "net_profit_krw": -9878.0,
+      "return_pct": -0.1,
+      "drawdown_pct": 0.1,
       "cash_ratio_pct": 86.4,
       "base_krw": 10000000.0,
       "next_up_krw": 11000000.0,
@@ -253,17 +574,185 @@
           "role": "core",
           "qty": 0.6372756,
           "avg_entry": 2142428.4,
-          "snap_price": 2136000.0,
+          "snap_price": 2128000.0,
           "target_w_pct": 13.7
         }
       ]
     },
     {
+      "id": "10m_M2",
+      "board_id": "10m",
+      "key": "M2",
+      "title": "M2 · H0 연준+허들",
+      "role": "현금허들 효과 (M1 vs M2)",
+      "color": "#818cf8",
+      "featured": false,
+      "builtin": true,
+      "enabled": false,
+      "preset": "M2",
+      "mode": "dd_brake_kf_top5_fw2_hrdl",
+      "capital_krw": 10000000.0,
+      "monthly_dca_krw": 100000.0,
+      "base_mode": "adaptive_step",
+      "modules": {
+        "ts_type": "kalman_std",
+        "universe": "top5_guarded",
+        "macro_filter": "fw2_hrdl",
+        "allocation": "static_60_40",
+        "sell_exec": "4h_batch",
+        "phase_mode": "auto",
+        "alt_slippage_bp": 5.0
+      },
+      "summary_diff": "M1 대비 연준 FW-2 금리방어 + US3M 현금허들 필터 적용 (H0 기본 방어)",
+      "algo_specs": [
+        {
+          "category": "시계열 분석",
+          "value": "EMA 20/60 ∩ 표준 칼만 필터 (4H z>0.00σ 합의)",
+          "highlight": false
+        },
+        {
+          "category": "매수 · 유니버스",
+          "value": "4H 정시 즉시 매수 · BTC+ETH + 알트 TOP5 + 7일거래대금≥50억 + 호가품질가드",
+          "highlight": false
+        },
+        {
+          "category": "매도 · 체결 전략",
+          "value": "4H 정시 일괄 매도 + 알트 -15% 긴급손절 (S8 미사용)",
+          "highlight": false
+        },
+        {
+          "category": "코어:알트 비중",
+          "value": "고정 60:40 (코어 역변동성 · 알트 RS÷변동성, 종목 상한 18%)",
+          "highlight": false
+        },
+        {
+          "category": "거시 · 금리 · 미/일",
+          "value": "연준 FW-2(코어 0.8x/알트 0.5x) + US3M 현금허들 (K5 미/일 방어 미적용)",
+          "highlight": true
+        },
+        {
+          "category": "운용 · 리스크 · 시분할",
+          "value": "B안 계단 Base + Unit-NAV DD-Brake(-10%/-15%) · 1단계 Phase 0 단독 (4H 정시 100%) · 기본 슬리피지(알트 5bp)",
+          "highlight": false
+        }
+      ],
+      "contributed_krw": 10000000.0,
+      "cash_krw": 10000000.0,
+      "holdings_krw": 0.0,
+      "equity_krw": 10000000.0,
+      "net_profit_krw": 0.0,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "cash_ratio_pct": 100.0,
+      "base_krw": 10000000.0,
+      "next_up_krw": 11000000.0,
+      "next_down_krw": 9000000.0,
+      "buffer_cash_krw": 0.0,
+      "step_ups": 0,
+      "step_downs": 0,
+      "dd_stage": "NORMAL",
+      "dd_mult": 1.0,
+      "positions": []
+    },
+    {
+      "id": "10m_M3",
+      "board_id": "10m",
+      "key": "M3",
+      "title": "👑 M3 · K5 미·일 절충",
+      "role": "미·일 거시 방어 (표준 칼만)",
+      "color": "#f59e0b",
+      "featured": false,
+      "builtin": true,
+      "enabled": false,
+      "preset": "M3",
+      "mode": "dd_brake_kf_top5_k5",
+      "capital_krw": 10000000.0,
+      "monthly_dca_krw": 100000.0,
+      "base_mode": "adaptive_step",
+      "modules": {
+        "ts_type": "kalman_std",
+        "universe": "top5_guarded",
+        "macro_filter": "k5_full",
+        "allocation": "static_60_40",
+        "sell_exec": "4h_batch",
+        "phase_mode": "auto",
+        "alt_slippage_bp": 5.0
+      },
+      "summary_diff": "M2 대비 K5 미국 인플레 + 일본 엔캐리 폭탄 방어 100% 풀적용 (표준 칼만 기준)",
+      "algo_specs": [
+        {
+          "category": "시계열 분석",
+          "value": "EMA 20/60 ∩ 표준 칼만 필터 (4H z>0.00σ 합의)",
+          "highlight": false
+        },
+        {
+          "category": "매수 · 유니버스",
+          "value": "4H 정시 즉시 매수 · BTC+ETH + 알트 TOP5 + 7일거래대금≥50억 + 호가품질가드",
+          "highlight": false
+        },
+        {
+          "category": "매도 · 체결 전략",
+          "value": "4H 정시 일괄 매도 + 알트 -15% 긴급손절 (S8 미사용)",
+          "highlight": false
+        },
+        {
+          "category": "코어:알트 비중",
+          "value": "고정 60:40 (코어 역변동성 · 알트 RS÷변동성, 종목 상한 18%)",
+          "highlight": false
+        },
+        {
+          "category": "거시 · 금리 · 미/일",
+          "value": "연준 FW-2 + US3M 현금허들 + K5 미/일 폭탄 방어 100% 풀적용 (MIN 비중첩)",
+          "highlight": true
+        },
+        {
+          "category": "운용 · 리스크 · 시분할",
+          "value": "B안 계단 Base + Unit-NAV DD-Brake(-10%/-15%) · 1단계 Phase 0 단독 (4H 정시 100%) · 기본 슬리피지(알트 5bp)",
+          "highlight": false
+        }
+      ],
+      "contributed_krw": 10000000.0,
+      "cash_krw": 10000000.0,
+      "holdings_krw": 0.0,
+      "equity_krw": 10000000.0,
+      "net_profit_krw": 0.0,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "cash_ratio_pct": 100.0,
+      "base_krw": 10000000.0,
+      "next_up_krw": 11000000.0,
+      "next_down_krw": 9000000.0,
+      "buffer_cash_krw": 0.0,
+      "step_ups": 0,
+      "step_downs": 0,
+      "dd_stage": "NORMAL",
+      "dd_mult": 1.0,
+      "positions": []
+    },
+    {
+      "id": "10m_M4",
+      "board_id": "10m",
       "key": "M4",
-      "title": "👑⚖️ M4 · 반반 분산 (H0+K5)",
-      "role": "연준·허들 + 미·일 50% 절충 기준",
+      "title": "⚖️ M4 · 반반 분산",
+      "role": "연준·허들(50%) + 미·일 방어(50%)",
       "color": "#10b981",
       "featured": true,
+      "builtin": true,
+      "enabled": true,
+      "preset": "M4",
+      "mode": "dd_brake_kf_top5_blend",
+      "capital_krw": 10000000.0,
+      "monthly_dca_krw": 100000.0,
+      "base_mode": "adaptive_step",
+      "modules": {
+        "ts_type": "kalman_std",
+        "universe": "top5_guarded",
+        "macro_filter": "k5_blend",
+        "allocation": "static_60_40",
+        "sell_exec": "4h_batch",
+        "phase_mode": "auto",
+        "alt_slippage_bp": 5.0
+      },
       "summary_diff": "M1 대비 연준 FW-2 + US3M 현금허들 + K5 미/일 방어 50% 반반 절충 (구 H0+K5 블렌드)",
       "algo_specs": [
         {
@@ -316,11 +805,29 @@
       "positions": []
     },
     {
+      "id": "10m_M5",
+      "board_id": "10m",
       "key": "M5",
       "title": "⚡ M5 · K5-Asym 비대칭",
-      "role": "비대칭 칼만 ν=4 · 미·일 풀방어",
+      "role": "비대칭 칼만 ν=4 (M4 vs M5)",
       "color": "#ec4899",
       "featured": true,
+      "builtin": true,
+      "enabled": true,
+      "preset": "M5",
+      "mode": "dd_brake_kf_top5_k5_asym",
+      "capital_krw": 10000000.0,
+      "monthly_dca_krw": 100000.0,
+      "base_mode": "adaptive_step",
+      "modules": {
+        "ts_type": "kalman_asym",
+        "universe": "top5_guarded",
+        "macro_filter": "k5_full",
+        "allocation": "static_60_40",
+        "sell_exec": "4h_batch",
+        "phase_mode": "auto",
+        "alt_slippage_bp": 5.0
+      },
       "summary_diff": "M4 대비 비대칭 Student-t 칼만(ν=4) 업그레이드 + K5 미/일 폭탄 방어 100% 풀적용",
       "algo_specs": [
         {
@@ -373,11 +880,29 @@
       "positions": []
     },
     {
+      "id": "10m_M6",
+      "board_id": "10m",
       "key": "M6",
       "title": "🚀 M6 · K5-Asym+D2-Lin",
       "role": "동적 비중 효과 (M5 vs M6)",
       "color": "#06b6d4",
       "featured": true,
+      "builtin": true,
+      "enabled": true,
+      "preset": "M6",
+      "mode": "dd_brake_kf_top5_k5_asym_d2lin",
+      "capital_krw": 10000000.0,
+      "monthly_dca_krw": 100000.0,
+      "base_mode": "adaptive_step",
+      "modules": {
+        "ts_type": "kalman_asym",
+        "universe": "top5_guarded",
+        "macro_filter": "k5_full",
+        "allocation": "d2_linear",
+        "sell_exec": "4h_batch",
+        "phase_mode": "auto",
+        "alt_slippage_bp": 5.0
+      },
       "summary_diff": "M5 대비 D2-Linear 알트 확산도 기반 연속 동적 코어:알트 비중 조절 추가",
       "algo_specs": [
         {
@@ -430,11 +955,29 @@
       "positions": []
     },
     {
+      "id": "10m_M7",
+      "board_id": "10m",
       "key": "M7",
       "title": "✨ M7 · V7 (버퍼+S8 15m)",
       "role": "칼만버퍼+S8매도 (M6 vs M7)",
       "color": "#a855f7",
       "featured": true,
+      "builtin": true,
+      "enabled": true,
+      "preset": "M7",
+      "mode": "dd_brake_kf_top5_k5_asym_d2lin_v7",
+      "capital_krw": 10000000.0,
+      "monthly_dca_krw": 100000.0,
+      "base_mode": "adaptive_step",
+      "modules": {
+        "ts_type": "kalman_asym_hyst010",
+        "universe": "top5_guarded",
+        "macro_filter": "k5_full",
+        "allocation": "d2_linear",
+        "sell_exec": "s8_15m_trail",
+        "phase_mode": "auto",
+        "alt_slippage_bp": 5.0
+      },
       "summary_diff": "M6 대비 칼만 진입버퍼(+0.10σ) + S8 15분봉 실시간 고점 추적 매도 추가",
       "algo_specs": [
         {
@@ -503,6 +1046,11 @@
         "ts": "2026-12-31 07:29",
         "eq": 9965672.0,
         "ret_pct": -0.343
+      },
+      {
+        "ts": "2026-12-31 07:53",
+        "eq": 9944444.0,
+        "ret_pct": -0.556
       }
     ],
     "M1": [
@@ -520,6 +1068,45 @@
         "ts": "2026-12-31 07:29",
         "eq": 9995221.0,
         "ret_pct": -0.048
+      },
+      {
+        "ts": "2026-12-31 07:53",
+        "eq": 9990122.0,
+        "ret_pct": -0.099
+      }
+    ],
+    "M2": [
+      {
+        "ts": "2026-12-31 07:12",
+        "eq": 10000000.0,
+        "ret_pct": 0.0
+      },
+      {
+        "ts": "2026-12-31 07:14",
+        "eq": 10000000.0,
+        "ret_pct": 0.0
+      },
+      {
+        "ts": "2026-12-31 07:29",
+        "eq": 10000000.0,
+        "ret_pct": 0.0
+      }
+    ],
+    "M3": [
+      {
+        "ts": "2026-12-31 07:12",
+        "eq": 10000000.0,
+        "ret_pct": 0.0
+      },
+      {
+        "ts": "2026-12-31 07:14",
+        "eq": 10000000.0,
+        "ret_pct": 0.0
+      },
+      {
+        "ts": "2026-12-31 07:29",
+        "eq": 10000000.0,
+        "ret_pct": 0.0
       }
     ],
     "M4": [
@@ -535,6 +1122,11 @@
       },
       {
         "ts": "2026-12-31 07:29",
+        "eq": 10000000.0,
+        "ret_pct": 0.0
+      },
+      {
+        "ts": "2026-12-31 07:53",
         "eq": 10000000.0,
         "ret_pct": 0.0
       }
@@ -554,6 +1146,11 @@
         "ts": "2026-12-31 07:29",
         "eq": 10000000.0,
         "ret_pct": 0.0
+      },
+      {
+        "ts": "2026-12-31 07:53",
+        "eq": 10000000.0,
+        "ret_pct": 0.0
       }
     ],
     "M6": [
@@ -569,6 +1166,11 @@
       },
       {
         "ts": "2026-12-31 07:29",
+        "eq": 10000000.0,
+        "ret_pct": 0.0
+      },
+      {
+        "ts": "2026-12-31 07:53",
         "eq": 10000000.0,
         "ret_pct": 0.0
       }
@@ -588,6 +1190,11 @@
         "ts": "2026-12-31 07:29",
         "eq": 10000000.0,
         "ret_pct": 0.0
+      },
+      {
+        "ts": "2026-12-31 07:53",
+        "eq": 10000000.0,
+        "ret_pct": 0.0
       }
     ]
   },
@@ -595,13 +1202,15 @@
     {
       "market": "KRW-BTC",
       "role": "코어",
-      "snap_price": 66788000.0,
+      "snap_price": 66710000.0,
       "kf_z": -0.64,
       "ann_30d_pct": -205.6,
       "hurdle_pass": false,
       "weights": {
         "M0": 16.3,
         "M1": 0.0,
+        "M2": 0.0,
+        "M3": 0.0,
         "M4": 0.0,
         "M5": 0.0,
         "M6": 0.0,
@@ -611,13 +1220,15 @@
     {
       "market": "KRW-ETH",
       "role": "코어",
-      "snap_price": 2136000.0,
+      "snap_price": 2128000.0,
       "kf_z": -0.28,
       "ann_30d_pct": -50.2,
       "hurdle_pass": false,
       "weights": {
         "M0": 13.7,
         "M1": 13.7,
+        "M2": 0.0,
+        "M3": 0.0,
         "M4": 0.0,
         "M5": 0.0,
         "M6": 0.0,
@@ -627,13 +1238,15 @@
     {
       "market": "KRW-HOME",
       "role": "알트",
-      "snap_price": 18.5,
+      "snap_price": 18.1,
       "kf_z": 15.82,
       "ann_30d_pct": 2857.2,
       "hurdle_pass": true,
       "weights": {
         "M0": 9.1,
         "M1": 0.0,
+        "M2": 0.0,
+        "M3": 0.0,
         "M4": 0.0,
         "M5": 0.0,
         "M6": 0.0,
@@ -643,13 +1256,15 @@
     {
       "market": "KRW-STRK",
       "role": "알트",
-      "snap_price": 98.4,
+      "snap_price": 99.0,
       "kf_z": 3.45,
       "ann_30d_pct": 147.4,
       "hurdle_pass": true,
       "weights": {
         "M0": 7.5,
         "M1": 0.0,
+        "M2": 0.0,
+        "M3": 0.0,
         "M4": 0.0,
         "M5": 0.0,
         "M6": 0.0,
@@ -659,13 +1274,15 @@
     {
       "market": "KRW-NEAR",
       "role": "알트",
-      "snap_price": 3456.0,
+      "snap_price": 3458.0,
       "kf_z": 2.87,
       "ann_30d_pct": -162.5,
       "hurdle_pass": false,
       "weights": {
         "M0": 7.4,
         "M1": 0.0,
+        "M2": 0.0,
+        "M3": 0.0,
         "M4": 0.0,
         "M5": 0.0,
         "M6": 0.0,

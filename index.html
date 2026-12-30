@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="업비트 v2 · 6군" />
+  <meta name="apple-mobile-web-app-title" content="업비트 v3 · 6군" />
   <meta name="theme-color" content="#0b1120" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
-  <title>업비트 모니터링 v2 · 1,000만 원 (6군)</title>
+  <title>업비트 모니터링 v2 · 1,000만 원</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -24,6 +24,7 @@
       --amber: #f59e0b;
       --blue: #38bdf8;
       --indigo: #818cf8;
+      --violet: #a855f7;
       --radius: 16px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -34,7 +35,8 @@
       font-size: 15px; line-height: 1.45;
       overflow-x: hidden;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 14px 14px 48px; }
+    .hidden { display: none !important; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 14px 14px 56px; }
     /* Sticky top bar */
     .topbar {
       position: sticky; top: 0; z-index: 30;
@@ -79,15 +81,121 @@
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.26), rgba(168, 85, 247, 0.20));
       color: #fcd34d; border-color: rgba(245, 158, 11, 0.48);
     }
-    .top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .ticker-mini { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
     .ticker-mini b { color: var(--text); }
     .btn {
       background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      padding: 7px 13px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+      padding: 7px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      transition: all 0.15s ease; white-space: nowrap;
     }
     .btn:active { transform: scale(0.97); }
     .btn.active { background: rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; }
+    .btn-ctrl-lock.unlocked {
+      background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #0284c7); color: #fff; border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+    .btn-emerald {
+      background: rgba(16, 185, 129, 0.20); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+    .btn-amber {
+      background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.18); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.48);
+    }
+    .btn-danger-solid {
+      background: linear-gradient(135deg, #e11d48, #be123c); color: #fff; border: 1px solid rgba(251, 113, 133, 0.6);
+    }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    /* Control Console Bar (only visible when unlocked) */
+    .ctrl-bar {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .ctrl-bar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ctrl-bar-title { font-size: 13px; font-weight: 800; color: #6ee7b7; }
+    .ctrl-bar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    /* Live GitHub Actions Job Status Banner */
+    .job-banner {
+      border-radius: 14px; padding: 11px 14px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.42);
+      font-size: 13px; font-weight: 700; color: #e0f2fe;
+    }
+    .job-banner.success { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.48); color: #d1fae5; }
+    .job-banner.error { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.48); color: #ffe4e6; }
+    .job-banner a { color: #7dd3fc; text-decoration: underline; font-size: 12px; }
+
+    /* 1:1 Duel Comparison Section */
+    .duel-card {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.96), var(--surface));
+      border: 1px solid rgba(168, 85, 247, 0.44);
+      border-radius: var(--radius); padding: 15px 16px; margin-top: 12px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .duel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .duel-selectors {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center;
+    }
+    @media (max-width: 600px) { .duel-selectors { grid-template-columns: 1fr; } }
+    .sel-input, .txt-input {
+      width: 100%; background: rgba(11, 17, 32, 0.85); color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 10px;
+      padding: 8px 11px; font-size: 13.5px; font-weight: 600; outline: none;
+    }
+    .sel-input:focus, .txt-input:focus { border-color: #38bdf8; }
+    .duel-kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    @media (max-width: 820px) { .duel-kpis { grid-template-columns: repeat(2, 1fr); } }
+    .duel-kpi {
+      background: rgba(11, 17, 32, 0.65); border: 1px solid var(--border);
+      border-radius: 11px; padding: 10px 11px; font-variant-numeric: tabular-nums;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .duel-kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .duel-kpi-row { display: flex; justify-content: space-between; font-size: 12.5px; gap: 6px; }
+    .duel-delta {
+      margin-top: 2px; padding-top: 4px; border-top: 1px dashed rgba(148,163,184,0.2);
+      font-size: 11.5px; font-weight: 800; display: flex; justify-content: space-between;
+    }
+    .duel-spec-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .duel-spec-table th {
+      text-align: left; padding: 7px 8px; font-size: 11.5px; color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .duel-spec-table td {
+      padding: 8px 8px; border-bottom: 1px solid rgba(148, 163, 184, 0.10); vertical-align: top; line-height: 1.45;
+    }
+    .duel-spec-table tr.diff-row {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.12), rgba(168, 85, 247, 0.12));
+    }
+    .duel-spec-table tr.diff-row td { color: #fef3c7; font-weight: 600; }
+
+    /* Collapsible Paused Slots Bar */
+    .paused-bar {
+      background: rgba(15, 23, 42, 0.72); border: 1px dashed rgba(148, 163, 184, 0.30);
+      border-radius: 14px; padding: 10px 14px; margin-top: 10px;
+    }
+    .paused-bar-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer;
+      user-select: none;
+    }
+    .paused-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px;
+    }
+    @media (max-width: 680px) { .paused-grid { grid-template-columns: 1fr; } }
+    .paused-chip {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
 
     .sec-head {
       display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap;
@@ -101,7 +209,7 @@
       border-radius: var(--radius); padding: 16px 18px;
       border: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-      margin-top: 10px;
+      margin-top: 6px;
     }
     .mode-banner.BEAR { background: linear-gradient(135deg, rgba(244,63,94,0.16), rgba(19,28,49,0.95)); border-color: rgba(244,63,94,0.38); }
     .mode-banner.SIDEWAYS { background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(19,28,49,0.95)); border-color: rgba(245,158,11,0.38); }
@@ -134,6 +242,7 @@
     .badge.red { background: rgba(244,63,94,0.18); color: #fda4af; }
     .badge.amber { background: rgba(245,158,11,0.18); color: #fcd34d; }
     .badge.green { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+    .badge.violet { background: rgba(168,85,247,0.20); color: #e9d5ff; }
     .badge.slate { background: rgba(148,163,184,0.16); color: #cbd5e1; }
     .alarm-status { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
     .metrics-line { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -149,6 +258,9 @@
     }
     .btn-sm:active { transform: scale(0.97); }
     .btn-sm.active { background: rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; }
+    .btn-sm.danger { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.44); color: #fda4af; }
+    .btn-sm.emerald { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+    .btn-sm.amber { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.44); color: #fcd34d; }
     .legend { display: flex; flex-wrap: wrap; gap: 6px 8px; font-size: 12px; }
     .leg-btn {
       display: inline-flex; align-items: center; gap: 6px; font-weight: 700;
@@ -185,6 +297,8 @@
       display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
       padding-bottom: 10px; border-bottom: 1px solid var(--border);
     }
+    .insp-actions-wrap { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+    .insp-btn-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
     .insp-kpis {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
     }
@@ -249,7 +363,7 @@
       .algo-spec-table { font-size: 12px; }
     }
 
-    /* 6-Slot Cards */
+    /* Slot Cards */
     .slots-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
     @media (max-width: 680px) { .slots-grid { grid-template-columns: 1fr; } }
     .slot-card {
@@ -266,6 +380,7 @@
     .slot-card.featured-m5 { border-color: rgba(236, 72, 153, 0.52); background: linear-gradient(180deg, rgba(236,72,153,0.08), var(--surface)); }
     .slot-card.featured-m6 { border-color: rgba(6, 182, 212, 0.55); background: linear-gradient(180deg, rgba(6,182,212,0.09), var(--surface)); }
     .slot-card.featured-m7 { border-color: rgba(168, 85, 247, 0.62); background: linear-gradient(180deg, rgba(168,85,247,0.11), var(--surface)); }
+    .slot-card.custom-slot { border-color: rgba(56, 189, 248, 0.42); background: linear-gradient(180deg, rgba(56,189,248,0.07), var(--surface)); }
     .slot-card.selected { box-shadow: 0 0 0 2px #38bdf8; border-color: #38bdf8; }
     .slot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .slot-title { font-size: 15px; font-weight: 800; }
@@ -311,6 +426,81 @@
     .score-box { background: var(--surface-2); border-radius: 12px; padding: 11px 12px; }
     .score-val { font-size: 20px; font-weight: 800; margin: 2px 0; font-variant-numeric: tabular-nums; }
 
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-box {
+      width: 100%; max-width: 660px; max-height: 92vh; overflow-y: auto;
+      background: #0f172a; border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 18px; padding: 18px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .modal-title { font-size: 16.5px; font-weight: 800; }
+    .modal-close {
+      background: transparent; color: var(--muted); border: 1px solid var(--border);
+      border-radius: 8px; width: 32px; height: 32px; cursor: pointer; font-size: 16px; font-weight: 700;
+    }
+    .modal-tabs { display: flex; gap: 6px; background: rgba(15, 23, 42, 0.9); padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
+    .modal-tab {
+      flex: 1; padding: 8px 10px; border-radius: 9px; border: none; cursor: pointer;
+      background: transparent; color: var(--muted); font-size: 13px; font-weight: 800;
+    }
+    .modal-tab.active { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    .preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (max-width: 540px) { .preset-grid { grid-template-columns: 1fr; } }
+    .preset-chip {
+      text-align: left; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; cursor: pointer; color: var(--text);
+      transition: all 0.14s ease;
+    }
+    .preset-chip.active { border-color: #38bdf8; box-shadow: 0 0 0 1px #38bdf8 inset; background: rgba(56, 189, 248, 0.10); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 540px) { .form-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .quick-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
+    .q-chip {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 7px; cursor: pointer;
+      background: var(--surface-2); color: #cbd5e1; border: 1px solid var(--border);
+    }
+    .q-chip:hover { border-color: #38bdf8; color: #7dd3fc; }
+    .bt-preview {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.10), rgba(168, 85, 247, 0.10));
+      border: 1px solid rgba(56, 189, 248, 0.36); border-radius: 14px; padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .bt-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 540px) { .bt-kpis { grid-template-columns: repeat(2, 1fr); } }
+    .bt-kpi {
+      background: rgba(11, 17, 32, 0.68); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 10px; font-variant-numeric: tabular-nums;
+    }
+    .bt-kpi-lbl { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+    .bt-kpi-val { font-size: 16px; font-weight: 800; margin-top: 2px; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid var(--border); }
+    .step-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: #cbd5e1; line-height: 1.65; }
+    .step-list b { color: #f8fafc; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 120;
+      background: rgba(15, 23, 42, 0.96); color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 12px;
+      padding: 10px 16px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); max-width: 92vw; text-align: center;
+    }
+    .toast.success { border-color: rgba(16, 185, 129, 0.6); color: #d1fae5; }
+    .toast.error { border-color: rgba(244, 63, 94, 0.6); color: #ffe4e6; }
+
     .foot { text-align: center; font-size: 12px; color: var(--muted); margin-top: 26px; line-height: 1.7; }
   </style>
 </head>
@@ -318,18 +508,44 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-title" id="brandTitle">업비트 모니터링 v2 · 1,000만 원 (6군)</div>
+        <div class="brand-title" id="brandTitle">업비트 모니터링 v2 · 1,000만 원</div>
         <span id="livePill" class="live-pill stale"><span class="dot"></span><span id="liveText">연결 중...</span></span>
       </div>
       <nav class="board-switcher" id="boardSwitcher" aria-label="운용 보드 전환"><span class="board-tab active">💰 1,000만 원</span><a class="board-tab" href="./500m/">💎 5억 원 보드</a></nav>
       <div class="top-right">
         <span class="ticker-mini">BTC <b id="topBtc">-</b> · ETH <b id="topEth">-</b></span>
+        <button class="btn" id="duelToggleBtn" onclick="toggleDuelSection()">⚔️ 1:1 비교</button>
+        <button class="btn btn-ctrl-lock" id="ctrlLockBtn" onclick="openAuthModal()">🔐 제어</button>
         <button class="btn" id="refreshBtn" onclick="manualRefresh()">새로고침</button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
+    <!-- Unlocked Control Console Bar (hidden by default for public read-only visitors) -->
+    <div id="ctrlConsoleBar" class="ctrl-bar hidden">
+      <div class="ctrl-bar-left">
+        <span class="ctrl-bar-title">🔓 제어 콘솔 ON</span>
+        <span class="badge slate" id="ctrlTransportBadge">GitHub Actions</span>
+      </div>
+      <div class="ctrl-bar-actions">
+        <button class="btn btn-primary" onclick="openModelModal('add')">➕ 모델 추가</button>
+        <button class="btn btn-emerald" onclick="confirmRunNow()">▶️ 즉시 실행 (Run Now)</button>
+        <button class="btn" onclick="toggleDuelSection(true)">⚔️ 1:1 비교</button>
+        <button class="btn btn-amber" onclick="openBoardDangerConfirm('reset_board')">🔄 보드 초기화</button>
+        <button class="btn btn-danger" onclick="openBoardDangerConfirm('panic_cash')">🛑 보드 긴급 현금화</button>
+      </div>
+    </div>
+
+    <!-- Live GitHub Actions Job Status Banner -->
+    <div id="jobBanner" class="job-banner hidden">
+      <div id="jobBannerText">🚀 명령 전송 중...</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a id="jobBannerLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden">실행 로그 ↗</a>
+        <button class="btn-sm" onclick="dismissJobBanner()">닫기</button>
+      </div>
+    </div>
+
     <!-- Layer 1 -->
     <div id="modeBanner" class="mode-banner BEAR">
       <div>
@@ -341,9 +557,47 @@
 
     <div class="grid-3" id="macroGrid"></div>
 
+    <!-- 1:1 A/B Duel Comparison Section (available to all viewers) -->
+    <section id="duelSection" class="duel-card hidden">
+      <div class="duel-head">
+        <div>
+          <div class="sec-title" style="font-size:15px;">⚔️ 1:1 전략 정밀 비교 (A vs B)</div>
+          <div class="sec-sub">임의의 2개 슬롯의 실시간 성과와 6대 알고리즘 스펙 차이를 즉시 비교합니다.</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn-sm active" onclick="viewDuelOnChart()">📈 차트에서 A vs B만 보기</button>
+          <button class="btn-sm" onclick="toggleDuelSection(false)">닫기</button>
+        </div>
+      </div>
+      <div class="duel-selectors">
+        <select id="duelSelectA" class="sel-input" onchange="onDuelSelectionChange()"></select>
+        <button class="btn-sm" onclick="swapDuelSlots()" title="좌우 교체">⇄</button>
+        <select id="duelSelectB" class="sel-input" onchange="onDuelSelectionChange()"></select>
+      </div>
+      <div id="duelKpis" class="duel-kpis"></div>
+      <div class="algo-spec-box">
+        <div class="algo-spec-head">
+          <div class="algo-spec-title">🧩 6대 알고리즘 스펙 Diff</div>
+          <span class="badge violet" id="duelDiffCount">-</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="duel-spec-table">
+            <thead>
+              <tr>
+                <th style="width:140px;">모듈 구분</th>
+                <th id="duelHeadA">A</th>
+                <th id="duelHeadB">B</th>
+              </tr>
+            </thead>
+            <tbody id="duelSpecBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <!-- Layer 2 -->
     <div class="sec-head">
-      <div class="sec-title">2계층 · 6개 정예군 (M0·M1·M4~M7) 실시간 가상 자산</div>
+      <div class="sec-title" id="layer2Title">2계층 · 6개 정예군 (M0·M1·M4~M7) 실시간 가상 자산</div>
       <div class="sec-sub" id="slotMeta">시작 1,000만 원 · B안 진화형 계단 (승격 +10% / 하향 -10%)</div>
     </div>
 
@@ -364,6 +618,15 @@
     </div>
 
     <div class="slots-grid" id="slotsGrid"></div>
+
+    <!-- Collapsible Paused / Disabled Slots Bar -->
+    <div id="pausedBar" class="paused-bar hidden">
+      <div class="paused-bar-head" onclick="togglePausedBar()">
+        <div style="font-size:13px;font-weight:800;color:#cbd5e1;" id="pausedBarTitle">⏸️ 비활성 / 일시정지 슬롯 (0개)</div>
+        <span class="badge slate" id="pausedBarToggleLbl">펼치기 ▾</span>
+      </div>
+      <div id="pausedGrid" class="paused-grid hidden"></div>
+    </div>
 
     <!-- Selected Strategy Detail Inspector -->
     <div class="inspector-card" id="slotInspector">
@@ -423,6 +686,211 @@
     </footer>
   </main>
 
+  <!-- PAT Auth Modal -->
+  <div id="authModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeAuthModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title">🔐 제어 콘솔 인증 (GitHub Fine-grained PAT)</div>
+        <button class="modal-close" onclick="closeAuthModal()">✕</button>
+      </div>
+      <div style="font-size:12.5px;color:#cbd5e1;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.28);border-radius:11px;padding:10px 12px;">
+        공개 대시보드는 기본 <b>100% 읽기 전용</b>입니다. 아래 3단계로 발급한 Fine-grained PAT를 입력하면 현재 기기 브라우저에만 안전하게 저장되어 제어 기능이 열립니다.
+      </div>
+      <ol class="step-list">
+        <li>GitHub → <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens</b> → <i>Generate new token</i> 클릭</li>
+        <li><b>Repository access</b>에서 <i>Only select repositories</i> 선택 후 <b id="authRepoText">rucianii2-afk/upbit-scalp-lab</b> 1개만 지정</li>
+        <li><b>Repository permissions → Actions</b>를 <b>Read and write</b>로 설정 후 생성된 토큰 복사 (다른 권한 불필요)</li>
+      </ol>
+      <div class="field">
+        <label for="patInput">GitHub Fine-grained PAT (브라우저 localStorage 전용 · 외부 전송 없음)</label>
+        <input id="patInput" type="password" class="txt-input" placeholder="github_pat_..." autocomplete="off" />
+      </div>
+      <details style="background:rgba(15,23,42,0.7);border:1px solid var(--border);border-radius:11px;padding:9px 12px;">
+        <summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--muted);">고급 · 제어 Transport 전환 (FastAPI 직접 연동 · Oracle/AWS 마이그레이션용)</summary>
+        <div class="field" style="margin-top:8px;">
+          <label for="fastapiUrlInput">FastAPI Base URL (비워두면 기본 GitHub Actions dispatch 사용)</label>
+          <input id="fastapiUrlInput" type="url" class="txt-input" placeholder="https://api.example.com (선택)" />
+        </div>
+      </details>
+      <div id="authTestResult" style="font-size:12.5px;min-height:20px;"></div>
+      <div class="modal-foot">
+        <button class="btn btn-danger" onclick="clearPatAndLock()">🔓 잠금 / 토큰 삭제</button>
+        <button class="btn" onclick="testPatConnection()">연결 테스트</button>
+        <button class="btn btn-primary" onclick="savePatAndUnlock()">저장 및 제어 ON</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Clone Model Modal -->
+  <div id="modelModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModelModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div class="modal-title" id="modelModalTitle">➕ 새 전략 모델 추가</div>
+        <button class="modal-close" onclick="closeModelModal()">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="tabBtnPreset" onclick="switchModelTab('preset')">⚡ 빠른 프리셋 (M0~M7)</button>
+        <button class="modal-tab" id="tabBtnModule" onclick="switchModelTab('module')">🧩 고급 모듈 조합</button>
+      </div>
+
+      <!-- Tab 1: Preset Chips (populated dynamically from DATA.backtest_5y_catalog.presets) -->
+      <div id="tabPresetPane">
+        <div class="preset-grid" id="presetChipsGrid"></div>
+      </div>
+
+      <!-- Common Identity & Capital Fields -->
+      <div class="form-grid">
+        <div class="field">
+          <label for="mKey">슬롯 키 (영문/숫자, 예: C1, M7B)</label>
+          <input id="mKey" type="text" class="txt-input" maxlength="14" placeholder="C1" oninput="updateBacktestPreview()" />
+        </div>
+        <div class="field">
+          <label for="mTitle">표시 이름</label>
+          <input id="mTitle" type="text" class="txt-input" maxlength="40" placeholder="C1 · 커스텀 전략" oninput="updateBacktestPreview()" />
+        </div>
+        <div class="field">
+          <label for="mCapital">시작금액 (KRW)</label>
+          <input id="mCapital" type="number" class="txt-input" min="1000000" step="1000000" value="10000000" oninput="updateBacktestPreview()" />
+          <div class="quick-chips">
+            <button type="button" class="q-chip" onclick="setModelCapital(10000000)">1천만</button>
+            <button type="button" class="q-chip" onclick="setModelCapital(50000000)">5천만</button>
+            <button type="button" class="q-chip" onclick="setModelCapital(100000000)">1억</button>
+            <button type="button" class="q-chip" onclick="setModelCapital(500000000)">5억</button>
+            <button type="button" class="q-chip" onclick="setModelCapital(1500000000)">15억</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="mMonthlyDca">월 적립금 (KRW · 매월 1일)</label>
+          <input id="mMonthlyDca" type="number" class="txt-input" min="0" step="100000" value="0" oninput="updateBacktestPreview()" />
+          <div style="margin-top:4px;">
+            <select id="mBaseMode" class="sel-input" onchange="updateBacktestPreview()">
+              <option value="adaptive_step">운용 Base: B안 계단 (승격+10%/하향-10%)</option>
+              <option value="full_compound">운용 Base: 전액 복리 (100%)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Advanced Module Selectors -->
+      <div id="tabModulePane" class="hidden">
+        <div class="form-grid">
+          <div class="field">
+            <label for="mTsType">시계열 분석</label>
+            <select id="mTsType" class="sel-input" onchange="updateBacktestPreview()">
+              <option value="ema">EMA 20/60 (기본형)</option>
+              <option value="kalman_std">표준 칼만 필터 (4H z&gt;0)</option>
+              <option value="kalman_asym">비대칭 칼만 (Student-t ν=4)</option>
+              <option value="kalman_asym_hyst010">비대칭 칼만 + 진입버퍼(+0.10σ)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mUniverse">알트 유니버스</label>
+            <select id="mUniverse" class="sel-input" onchange="updateBacktestPreview()">
+              <option value="top3">TOP 3 (기본 거래대금≥50억)</option>
+              <option value="top5_guarded">TOP 5 + 호가품질가드</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mMacroFilter">거시 · 미/일 필터</label>
+            <select id="mMacroFilter" class="sel-input" onchange="updateBacktestPreview()">
+              <option value="none">없음 (거시 필터 미적용)</option>
+              <option value="fw2_hrdl">연준 FW-2 + US3M 허들</option>
+              <option value="k5_blend">K5 미/일 50% 반반 절충</option>
+              <option value="k5_full">K5 미/일 100% 풀방어</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mAllocation">코어:알트 비중</label>
+            <select id="mAllocation" class="sel-input" onchange="updateBacktestPreview()">
+              <option value="static_60_40">고정 60:40 배분</option>
+              <option value="d2_linear">D2-Linear 동적 확산도 배분</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mSellExec">매도 체결 전략</label>
+            <select id="mSellExec" class="sel-input" onchange="updateBacktestPreview()">
+              <option value="4h_batch">4H 정시 일괄 매도</option>
+              <option value="s8_15m_trail">S8 15분봉 고점추적 매도</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mPhaseMode">시분할 단계</label>
+            <select id="mPhaseMode" class="sel-input" onchange="updateBacktestPreview()">
+              <option value="auto">자동 (자산 규모별 자동 권장)</option>
+              <option value="phase0">1단계 · Phase 0 단독 (100%)</option>
+              <option value="phase0_3">2단계 · Phase 0+3 시분할 (각 50%)</option>
+              <option value="phase0_1_2_3">3단계 · Phase 0+1+2+3 4분할 (각 25%)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mSlipMode">알트 슬리피지 (bp)</label>
+            <div style="display:flex;gap:6px;">
+              <select id="mSlipMode" class="sel-input" onchange="onSlipModeChange()">
+                <option value="auto">규모별 자동</option>
+                <option value="custom">직접 입력</option>
+              </select>
+              <input id="mSlipCustom" type="number" class="txt-input hidden" min="1" max="100" step="1" value="5" style="width:92px;" oninput="updateBacktestPreview()" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live 5Y Backtest Summary Preview Box -->
+      <div class="bt-preview" id="btPreviewBox">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div style="font-size:13px;font-weight:800;color:#e2e8f0;">📊 5년 백테스트 요약 미리보기</div>
+          <span class="badge green" id="btPreviewBadge">실측 5Y</span>
+        </div>
+        <div class="bt-kpis">
+          <div class="bt-kpi">
+            <div class="bt-kpi-lbl">5Y 누적 수익률</div>
+            <div class="bt-kpi-val up" id="btRet5y">+439.3%</div>
+          </div>
+          <div class="bt-kpi">
+            <div class="bt-kpi-lbl">샤프 지수</div>
+            <div class="bt-kpi-val" id="btSharpe">2.23</div>
+          </div>
+          <div class="bt-kpi">
+            <div class="bt-kpi-lbl">최대 낙폭 MDD</div>
+            <div class="bt-kpi-val dn" id="btMdd">-8.63%</div>
+          </div>
+          <div class="bt-kpi">
+            <div class="bt-kpi-lbl">OOS (2025~26)</div>
+            <div class="bt-kpi-val up" id="btOos">+35.1%</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#cbd5e1;" id="btTierSummary">권장 시분할: 1단계 Phase 0 단독 · 적용 알트 슬리피지 5bp</div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn" onclick="closeModelModal()">취소</button>
+        <button class="btn btn-primary" id="modelSubmitBtn" onclick="submitModelModal()">🚀 모델 추가 명령 전송</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation / Double-Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeConfirmModal()">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-head">
+        <div class="modal-title" id="confirmTitle">확인</div>
+        <button class="modal-close" onclick="closeConfirmModal()">✕</button>
+      </div>
+      <div id="confirmDesc" style="font-size:13.5px;color:#cbd5e1;line-height:1.6;"></div>
+      <div id="confirmDoubleBox" class="hidden" style="background:rgba(244,63,94,0.10);border:1px solid rgba(244,63,94,0.4);border-radius:11px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;">
+        <div style="font-size:12px;font-weight:700;color:#fda4af;" id="confirmDoubleHint">안전 확인을 위해 아래 입력란에 보드 ID를 입력하세요.</div>
+        <input id="confirmDoubleInput" type="text" class="txt-input" autocomplete="off" oninput="onConfirmDoubleInput()" />
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeConfirmModal()">취소</button>
+        <button class="btn btn-danger-solid" id="confirmOkBtn" onclick="executePendingConfirm()">확인 실행</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastEl" class="toast hidden"></div>
+
   <script>
     let DATA = null;
     let LIVE_PRICES = {};
@@ -430,6 +898,18 @@
     let LIVE_OK = false;
     let SELECTED_SLOT = 'M7';
     let ORDER_FILTER = 'all';
+    let PAUSED_EXPANDED = false;
+    let DUEL_OPEN = false;
+    let DUEL_A = '';
+    let DUEL_B = '';
+    let MODEL_MODAL_MODE = 'add';
+    let MODEL_CLONE_SOURCE_ID = '';
+    let SELECTED_PRESET_KEY = 'M7';
+    let PENDING_CONFIRM_FN = null;
+    let PENDING_DOUBLE_TOKEN = '';
+    let JOB_POLL_TIMER = null;
+    let TOAST_TIMER = null;
+
     const SLOT_KEYS_DEFAULT = ['M0', 'M1', 'M4', 'M5', 'M6', 'M7'];
     const VISIBLE_SLOTS = { M0: true, M1: true, M4: true, M5: true, M6: true, M7: true };
     const ASSET_PALETTE = ['#f59e0b', '#38bdf8', '#a855f7', '#ec4899', '#10b981', '#f97316', '#06b6d4', '#eab308'];
@@ -439,6 +919,8 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+
+    const escJsAttr = (s) => escHtml(String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
 
     const fmtKrw = (v) => Math.round(v).toLocaleString('ko-KR') + '원';
     const fmtPx = (v) => {
@@ -464,13 +946,887 @@
       }
       return Math.round(manVal).toLocaleString('ko-KR') + '만';
     };
-    const fmtSigned = (v, unit = '%') => (v > 0 ? '+' : '') + v.toFixed(2) + unit;
+    const fmtSigned = (v, unit = '%') => (v > 0 ? '+' : '') + Number(v).toFixed(2) + unit;
     const fmtSignedKrw = (v) => (v >= 0 ? '+' : '') + Math.round(v).toLocaleString('ko-KR') + '원';
     const clsSign = (v) => (v > 0.005 ? 'up' : (v < -0.005 ? 'dn' : 'flat'));
+
+    function showToast(msg, kind = 'info', durationMs = 4200) {
+      const el = document.getElementById('toastEl');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = 'toast' + (kind === 'success' ? ' success' : (kind === 'error' ? ' error' : ''));
+      if (TOAST_TIMER) clearTimeout(TOAST_TIMER);
+      TOAST_TIMER = setTimeout(() => { el.className = 'toast hidden'; }, durationMs);
+    }
+
+    // ===== ControlTransport Abstraction (GitHub Actions today, FastAPI ready for Oracle/AWS) =====
+    const ControlTransport = {
+      PAT_KEY: 'upbit_ctrl_pat',
+      FASTAPI_KEY: 'upbit_ctrl_fastapi_url',
+      getMeta() {
+        const m = (DATA && DATA.control_meta) || {};
+        const customFastApi = (localStorage.getItem(this.FASTAPI_KEY) || '').trim();
+        const fastapiBase = customFastApi || (m.fastapi_base_url || '').trim();
+        const transport = fastapiBase ? 'fastapi' : (m.transport || 'github_actions');
+        return {
+          transport,
+          repo: m.repo || 'rucianii2-afk/upbit-scalp-lab',
+          workflow_file: m.workflow_file || 'control_panel.yml',
+          ref: m.ref || 'main',
+          fastapi_base_url: fastapiBase.replace(/\/+$/, ''),
+        };
+      },
+      getPat() {
+        return (localStorage.getItem(this.PAT_KEY) || '').trim();
+      },
+      setPat(pat) {
+        if (pat && pat.trim()) localStorage.setItem(this.PAT_KEY, pat.trim());
+        else localStorage.removeItem(this.PAT_KEY);
+      },
+      setFastApiUrl(url) {
+        if (url && url.trim()) localStorage.setItem(this.FASTAPI_KEY, url.trim());
+        else localStorage.removeItem(this.FASTAPI_KEY);
+      },
+      isUnlocked() {
+        const meta = this.getMeta();
+        if (meta.transport === 'fastapi') return Boolean(meta.fastapi_base_url);
+        return Boolean(this.getPat());
+      },
+      ghHeaders(patOverride) {
+        const pat = (patOverride !== undefined ? patOverride : this.getPat()).trim();
+        return {
+          'Authorization': 'Bearer ' + pat,
+          'Accept': 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28',
+          'Content-Type': 'application/json',
+        };
+      },
+      async testConnection(patOverride, fastApiOverride) {
+        const meta = this.getMeta();
+        const fa = (fastApiOverride !== undefined ? fastApiOverride : meta.fastapi_base_url).trim().replace(/\/+$/, '');
+        if (fa) {
+          const res = await fetch(fa + '/health', { cache: 'no-store' });
+          if (!res.ok) throw new Error('FastAPI HTTP ' + res.status);
+          return { ok: true, mode: 'fastapi', detail: 'FastAPI 서버 연결 성공 (' + fa + ')' };
+        }
+        const pat = (patOverride !== undefined ? patOverride : this.getPat()).trim();
+        if (!pat) throw new Error('PAT 토큰을 먼저 입력하세요.');
+        const url = `https://api.github.com/repos/${meta.repo}/actions/workflows/${meta.workflow_file}`;
+        const res = await fetch(url, { headers: this.ghHeaders(pat), cache: 'no-store' });
+        if (!res.ok) {
+          const errTxt = await res.text().catch(() => '');
+          throw new Error(`GitHub API ${res.status}: ${errTxt.slice(0, 120) || '권한 또는 워크플로우 확인 필요'}`);
+        }
+        const wf = await res.json();
+        return { ok: true, mode: 'github_actions', detail: `연결 성공 · 워크플로우 "${wf.name || meta.workflow_file}" (${wf.state || 'active'})` };
+      },
+      async dispatch(action, payload = {}) {
+        const meta = this.getMeta();
+        if (meta.transport === 'fastapi') {
+          const headers = { 'Content-Type': 'application/json' };
+          const pat = this.getPat();
+          if (pat) headers['Authorization'] = 'Bearer ' + pat;
+          const res = await fetch(`${meta.fastapi_base_url}/api/v1/control/${encodeURIComponent(action)}`, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify(payload || {}),
+          });
+          if (!res.ok) throw new Error('FastAPI HTTP ' + res.status);
+          return { transport: 'fastapi', dispatchedAtMs: Date.now() };
+        }
+        const pat = this.getPat();
+        if (!pat) throw new Error('제어 모드가 잠겨 있습니다. PAT를 먼저 입력하세요.');
+        const url = `https://api.github.com/repos/${meta.repo}/actions/workflows/${meta.workflow_file}/dispatches`;
+        const body = {
+          ref: meta.ref || 'main',
+          inputs: {
+            action: String(action),
+            payload_json: JSON.stringify(payload || {}),
+          },
+        };
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: this.ghHeaders(pat),
+          body: JSON.stringify(body),
+        });
+        if (!res.ok) {
+          const errTxt = await res.text().catch(() => '');
+          throw new Error(`Dispatch 실패 (${res.status}): ${errTxt.slice(0, 140)}`);
+        }
+        return { transport: 'github_actions', dispatchedAtMs: Date.now() };
+      },
+      async fetchLatestRun() {
+        const meta = this.getMeta();
+        const pat = this.getPat();
+        if (!pat) return null;
+        const url = `https://api.github.com/repos/${meta.repo}/actions/workflows/${meta.workflow_file}/runs?per_page=1`;
+        const res = await fetch(url, { headers: this.ghHeaders(pat), cache: 'no-store' });
+        if (!res.ok) return null;
+        const j = await res.json();
+        return (j.workflow_runs && j.workflow_runs[0]) || null;
+      },
+    };
+
+    function getBoardId() {
+      return (DATA && DATA.board_meta && DATA.board_meta.board_id) || '10m';
+    }
 
     function getInitCapitalKrw() {
       const cap = DATA && DATA.board_meta && DATA.board_meta.initial_capital_krw;
       return cap ? Number(cap) : 10000000;
+    }
+
+    function getAllSlots() {
+      return (DATA && DATA.slots) ? DATA.slots : [];
+    }
+
+    function getActiveSlots() {
+      return getAllSlots().filter(s => s.enabled !== false);
+    }
+
+    function getPausedSlots() {
+      return getAllSlots().filter(s => s.enabled === false);
+    }
+
+    function syncControlUi() {
+      const unlocked = ControlTransport.isUnlocked();
+      const lockBtn = document.getElementById('ctrlLockBtn');
+      const bar = document.getElementById('ctrlConsoleBar');
+      const badge = document.getElementById('ctrlTransportBadge');
+      if (lockBtn) {
+        lockBtn.textContent = unlocked ? '🔓 제어 ON' : '🔐 제어';
+        lockBtn.className = 'btn btn-ctrl-lock' + (unlocked ? ' unlocked' : '');
+      }
+      if (bar) {
+        if (unlocked) bar.classList.remove('hidden');
+        else bar.classList.add('hidden');
+      }
+      if (badge) {
+        const meta = ControlTransport.getMeta();
+        badge.textContent = meta.transport === 'fastapi' ? 'FastAPI 직접 연동' : `GitHub Actions (${meta.workflow_file})`;
+      }
+      if (DATA) renderLiveDynamic();
+    }
+
+    // ===== Auth Modal =====
+    function openAuthModal() {
+      const meta = ControlTransport.getMeta();
+      const repoEl = document.getElementById('authRepoText');
+      if (repoEl) repoEl.textContent = meta.repo;
+      document.getElementById('patInput').value = ControlTransport.getPat();
+      document.getElementById('fastapiUrlInput').value = localStorage.getItem(ControlTransport.FASTAPI_KEY) || '';
+      document.getElementById('authTestResult').innerHTML = '';
+      document.getElementById('authModal').classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+    }
+
+    async function testPatConnection() {
+      const out = document.getElementById('authTestResult');
+      out.innerHTML = '<span style="color:#7dd3fc;">⏳ 연결 확인 중...</span>';
+      try {
+        const pat = document.getElementById('patInput').value;
+        const fa = document.getElementById('fastapiUrlInput').value;
+        const res = await ControlTransport.testConnection(pat, fa);
+        out.innerHTML = `<span class="up">✅ ${escHtml(res.detail)}</span>`;
+      } catch (e) {
+        out.innerHTML = `<span class="dn">❌ ${escHtml(e.message || e)}</span>`;
+      }
+    }
+
+    function savePatAndUnlock() {
+      const pat = document.getElementById('patInput').value.trim();
+      const fa = document.getElementById('fastapiUrlInput').value.trim();
+      ControlTransport.setPat(pat);
+      ControlTransport.setFastApiUrl(fa);
+      closeAuthModal();
+      syncControlUi();
+      if (ControlTransport.isUnlocked()) {
+        showToast('🔓 제어 콘솔이 활성화되었습니다.', 'success');
+      } else {
+        showToast('🔐 토큰이 비어 있어 읽기 전용 모드를 유지합니다.', 'info');
+      }
+    }
+
+    function clearPatAndLock() {
+      ControlTransport.setPat('');
+      ControlTransport.setFastApiUrl('');
+      document.getElementById('patInput').value = '';
+      document.getElementById('fastapiUrlInput').value = '';
+      closeAuthModal();
+      syncControlUi();
+      showToast('🔒 토큰이 삭제되고 읽기 전용 모드로 잠겼습니다.', 'info');
+    }
+
+    // ===== Job Status Polling Banner =====
+    function dismissJobBanner() {
+      if (JOB_POLL_TIMER) { clearInterval(JOB_POLL_TIMER); JOB_POLL_TIMER = null; }
+      document.getElementById('jobBanner').classList.add('hidden');
+    }
+
+    function showJobBanner(text, state = 'running', runUrl = '') {
+      const banner = document.getElementById('jobBanner');
+      const txtEl = document.getElementById('jobBannerText');
+      const linkEl = document.getElementById('jobBannerLink');
+      banner.className = 'job-banner' + (state === 'success' ? ' success' : (state === 'error' ? ' error' : ''));
+      txtEl.textContent = text;
+      if (runUrl) {
+        linkEl.href = runUrl;
+        linkEl.classList.remove('hidden');
+      } else {
+        linkEl.classList.add('hidden');
+      }
+    }
+
+    async function dispatchControlCommand(action, actionLabel, opts = {}) {
+      try {
+        showJobBanner(`🚀 명령 전송 중 (${actionLabel})...`, 'running');
+        const res = await ControlTransport.dispatch(action, opts);
+        if (res.transport === 'fastapi') {
+          showJobBanner(`✅ ${actionLabel} 완료 (FastAPI) · 최신 데이터를 갱신합니다...`, 'success');
+          await fetchSnapshot();
+          showToast(`🎉 ${actionLabel} 완료!`, 'success');
+          return;
+        }
+        const startedMs = res.dispatchedAtMs;
+        showJobBanner(`🚀 명령 전송 완료 (${actionLabel}) → GitHub Actions 실행 대기 중... (0초)`, 'running');
+        if (JOB_POLL_TIMER) clearInterval(JOB_POLL_TIMER);
+        JOB_POLL_TIMER = setInterval(async () => {
+          const elapsed = Math.max(1, Math.round((Date.now() - startedMs) / 1000));
+          try {
+            const run = await ControlTransport.fetchLatestRun();
+            if (!run) {
+              showJobBanner(`🚀 명령 전송 완료 (${actionLabel}) → GitHub Actions 실행 대기 중... (${elapsed}초)`, 'running');
+              return;
+            }
+            const runCreated = new Date(run.created_at).getTime();
+            const isMatchingRun = runCreated >= (startedMs - 30000);
+            if (!isMatchingRun) {
+              showJobBanner(`🚀 명령 전송 완료 (${actionLabel}) → 워크플로우 큐 등록 대기 중... (${elapsed}초)`, 'running');
+              return;
+            }
+            const st = run.status || 'queued';
+            const url = run.html_url || '';
+            if (st === 'completed') {
+              clearInterval(JOB_POLL_TIMER);
+              JOB_POLL_TIMER = null;
+              if (run.conclusion === 'success') {
+                showJobBanner(`✅ ${actionLabel} 완료 (${elapsed}초) → 최신 대시보드를 자동 갱신했습니다!`, 'success', url);
+                await fetchSnapshot();
+                showToast(`🎉 ${actionLabel} 완료! 최신 스냅샷이 반영되었습니다.`, 'success', 5500);
+              } else {
+                showJobBanner(`❌ ${actionLabel} 실패 (${run.conclusion || 'error'}, ${elapsed}초) · 로그를 확인하세요.`, 'error', url);
+                showToast(`❌ ${actionLabel} 실행 실패 (${run.conclusion || 'error'})`, 'error', 6000);
+              }
+            } else {
+              const stLabel = st === 'in_progress' ? '실행 중 (in_progress)' : '대기 중 (queued)';
+              showJobBanner(`⏳ ${actionLabel} · GitHub Actions ${stLabel} (${elapsed}초 경과)`, 'running', url);
+            }
+          } catch (pollErr) {
+            showJobBanner(`⏳ ${actionLabel} 상태 조회 중... (${elapsed}초)`, 'running');
+          }
+        }, 5000);
+      } catch (e) {
+        showJobBanner(`❌ 명령 전송 실패: ${e.message || e}`, 'error');
+        showToast(`❌ ${e.message || e}`, 'error', 5500);
+      }
+    }
+
+    // ===== Confirmation Modal =====
+    function openConfirmModal({ title, desc, okLabel = '확인 실행', doubleToken = '', onConfirm }) {
+      PENDING_CONFIRM_FN = onConfirm;
+      PENDING_DOUBLE_TOKEN = doubleToken;
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmDesc').innerHTML = desc;
+      const okBtn = document.getElementById('confirmOkBtn');
+      okBtn.textContent = okLabel;
+      const dblBox = document.getElementById('confirmDoubleBox');
+      const dblInp = document.getElementById('confirmDoubleInput');
+      if (doubleToken) {
+        dblBox.classList.remove('hidden');
+        document.getElementById('confirmDoubleHint').textContent = `2차 안전 확인: 계속하려면 아래 입력란에 "${doubleToken}" 를 정확히 입력하세요.`;
+        dblInp.value = '';
+        dblInp.placeholder = doubleToken;
+        okBtn.disabled = true;
+      } else {
+        dblBox.classList.add('hidden');
+        okBtn.disabled = false;
+      }
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function onConfirmDoubleInput() {
+      const val = (document.getElementById('confirmDoubleInput').value || '').trim();
+      document.getElementById('confirmOkBtn').disabled = (val !== PENDING_DOUBLE_TOKEN);
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+      PENDING_CONFIRM_FN = null;
+      PENDING_DOUBLE_TOKEN = '';
+    }
+
+    async function executePendingConfirm() {
+      const fn = PENDING_CONFIRM_FN;
+      closeConfirmModal();
+      if (fn) await fn();
+    }
+
+    function confirmRunNow() {
+      const bId = getBoardId();
+      openConfirmModal({
+        title: '▶️ 즉시 실행 (Run Now)',
+        desc: `현재 보드(<b>${escHtml(bId)}</b>)의 활성 슬롯 전체에 대해 즉시 전략 평가 및 대시보드 갱신을 실행할까요?`,
+        okLabel: '▶️ 즉시 실행',
+        onConfirm: () => dispatchControlCommand('run_now', `즉시 실행 (${bId})`, { board_id: bId }),
+      });
+    }
+
+    function openBoardDangerConfirm(action) {
+      const bId = getBoardId();
+      if (action === 'reset_board') {
+        openConfirmModal({
+          title: '🔄 보드 전체 초기화 (Reset Board)',
+          desc: `<b>${escHtml(bId)}</b> 보드의 모든 모의 계좌 포지션·수익률·기록을 초기 원금 상태로 되돌립니다.<br/>이 작업은 되돌릴 수 없습니다.`,
+          okLabel: '🔄 보드 초기화 실행',
+          doubleToken: bId,
+          onConfirm: () => dispatchControlCommand('reset_board', `보드 초기화 (${bId})`, { board_id: bId }),
+        });
+      } else {
+        openConfirmModal({
+          title: '🛑 보드 전체 긴급 현금화 (Panic Cash)',
+          desc: `<b>${escHtml(bId)}</b> 보드 내 보유 중인 모든 코인 포지션을 즉시 100% KRW 현금으로 청산합니다.`,
+          okLabel: '🛑 긴급 현금화 실행',
+          doubleToken: bId,
+          onConfirm: () => dispatchControlCommand('panic_cash', `보드 긴급 현금화 (${bId})`, { board_id: bId }),
+        });
+      }
+    }
+
+    function dispatchToggleSlot(slotKey, targetEnabled) {
+      const slot = getAllSlots().find(s => s.key === slotKey);
+      if (!slot) return;
+      const lbl = targetEnabled ? `${slot.key} 활성화/재개` : `${slot.key} 일시정지`;
+      dispatchControlCommand('toggle_slot', lbl, {
+        slot_id: slot.id || `${getBoardId()}_${slot.key}`,
+        enabled: Boolean(targetEnabled),
+      });
+    }
+
+    function confirmSlotAction(action, slotKey) {
+      const slot = getAllSlots().find(s => s.key === slotKey);
+      if (!slot) return;
+      const sid = slot.id || `${getBoardId()}_${slot.key}`;
+      if (action === 'reset_slot') {
+        openConfirmModal({
+          title: `🔄 ${slot.key} 슬롯 리셋`,
+          desc: `<b>${escHtml(slot.title)}</b> 슬롯의 포지션과 가상 원금을 초기 설정(${fmtKrw(slot.capital_krw || getInitCapitalKrw())})으로 초기화합니다.`,
+          okLabel: '🔄 리셋 실행',
+          onConfirm: () => dispatchControlCommand('reset_slot', `${slot.key} 리셋`, { slot_id: sid }),
+        });
+      } else if (action === 'panic_cash') {
+        openConfirmModal({
+          title: `🛑 ${slot.key} 긴급 현금화`,
+          desc: `<b>${escHtml(slot.title)}</b> 슬롯의 보유 코인을 즉시 전량 매도하여 KRW 현금 100%로 전환합니다.`,
+          okLabel: '🛑 긴급 현금화',
+          onConfirm: () => dispatchControlCommand('panic_cash', `${slot.key} 긴급 현금화`, { slot_id: sid }),
+        });
+      } else if (action === 'remove_slot') {
+        const isBuiltin = slot.builtin !== false;
+        openConfirmModal({
+          title: `🗑️ ${slot.key} 슬롯 ${isBuiltin ? '비활성화(숨김)' : '삭제'}`,
+          desc: isBuiltin
+            ? `<b>${escHtml(slot.title)}</b>은 기본 내장 슬롯입니다. 삭제 명령 시 설정이 보존된 채 <b>비활성(일시정지)</b> 상태로 이동하며 언제든 재개할 수 있습니다.`
+            : `<b>${escHtml(slot.title)}</b> 커스텀 슬롯을 보드 설정에서 영구 삭제합니다.`,
+          okLabel: isBuiltin ? '비활성화 실행' : '🗑️ 삭제 실행',
+          onConfirm: () => dispatchControlCommand('remove_slot', `${slot.key} 삭제`, { slot_id: sid }),
+        });
+      }
+    }
+
+    // ===== Add / Clone Model Modal + Live 5Y Backtest Preview =====
+    function getBacktestCatalog() {
+      return (DATA && DATA.backtest_5y_catalog) || { baseline: { ret_5y_pct: 186.4, mdd_pct: -18.4, sharpe: 1.28, oos_pct: 12.4 }, presets: {}, module_deltas: {} };
+    }
+
+    function switchModelTab(tab) {
+      const isPreset = tab === 'preset';
+      document.getElementById('tabBtnPreset').className = 'modal-tab' + (isPreset ? ' active' : '');
+      document.getElementById('tabBtnModule').className = 'modal-tab' + (!isPreset ? ' active' : '');
+      document.getElementById('tabPresetPane').className = isPreset ? '' : 'hidden';
+      document.getElementById('tabModulePane').className = !isPreset ? '' : 'hidden';
+    }
+
+    function renderPresetChips() {
+      const grid = document.getElementById('presetChipsGrid');
+      if (!grid) return;
+      const presets = getBacktestCatalog().presets || {};
+      const keys = Object.keys(presets);
+      grid.innerHTML = keys.map(pk => {
+        const p = presets[pk];
+        const isSel = pk === SELECTED_PRESET_KEY;
+        return `
+          <button type="button" class="preset-chip ${isSel ? 'active' : ''}" onclick="applyPresetToModal('${escJsAttr(pk)}')">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <b style="color:${escHtml(p.color || '#f8fafc')};font-size:13px;">${escHtml(p.title || pk)}</b>
+              <span class="up" style="font-size:12px;font-weight:800;">+${Number(p.ret_5y_pct).toFixed(1)}%</span>
+            </div>
+            <div style="font-size:11px;color:var(--muted);margin-top:3px;">${escHtml(p.role || '')} · 샤프 ${Number(p.sharpe).toFixed(2)} · MDD ${Number(p.mdd_pct).toFixed(1)}%</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function suggestNextCustomKey(basePrefix = 'C') {
+      const existing = new Set(getAllSlots().map(s => String(s.key).toUpperCase()));
+      if (basePrefix !== 'C' && !existing.has((basePrefix + 'B').toUpperCase())) return basePrefix + 'B';
+      for (let i = 1; i <= 99; i++) {
+        const cand = `${basePrefix}${i}`;
+        if (!existing.has(cand.toUpperCase())) return cand;
+      }
+      return 'C1';
+    }
+
+    function applyPresetToModal(presetKey) {
+      const presets = getBacktestCatalog().presets || {};
+      const p = presets[presetKey];
+      if (!p) return;
+      SELECTED_PRESET_KEY = presetKey;
+      const mods = p.modules || {};
+      document.getElementById('mTsType').value = mods.ts_type || 'ema';
+      document.getElementById('mUniverse').value = mods.universe || 'top3';
+      document.getElementById('mMacroFilter').value = mods.macro_filter || 'none';
+      document.getElementById('mAllocation').value = mods.allocation || 'static_60_40';
+      document.getElementById('mSellExec').value = mods.sell_exec || '4h_batch';
+      document.getElementById('mPhaseMode').value = mods.phase_mode || 'auto';
+      document.getElementById('mSlipMode').value = 'auto';
+      document.getElementById('mSlipCustom').classList.add('hidden');
+      if (MODEL_MODAL_MODE === 'add') {
+        const nextK = suggestNextCustomKey('C');
+        document.getElementById('mKey').value = nextK;
+        document.getElementById('mTitle').value = `${nextK} · ${presetKey} 기반 커스텀`;
+      }
+      renderPresetChips();
+      updateBacktestPreview();
+    }
+
+    function openModelModal(mode = 'add', sourceSlotKey = '') {
+      MODEL_MODAL_MODE = mode;
+      const initCap = getInitCapitalKrw();
+      const boardDca = (getAllSlots()[0] && getAllSlots()[0].monthly_dca_krw) || 0;
+      document.getElementById('mCapital').value = initCap;
+      document.getElementById('mMonthlyDca').value = boardDca;
+      document.getElementById('mBaseMode').value = 'adaptive_step';
+
+      if (mode === 'clone' && sourceSlotKey) {
+        const src = getAllSlots().find(s => s.key === sourceSlotKey);
+        MODEL_CLONE_SOURCE_ID = src ? (src.id || `${getBoardId()}_${src.key}`) : '';
+        document.getElementById('modelModalTitle').textContent = `📋 전략 복제 (${sourceSlotKey} 기반)`;
+        document.getElementById('modelSubmitBtn').textContent = '📋 복제 모델 명령 전송';
+        if (src) {
+          SELECTED_PRESET_KEY = src.preset || 'M7';
+          const mods = src.modules || {};
+          document.getElementById('mKey').value = suggestNextCustomKey(src.key);
+          document.getElementById('mTitle').value = `${document.getElementById('mKey').value} · ${src.key} 복제`;
+          document.getElementById('mCapital').value = src.capital_krw || initCap;
+          document.getElementById('mMonthlyDca').value = src.monthly_dca_krw || 0;
+          document.getElementById('mBaseMode').value = src.base_mode || 'adaptive_step';
+          document.getElementById('mTsType').value = mods.ts_type || 'kalman_asym_hyst010';
+          document.getElementById('mUniverse').value = mods.universe || 'top5_guarded';
+          document.getElementById('mMacroFilter').value = mods.macro_filter || 'k5_full';
+          document.getElementById('mAllocation').value = mods.allocation || 'd2_linear';
+          document.getElementById('mSellExec').value = mods.sell_exec || 's8_15m_trail';
+          const pmRaw = mods.phase_mode || 'auto';
+          const pmNorm = pmRaw === 'phase0_only' ? 'phase0' : (pmRaw === 'phase0_3_split' ? 'phase0_3' : (pmRaw === 'phase4_split' ? 'phase0_1_2_3' : pmRaw));
+          document.getElementById('mPhaseMode').value = pmNorm;
+          const slipVal = mods.alt_slippage_bp;
+          if (slipVal !== undefined && slipVal !== null && String(slipVal) !== 'auto') {
+            document.getElementById('mSlipMode').value = 'custom';
+            document.getElementById('mSlipCustom').value = Number(slipVal);
+            document.getElementById('mSlipCustom').classList.remove('hidden');
+          } else {
+            document.getElementById('mSlipMode').value = 'auto';
+            document.getElementById('mSlipCustom').classList.add('hidden');
+          }
+        }
+        switchModelTab('module');
+      } else {
+        MODEL_CLONE_SOURCE_ID = '';
+        document.getElementById('modelModalTitle').textContent = '➕ 새 전략 모델 추가';
+        document.getElementById('modelSubmitBtn').textContent = '🚀 모델 추가 명령 전송';
+        SELECTED_PRESET_KEY = 'M7';
+        applyPresetToModal('M7');
+        switchModelTab('preset');
+      }
+      renderPresetChips();
+      updateBacktestPreview();
+      document.getElementById('modelModal').classList.remove('hidden');
+    }
+
+    function closeModelModal() {
+      document.getElementById('modelModal').classList.add('hidden');
+    }
+
+    function setModelCapital(val) {
+      document.getElementById('mCapital').value = val;
+      updateBacktestPreview();
+    }
+
+    function onSlipModeChange() {
+      const isCustom = document.getElementById('mSlipMode').value === 'custom';
+      const inp = document.getElementById('mSlipCustom');
+      if (isCustom) inp.classList.remove('hidden');
+      else inp.classList.add('hidden');
+      updateBacktestPreview();
+    }
+
+    function readModalModules() {
+      const cap = Math.max(1000000, Number(document.getElementById('mCapital').value || 10000000));
+      const slipMode = document.getElementById('mSlipMode').value;
+      const autoBp = cap >= 1500000000 ? 18 : (cap >= 500000000 ? 12 : (cap >= 100000000 ? 8 : 5));
+      const effBp = slipMode === 'custom' ? Math.max(1, Number(document.getElementById('mSlipCustom').value || autoBp)) : autoBp;
+      return {
+        capital_krw: cap,
+        monthly_dca_krw: Math.max(0, Number(document.getElementById('mMonthlyDca').value || 0)),
+        base_mode: document.getElementById('mBaseMode').value,
+        ts_type: document.getElementById('mTsType').value,
+        universe: document.getElementById('mUniverse').value,
+        macro_filter: document.getElementById('mMacroFilter').value,
+        allocation: document.getElementById('mAllocation').value,
+        sell_exec: document.getElementById('mSellExec').value,
+        phase_mode: document.getElementById('mPhaseMode').value,
+        alt_slippage_bp: slipMode === 'custom' ? effBp : 'auto',
+        eff_slippage_bp: effBp,
+      };
+    }
+
+    function findMatchingPresetKey(m) {
+      const presets = getBacktestCatalog().presets || {};
+      for (const pk of Object.keys(presets)) {
+        const pm = (presets[pk] && presets[pk].modules) || {};
+        if (
+          pm.ts_type === m.ts_type &&
+          pm.universe === m.universe &&
+          pm.macro_filter === m.macro_filter &&
+          pm.allocation === m.allocation &&
+          pm.sell_exec === m.sell_exec
+        ) {
+          return pk;
+        }
+      }
+      return null;
+    }
+
+    function updateBacktestPreview() {
+      const cat = getBacktestCatalog();
+      const base = cat.baseline || { ret_5y_pct: 186.4, mdd_pct: -18.4, sharpe: 1.28, oos_pct: 12.4 };
+      const deltas = cat.module_deltas || {};
+      const m = readModalModules();
+      const presets = cat.presets || {};
+      const matchedPreset = findMatchingPresetKey(m);
+
+      const addD = (group, key) => (deltas[group] && deltas[group][key]) || { d_ret: 0, d_mdd: 0, d_sharpe: 0, d_oos: 0 };
+      const dList = [
+        addD('ts_type', m.ts_type),
+        addD('universe', m.universe),
+        addD('macro_filter', m.macro_filter),
+        addD('allocation', m.allocation),
+        addD('sell_exec', m.sell_exec),
+        addD('base_mode', m.base_mode),
+      ];
+
+      let ret = Number(base.ret_5y_pct);
+      let mdd = Number(base.mdd_pct);
+      let sharpe = Number(base.sharpe);
+      let oos = Number(base.oos_pct);
+      dList.forEach(d => {
+        ret += Number(d.d_ret || 0);
+        mdd += Number(d.d_mdd || 0);
+        sharpe += Number(d.d_sharpe || 0);
+        oos += Number(d.d_oos || 0);
+      });
+
+      const slipDiff = Math.max(0, m.eff_slippage_bp - 5);
+      const slipPen = deltas.slippage_penalty_per_bp_above_5 || { d_ret: -2.4, d_mdd: -0.06, d_sharpe: -0.012, d_oos: -0.18 };
+      ret += slipDiff * Number(slipPen.d_ret || 0);
+      mdd += slipDiff * Number(slipPen.d_mdd || 0);
+      sharpe += slipDiff * Number(slipPen.d_sharpe || 0);
+      oos += slipDiff * Number(slipPen.d_oos || 0);
+
+      const isExactVerified = Boolean(matchedPreset) && m.base_mode === 'adaptive_step' && m.eff_slippage_bp === 5;
+      if (isExactVerified && presets[matchedPreset]) {
+        ret = Number(presets[matchedPreset].ret_5y_pct);
+        mdd = Number(presets[matchedPreset].mdd_pct);
+        sharpe = Number(presets[matchedPreset].sharpe);
+        oos = Number(presets[matchedPreset].oos_pct);
+      }
+
+      const badgeEl = document.getElementById('btPreviewBadge');
+      if (isExactVerified) {
+        badgeEl.className = 'badge green';
+        badgeEl.textContent = `실측 5Y (${matchedPreset})`;
+      } else if (matchedPreset) {
+        badgeEl.className = 'badge amber';
+        badgeEl.textContent = `모듈 조합 추정치 (${matchedPreset} 변형)`;
+      } else {
+        badgeEl.className = 'badge violet';
+        badgeEl.textContent = '모듈 조합 추정치';
+      }
+
+      document.getElementById('btRet5y').textContent = `${ret >= 0 ? '+' : ''}${ret.toFixed(1)}%`;
+      document.getElementById('btSharpe').textContent = Math.max(0.1, sharpe).toFixed(2);
+      document.getElementById('btMdd').textContent = `${Math.min(-1, mdd).toFixed(2)}%`;
+      document.getElementById('btOos').textContent = `${oos >= 0 ? '+' : ''}${oos.toFixed(1)}%`;
+
+      const recTier = m.capital_krw >= 1500000000
+        ? '3단계 4분할 (15억+)'
+        : (m.capital_krw >= 500000000 ? '2단계 Phase 0+3 (5억~15억)' : '1단계 Phase 0 단독 (<5억)');
+      const phaseLabels = {
+        auto: `자동 → ${recTier}`,
+        phase0: '수동: 1단계 Phase 0 단독',
+        phase0_3: '수동: 2단계 Phase 0+3 시분할',
+        phase0_1_2_3: '수동: 3단계 4분할',
+      };
+      document.getElementById('btTierSummary').textContent = `권장 시분할: ${phaseLabels[m.phase_mode] || recTier} · 적용 알트 슬리피지 ${m.eff_slippage_bp}bp`;
+    }
+
+    async function submitModelModal() {
+      const keyRaw = (document.getElementById('mKey').value || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      if (!keyRaw) {
+        showToast('슬롯 키를 입력하세요 (예: C1)', 'error');
+        return;
+      }
+      const title = (document.getElementById('mTitle').value || '').trim() || `${keyRaw} · 커스텀 전략`;
+      const m = readModalModules();
+      const matchedPreset = findMatchingPresetKey(m) || 'custom';
+      const bId = getBoardId();
+      const modulesPayload = {
+        ts_type: m.ts_type,
+        universe: m.universe,
+        macro_filter: m.macro_filter,
+        allocation: m.allocation,
+        sell_exec: m.sell_exec,
+        phase_mode: m.phase_mode,
+        alt_slippage_bp: m.alt_slippage_bp === 'auto' ? m.eff_slippage_bp : m.alt_slippage_bp,
+      };
+      const isClone = MODEL_MODAL_MODE === 'clone' && Boolean(MODEL_CLONE_SOURCE_ID);
+      const action = isClone ? 'clone_slot' : 'add_slot';
+      const label = isClone ? `${keyRaw} 모델 복제` : `${keyRaw} 모델 추가`;
+      const payload = isClone
+        ? {
+            source_slot_id: MODEL_CLONE_SOURCE_ID,
+            new_key: keyRaw,
+            new_title: title,
+            board_id: bId,
+            capital_krw: m.capital_krw,
+            monthly_dca_krw: m.monthly_dca_krw,
+            base_mode: m.base_mode,
+            modules: modulesPayload,
+          }
+        : {
+            board_id: bId,
+            key: keyRaw,
+            title,
+            preset: matchedPreset,
+            capital_krw: m.capital_krw,
+            monthly_dca_krw: m.monthly_dca_krw,
+            base_mode: m.base_mode,
+            modules: modulesPayload,
+          };
+      closeModelModal();
+      await dispatchControlCommand(action, label, payload);
+    }
+
+    // ===== 1:1 A/B Duel Comparison =====
+    function toggleDuelSection(forceState) {
+      DUEL_OPEN = typeof forceState === 'boolean' ? forceState : !DUEL_OPEN;
+      const sec = document.getElementById('duelSection');
+      const btn = document.getElementById('duelToggleBtn');
+      if (DUEL_OPEN) {
+        sec.classList.remove('hidden');
+        if (btn) btn.classList.add('active');
+        if (DATA) {
+          ensureDuelDefaults();
+          renderDuel(getAllSlots().map(computeLiveSlot));
+          sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      } else {
+        sec.classList.add('hidden');
+        if (btn) btn.classList.remove('active');
+      }
+    }
+
+    function ensureDuelDefaults() {
+      const all = getAllSlots();
+      if (!all.length) return;
+      const active = getActiveSlots();
+      const pool = active.length >= 2 ? active : all;
+      const keys = all.map(s => s.key);
+      if (!DUEL_A || !keys.includes(DUEL_A)) {
+        DUEL_A = keys.includes('M6') ? 'M6' : pool[Math.max(0, pool.length - 2)].key;
+      }
+      if (!DUEL_B || !keys.includes(DUEL_B) || DUEL_B === DUEL_A) {
+        DUEL_B = (keys.includes('M7') && DUEL_A !== 'M7') ? 'M7' : pool[pool.length - 1].key;
+      }
+    }
+
+    function onDuelSelectionChange() {
+      DUEL_A = document.getElementById('duelSelectA').value;
+      DUEL_B = document.getElementById('duelSelectB').value;
+      if (DATA) renderDuel(getAllSlots().map(computeLiveSlot));
+    }
+
+    function swapDuelSlots() {
+      const tmp = DUEL_A;
+      DUEL_A = DUEL_B;
+      DUEL_B = tmp;
+      if (DATA) renderDuel(getAllSlots().map(computeLiveSlot));
+    }
+
+    function viewDuelOnChart() {
+      if (!DATA) return;
+      getAllSlots().forEach(s => {
+        VISIBLE_SLOTS[s.key] = (s.key === DUEL_A || s.key === DUEL_B);
+      });
+      const chartPool = getAllSlots().filter(s => s.enabled !== false || s.key === DUEL_A || s.key === DUEL_B);
+      renderChart(chartPool.map(computeLiveSlot));
+      const el = document.getElementById('chartWrap');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`📈 차트를 ${DUEL_A} vs ${DUEL_B} 단독 비교로 전환했습니다.`, 'info', 3000);
+    }
+
+    function renderDuel(allLiveSlots) {
+      if (!DUEL_OPEN || !allLiveSlots.length) return;
+      ensureDuelDefaults();
+      const selA = document.getElementById('duelSelectA');
+      const selB = document.getElementById('duelSelectB');
+      const optsHtml = allLiveSlots.map(s => {
+        const pausedTag = s.enabled === false ? ' [일시정지]' : '';
+        return `<option value="${escHtml(s.key)}">${escHtml(s.title)}${pausedTag}</option>`;
+      }).join('');
+      selA.innerHTML = optsHtml;
+      selB.innerHTML = optsHtml;
+      selA.value = DUEL_A;
+      selB.value = DUEL_B;
+
+      const a = allLiveSlots.find(s => s.key === DUEL_A) || allLiveSlots[0];
+      const b = allLiveSlots.find(s => s.key === DUEL_B) || allLiveSlots[allLiveSlots.length - 1];
+
+      const kpiItems = [
+        {
+          lbl: '실시간 총자산',
+          va: fmtKrw(a.live_eq),
+          vb: fmtKrw(b.live_eq),
+          diffVal: b.live_eq - a.live_eq,
+          diffTxt: fmtSignedKrw(b.live_eq - a.live_eq),
+        },
+        {
+          lbl: '누적 수익률',
+          va: fmtSigned(a.live_ret),
+          vb: fmtSigned(b.live_ret),
+          diffVal: b.live_ret - a.live_ret,
+          diffTxt: fmtSigned(b.live_ret - a.live_ret, '%p'),
+        },
+        {
+          lbl: '순손익',
+          va: fmtSignedKrw(a.live_pnl),
+          vb: fmtSignedKrw(b.live_pnl),
+          diffVal: b.live_pnl - a.live_pnl,
+          diffTxt: fmtSignedKrw(b.live_pnl - a.live_pnl),
+        },
+        {
+          lbl: '현금 비중',
+          va: a.live_cash_ratio.toFixed(1) + '%',
+          vb: b.live_cash_ratio.toFixed(1) + '%',
+          diffVal: b.live_cash_ratio - a.live_cash_ratio,
+          diffTxt: fmtSigned(b.live_cash_ratio - a.live_cash_ratio, '%p'),
+        },
+        {
+          lbl: '현재 낙폭',
+          va: '-' + a.drawdown_pct.toFixed(2) + '%',
+          vb: '-' + b.drawdown_pct.toFixed(2) + '%',
+          diffVal: a.drawdown_pct - b.drawdown_pct,
+          diffTxt: fmtSigned(b.drawdown_pct - a.drawdown_pct, '%p'),
+        },
+      ];
+
+      document.getElementById('duelKpis').innerHTML = kpiItems.map(item => `
+        <div class="duel-kpi">
+          <div class="duel-kpi-lbl">${escHtml(item.lbl)}</div>
+          <div class="duel-kpi-row"><span style="color:${a.color};font-weight:800;">${escHtml(a.key)}</span><b>${escHtml(item.va)}</b></div>
+          <div class="duel-kpi-row"><span style="color:${b.color};font-weight:800;">${escHtml(b.key)}</span><b>${escHtml(item.vb)}</b></div>
+          <div class="duel-delta">
+            <span style="color:var(--muted);">격차 Δ(B-A)</span>
+            <span class="${clsSign(item.diffVal)}">${escHtml(item.diffTxt)}</span>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('duelHeadA').innerHTML = `<span style="color:${a.color};font-weight:800;">A · ${escHtml(a.title)}</span>`;
+      document.getElementById('duelHeadB').innerHTML = `<span style="color:${b.color};font-weight:800;">B · ${escHtml(b.title)}</span>`;
+
+      const specsA = a.algo_specs || [];
+      const specsB = b.algo_specs || [];
+      const maxLen = Math.max(specsA.length, specsB.length);
+      let diffCount = 0;
+      let rowsHtml = '';
+      for (let i = 0; i < maxLen; i++) {
+        const ra = specsA[i] || { category: '-', value: '-' };
+        const rb = specsB[i] || { category: ra.category, value: '-' };
+        const isDiff = ra.value !== rb.value;
+        if (isDiff) diffCount += 1;
+        rowsHtml += `
+          <tr class="${isDiff ? 'diff-row' : ''}">
+            <td>
+              <span class="spec-cat-badge ${isDiff ? 'hi' : ''}">${escHtml(ra.category)}</span>
+              ${isDiff ? '<span class="badge amber" style="margin-left:4px;">차이</span>' : ''}
+            </td>
+            <td>${escHtml(ra.value)}</td>
+            <td>${escHtml(rb.value)}</td>
+          </tr>
+        `;
+      }
+      document.getElementById('duelSpecBody').innerHTML = rowsHtml;
+      document.getElementById('duelDiffCount').textContent = diffCount > 0 ? `총 ${maxLen}개 중 ${diffCount}개 항목 차이` : '알고리즘 스펙 동일';
+    }
+
+    // ===== Collapsible Paused Slots Bar =====
+    function togglePausedBar() {
+      PAUSED_EXPANDED = !PAUSED_EXPANDED;
+      renderPausedBar(getAllSlots().map(computeLiveSlot));
+    }
+
+    function renderPausedBar(allLiveSlots) {
+      const paused = allLiveSlots.filter(s => s.enabled === false);
+      const bar = document.getElementById('pausedBar');
+      const grid = document.getElementById('pausedGrid');
+      if (!paused.length) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+      document.getElementById('pausedBarTitle').textContent = `⏸️ 비활성 / 일시정지 슬롯 (${paused.length}개)`;
+      document.getElementById('pausedBarToggleLbl').textContent = PAUSED_EXPANDED ? '접기 ▴' : '펼치기 ▾';
+      if (!PAUSED_EXPANDED) {
+        grid.classList.add('hidden');
+        return;
+      }
+      grid.classList.remove('hidden');
+      const unlocked = ControlTransport.isUnlocked();
+      grid.innerHTML = paused.map(s => `
+        <div class="paused-chip">
+          <div>
+            <div style="font-weight:800;font-size:13.5px;color:${s.color};">${escHtml(s.title)}</div>
+            <div class="coin-sub">${escHtml(s.role)} · ${fmtMan(s.capital_krw || getInitCapitalKrw())} · ${fmtSigned(s.live_ret)}</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="btn-sm" onclick="selectSlot('${escJsAttr(s.key)}', true)">🔍 스펙</button>
+            ${unlocked ? `<button class="btn-sm emerald" onclick="dispatchToggleSlot('${escJsAttr(s.key)}', true)">▶️ 활성화/재개</button>` : ''}
+          </div>
+        </div>
+      `).join('');
     }
 
     function renderBoardChrome() {
@@ -501,6 +1857,17 @@
         }
       }
 
+      const activeCount = getActiveSlots().length;
+      const layer2El = document.getElementById('layer2Title');
+      if (layer2El) {
+        const activeKeysStr = getActiveSlots().map(s => s.key).join('·');
+        layer2El.textContent = `2계층 · 활성 ${activeCount}개 전략 (${activeKeysStr}) 실시간 가상 자산`;
+      }
+      const btnAll = document.getElementById('btnPresetAll');
+      if (btnAll) {
+        btnAll.textContent = activeCount === 6 ? '6군 전체' : `${activeCount}군 전체`;
+      }
+
       const pr = DATA.phase_router;
       const is500m = (pr && Number(pr.tier || 1) >= 2) || initCap >= 500000000;
       const tierLabel = is500m ? '2단계 Phase 0+3 시분할' : '1단계 Phase 0 단독';
@@ -519,9 +1886,12 @@
       const res = await fetch('dashboard_data.json?t=' + Date.now(), { cache: 'no-store' });
       if (!res.ok) throw new Error('snapshot fetch failed');
       DATA = await res.json();
-      if (DATA.slots && !DATA.slots.some(s => s.key === SELECTED_SLOT) && DATA.slots.length) {
-        SELECTED_SLOT = DATA.slots[DATA.slots.length - 1].key;
+      const active = getActiveSlots();
+      const all = getAllSlots();
+      if (all.length && !all.some(s => s.key === SELECTED_SLOT)) {
+        SELECTED_SLOT = active.length ? active[active.length - 1].key : all[all.length - 1].key;
       }
+      syncControlUi();
       renderAll();
       await fetchLivePrices();
     }
@@ -587,19 +1957,26 @@
     }
 
     function toggleChartSlot(key) {
-      VISIBLE_SLOTS[key] = !VISIBLE_SLOTS[key];
-      if (DATA) renderChart(DATA.slots.map(computeLiveSlot));
+      VISIBLE_SLOTS[key] = (VISIBLE_SLOTS[key] === false);
+      if (DATA) renderChart(getActiveSlots().map(computeLiveSlot));
     }
 
     function applyChartPreset(preset) {
-      const keys = (DATA && DATA.slots ? DATA.slots.map(s => s.key) : SLOT_KEYS_DEFAULT);
-      keys.forEach(k => {
+      const allSlots = getAllSlots();
+      const isNamedPreset = (preset === 'all' || preset === 'top' || preset === 'duel');
+      allSlots.forEach(s => {
+        const k = s.key;
         if (preset === 'all') VISIBLE_SLOTS[k] = true;
         else if (preset === 'top') VISIBLE_SLOTS[k] = (k === 'M4' || k === 'M5' || k === 'M6' || k === 'M7');
         else if (preset === 'duel') VISIBLE_SLOTS[k] = (k === 'M6' || k === 'M7');
         else VISIBLE_SLOTS[k] = (k === preset);
       });
-      if (DATA) renderChart(DATA.slots.map(computeLiveSlot));
+      if (DATA) {
+        const chartPool = isNamedPreset
+          ? getActiveSlots()
+          : allSlots.filter(s => s.enabled !== false || s.key === preset);
+        renderChart(chartPool.map(computeLiveSlot));
+      }
     }
 
     function setOrderFilter(mode) {
@@ -612,15 +1989,20 @@
     function renderOrders() {
       if (!DATA) return;
       const ordEl = document.getElementById('ordersList');
+      const activeKeySet = new Set(getActiveSlots().map(s => s.key));
       const allOrders = DATA.recent_orders || [];
+      const activeOrders = allOrders.filter(o => !o.slot_key || activeKeySet.has(o.slot_key));
       const list = ORDER_FILTER === 'selected'
         ? allOrders.filter(o => o.slot_key === SELECTED_SLOT)
-        : allOrders.slice(0, 12);
+        : activeOrders.slice(0, 12);
+      const cnt = activeKeySet.size || 6;
       document.getElementById('ordersTitle').textContent = ORDER_FILTER === 'selected'
         ? `최근 모의 체결 내역 (${SELECTED_SLOT} 단독)`
-        : '최근 모의 체결 내역 (6군 통합)';
+        : `최근 모의 체결 내역 (${cnt}군 통합)`;
+      const ordAllBtn = document.getElementById('ordAllBtn');
+      if (ordAllBtn) ordAllBtn.textContent = `${cnt}군 통합`;
       if (!list.length) {
-        ordEl.innerHTML = `<div style="color:var(--muted);font-size:13px;">${ORDER_FILTER === 'selected' ? SELECTED_SLOT + ' 전략의 체결 내역이 아직 없습니다 (현금 100% 방어 대기 중).' : '아직 체결 내역이 없습니다.'}</div>`;
+        ordEl.innerHTML = `<div style="color:var(--muted);font-size:13px;">${ORDER_FILTER === 'selected' ? escHtml(SELECTED_SLOT) + ' 전략의 체결 내역이 아직 없습니다 (현금 100% 방어 대기 중).' : '아직 체결 내역이 없습니다.'}</div>`;
         return;
       }
       ordEl.innerHTML = list.map(o => `
@@ -752,18 +2134,23 @@
       renderLiveDynamic();
     }
 
-    function renderInspector(liveSlots) {
+    function renderInspector(allLiveSlots, activeLiveSlots) {
       const tabsEl = document.getElementById('inspTabs');
       const bodyEl = document.getElementById('inspBody');
-      if (!tabsEl || !bodyEl || !liveSlots.length) return;
+      if (!tabsEl || !bodyEl || !allLiveSlots.length) return;
 
-      tabsEl.innerHTML = liveSlots.map(s => `
-        <button class="insp-tab ${s.key === SELECTED_SLOT ? 'active' : ''}" style="${s.key === SELECTED_SLOT ? 'color:' + s.color + ';border-color:' + s.color : ''}" onclick="selectSlot('${s.key}')">
-          <span class="leg-dot" style="background:${s.color}"></span>${s.key}
+      const sel = allLiveSlots.find(s => s.key === SELECTED_SLOT) || activeLiveSlots[0] || allLiveSlots[0];
+      const tabSlots = [...activeLiveSlots];
+      if (sel && sel.enabled === false && !tabSlots.some(t => t.key === sel.key)) {
+        tabSlots.push(sel);
+      }
+
+      tabsEl.innerHTML = tabSlots.map(s => `
+        <button class="insp-tab ${s.key === sel.key ? 'active' : ''}" style="${s.key === sel.key ? 'color:' + s.color + ';border-color:' + s.color : ''}" onclick="selectSlot('${escJsAttr(s.key)}')">
+          <span class="leg-dot" style="background:${s.color}"></span>${escHtml(s.key)}${s.enabled === false ? ' ⏸️' : ''}
         </button>
       `).join('');
 
-      const sel = liveSlots.find(s => s.key === SELECTED_SLOT) || liveSlots[0];
       const segments = [];
       sel.live_positions.forEach((p, idx) => {
         segments.push({
@@ -840,15 +2227,34 @@
         ? `<div class="algo-diff-pill" style="border-color:${sel.color}66;">💡 <b>${escHtml(sel.key)} 핵심 차별점:</b> ${escHtml(sel.summary_diff)}</div>`
         : '';
 
+      const unlocked = ControlTransport.isUnlocked();
+      const kEsc = escJsAttr(sel.key);
+      const isEnabled = sel.enabled !== false;
+      const adminRowHtml = unlocked ? `
+        <div class="insp-btn-row">
+          <button class="btn-sm ${isEnabled ? 'amber' : 'emerald'}" onclick="dispatchToggleSlot('${kEsc}', ${!isEnabled})">${isEnabled ? '⏸️ 일시정지' : '▶️ 시작(재개)'}</button>
+          <button class="btn-sm" onclick="confirmSlotAction('reset_slot', '${kEsc}')">🔄 리셋</button>
+          <button class="btn-sm" onclick="openModelModal('clone', '${kEsc}')">📋 복제</button>
+          <button class="btn-sm danger" onclick="confirmSlotAction('panic_cash', '${kEsc}')">🛑 긴급 현금화</button>
+          <button class="btn-sm danger" onclick="confirmSlotAction('remove_slot', '${kEsc}')">🗑️ 삭제</button>
+        </div>
+      ` : '';
+
+      const statusTag = !isEnabled ? ' <span class="badge amber">⏸️ 일시정지</span>' : (sel.builtin === false ? ' <span class="badge violet">커스텀</span>' : '');
+      const baseLbl = sel.base_mode === 'full_compound' ? '운용 Base (전액 복리)' : '운용 Base (B안)';
+
       bodyEl.innerHTML = `
         <div class="insp-head">
           <div>
-            <div style="font-size:17px;font-weight:800;color:${sel.color};">${escHtml(sel.title)}</div>
+            <div style="font-size:17px;font-weight:800;color:${sel.color};">${escHtml(sel.title)}${statusTag}</div>
             <div class="slot-role">${escHtml(sel.role)} · 낙폭 -${sel.drawdown_pct.toFixed(2)}% (브레이크 ${escHtml(sel.dd_stage)} ${sel.dd_mult.toFixed(2)}x)</div>
           </div>
-          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-            <button class="btn-sm" onclick="applyChartPreset('${sel.key}')">📈 차트에 ${sel.key}만 표시</button>
-            <button class="btn-sm" onclick="applyChartPreset('all')">6군 전체 복원</button>
+          <div class="insp-actions-wrap">
+            <div class="insp-btn-row">
+              <button class="btn-sm" onclick="applyChartPreset('${kEsc}')">📈 차트에 ${escHtml(sel.key)}만 표시</button>
+              <button class="btn-sm" onclick="applyChartPreset('all')">전체 복원</button>
+            </div>
+            ${adminRowHtml}
           </div>
         </div>
 
@@ -864,7 +2270,7 @@
             <div class="insp-kpi-sub">현금 ${fmtKrw(sel.cash_krw)} (${sel.live_cash_ratio.toFixed(1)}%)</div>
           </div>
           <div class="insp-kpi">
-            <div class="insp-kpi-lbl">운용 Base (B안)</div>
+            <div class="insp-kpi-lbl">${escHtml(baseLbl)}</div>
             <div class="insp-kpi-val">${fmtMan(sel.base_krw)}</div>
             <div class="insp-kpi-sub">승격 ↑${fmtMan(sel.next_up_krw)} · 하향 ↓${fmtMan(sel.next_down_krw)}</div>
           </div>
@@ -917,12 +2323,12 @@
       if (btcRow) document.getElementById('topBtc').textContent = fmtPx(getPx('KRW-BTC', btcRow.snap_price));
       if (ethRow) document.getElementById('topEth').textContent = fmtPx(getPx('KRW-ETH', ethRow.snap_price));
 
-      // Compute live 6 slots
-      const liveSlots = DATA.slots.map(computeLiveSlot);
+      const allLiveSlots = getAllSlots().map(computeLiveSlot);
+      const activeLiveSlots = allLiveSlots.filter(s => s.enabled !== false);
 
-      // Render 6-slot cards (clickable to inspect!)
-      document.getElementById('slotsGrid').innerHTML = liveSlots.map(s => {
-        const clsFeat = s.key === 'M4' ? ' featured-m4' : (s.key === 'M5' ? ' featured-m5' : (s.key === 'M6' ? ' featured-m6' : (s.key === 'M7' ? ' featured-m7' : '')));
+      // Render active slot cards
+      document.getElementById('slotsGrid').innerHTML = activeLiveSlots.map(s => {
+        const clsFeat = s.key === 'M4' ? ' featured-m4' : (s.key === 'M5' ? ' featured-m5' : (s.key === 'M6' ? ' featured-m6' : (s.key === 'M7' ? ' featured-m7' : (s.builtin === false ? ' custom-slot' : ''))));
         const clsSel = s.key === SELECTED_SLOT ? ' selected' : '';
         const stepSpan = Math.max(1, s.next_up_krw - s.base_krw);
         const stepProg = Math.max(0, Math.min(100, ((s.live_eq - s.base_krw) / stepSpan) * 100));
@@ -931,7 +2337,7 @@
           : `<span class="hold-chip" style="color:var(--muted);">현금 100% 대기 중</span>`;
 
         return `
-          <div class="slot-card${clsFeat}${clsSel}" onclick="selectSlot('${s.key}', true)">
+          <div class="slot-card${clsFeat}${clsSel}" onclick="selectSlot('${escJsAttr(s.key)}', true)">
             <div class="slot-top">
               <div>
                 <div class="slot-title" style="color:${s.featured ? s.color : '#f1f5f9'}">${escHtml(s.title)}</div>
@@ -954,20 +2360,26 @@
             <div class="holdings-wrap">${holdsHtml}</div>
           </div>
         `;
-      }).join('');
+      }).join('') || '<div class="card" style="color:var(--muted);font-size:13px;">활성화된 전략 슬롯이 없습니다.</div>';
+
+      // Render Collapsible Paused Slots Bar
+      renderPausedBar(allLiveSlots);
 
       // Render Selected Strategy Detail Inspector
-      renderInspector(liveSlots);
+      renderInspector(allLiveSlots, activeLiveSlots);
 
-      // Render Layer 3 matrix & radar with live prices
-      const slotKeys = liveSlots.length ? liveSlots.map(s => s.key) : SLOT_KEYS_DEFAULT;
+      // Render 1:1 Duel Comparison if open
+      if (DUEL_OPEN) renderDuel(allLiveSlots);
+
+      // Render Layer 3 matrix & radar with live prices (active slots only in weight chips)
+      const slotKeys = activeLiveSlots.length ? activeLiveSlots.map(s => s.key) : SLOT_KEYS_DEFAULT;
       document.getElementById('matrixList').innerHTML = (DATA.matrix || []).map(row => {
         const px = getPx(row.market, row.snap_price);
         const hIcon = row.hurdle_pass === null ? '' : (row.hurdle_pass ? '✅' : '❌');
         const kfStr = row.kf_z !== null && row.kf_z !== undefined ? `${row.kf_z >= 0 ? '+' : ''}${Number(row.kf_z).toFixed(2)}σ` : '-';
         const wHtml = slotKeys.map(k => {
           const w = (row.weights && row.weights[k]) || 0;
-          return `<span class="w-chip ${w > 0 ? 'on' : ''}">${k} ${w.toFixed(1)}%</span>`;
+          return `<span class="w-chip ${w > 0 ? 'on' : ''}">${escHtml(k)} ${w.toFixed(1)}%</span>`;
         }).join('');
         return `
           <div class="list-row" style="flex-direction:column;align-items:stretch;gap:6px;">
@@ -1003,14 +2415,14 @@
         `;
       }).join('') || '<div class="coin-sub">현재 조건 통과 대기 알트가 없습니다.</div>';
 
-      renderChart(liveSlots);
+      renderChart(activeLiveSlots);
     }
 
     function setChartMode(mode) {
       CHART_MODE = mode;
       document.getElementById('btnPct').className = 'btn-sm' + (mode === 'pct' ? ' active' : '');
       document.getElementById('btnKrw').className = 'btn-sm' + (mode === 'krw' ? ' active' : '');
-      if (DATA) renderChart(DATA.slots.map(computeLiveSlot));
+      if (DATA) renderChart(getActiveSlots().map(computeLiveSlot));
     }
 
     function renderChart(liveSlots) {
@@ -1019,9 +2431,9 @@
       document.getElementById('chartLegend').innerHTML = liveSlots.map(s => {
         const isOn = VISIBLE_SLOTS[s.key] !== false;
         return `
-          <button class="leg-btn ${isOn ? '' : 'off'}" onclick="toggleChartSlot('${s.key}')">
+          <button class="leg-btn ${isOn ? '' : 'off'}" onclick="toggleChartSlot('${escJsAttr(s.key)}')">
             <span class="leg-dot" style="background:${s.color}"></span>
-            ${s.key} (${CHART_MODE === 'pct' ? fmtSigned(s.live_ret) : fmtMan(s.live_eq)})
+            ${escHtml(s.key)} (${CHART_MODE === 'pct' ? fmtSigned(s.live_ret) : fmtMan(s.live_eq)})
           </button>
         `;
       }).join('');
@@ -1113,6 +2525,7 @@
       try { await fetchSnapshot(); } finally { btn.textContent = '새로고침'; }
     }
 
+    syncControlUi();
     fetchSnapshot();
     setInterval(fetchLivePrices, 5000);
     setInterval(fetchSnapshot, 180000);
