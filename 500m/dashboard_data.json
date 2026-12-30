@@ -498,7 +498,7 @@
       "color": "#38bdf8",
       "featured": false,
       "builtin": true,
-      "enabled": true,
+      "enabled": false,
       "preset": "M1",
       "mode": "dd_brake_kf_top5",
       "capital_krw": 500000000.0,
