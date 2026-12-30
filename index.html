@@ -119,23 +119,89 @@
     /* Equity Chart Card */
     .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 15px; }
     .chart-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-    .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; }
-    .leg-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
-    .leg-dot { width: 10px; height: 10px; border-radius: 3px; }
+    .chart-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .btn-sm {
+      background: var(--surface-2); color: #cbd5e1; border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-sm:active { transform: scale(0.97); }
+    .btn-sm.active { background: rgba(56, 189, 248, 0.18); border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 8px; font-size: 12px; }
+    .leg-btn {
+      display: inline-flex; align-items: center; gap: 6px; font-weight: 700;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer;
+      background: var(--surface-2); color: var(--text); border: 1px solid rgba(148,163,184,0.28);
+      font-size: 12px; font-variant-numeric: tabular-nums; transition: opacity 0.18s ease, transform 0.12s ease;
+    }
+    .leg-btn:active { transform: scale(0.96); }
+    .leg-btn.off { opacity: 0.36; background: rgba(15, 23, 42, 0.5); text-decoration: line-through; }
+    .leg-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+    .chart-hint { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
     .chart-svg-wrap { width: 100%; overflow: hidden; }
-    svg.eq-svg { width: 100%; height: 220px; display: block; }
+    svg.eq-svg { width: 100%; height: 225px; display: block; }
 
-    /* 5-Slot Cards */
+    /* Strategy Inspector Detail Panel */
+    .inspector-card {
+      background: linear-gradient(180deg, rgba(30,41,59,0.92), var(--surface));
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: var(--radius); padding: 15px 16px; margin-top: 12px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .insp-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .insp-tab {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 10px; cursor: pointer;
+      background: var(--surface-2); color: #cbd5e1; border: 1px solid var(--border);
+      font-size: 13px; font-weight: 700; transition: all 0.15s ease;
+    }
+    .insp-tab.active {
+      color: #fff; background: rgba(56, 189, 248, 0.16);
+      box-shadow: 0 0 0 1px currentColor inset;
+    }
+    .insp-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .insp-kpis {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    }
+    @media (max-width: 720px) { .insp-kpis { grid-template-columns: repeat(2, 1fr); } }
+    .insp-kpi {
+      background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 11px; font-variant-numeric: tabular-nums;
+    }
+    .insp-kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .insp-kpi-val { font-size: 16px; font-weight: 800; margin-top: 3px; }
+    .insp-kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .alloc-bar {
+      display: flex; width: 100%; height: 14px; border-radius: 999px; overflow: hidden;
+      background: rgba(148,163,184,0.14); gap: 2px;
+    }
+    .alloc-seg { height: 100%; transition: width 0.3s ease; min-width: 3px; }
+    .alloc-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: #cbd5e1; font-variant-numeric: tabular-nums; }
+    .alloc-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .alloc-table th {
+      text-align: left; font-size: 11px; color: var(--muted); font-weight: 700;
+      padding: 6px 6px; border-bottom: 1px solid var(--border);
+    }
+    .alloc-table th.r, .alloc-table td.r { text-align: right; }
+    .alloc-table td { padding: 8px 6px; border-bottom: 1px solid rgba(148,163,184,0.10); }
+    .alloc-table tr:last-child td { border-bottom: none; }
+
+    /* 6-Slot Cards */
     .slots-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
     @media (max-width: 680px) { .slots-grid { grid-template-columns: 1fr; } }
     .slot-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 14px 15px;
       display: flex; flex-direction: column; gap: 10px;
+      cursor: pointer; transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
     }
+    .slot-card:active { transform: scale(0.99); }
     .slot-card.featured-m3 { border-color: rgba(245, 158, 11, 0.55); background: linear-gradient(180deg, rgba(245,158,11,0.08), var(--surface)); }
     .slot-card.featured-m4 { border-color: rgba(16, 185, 129, 0.45); background: linear-gradient(180deg, rgba(16,185,129,0.06), var(--surface)); }
     .slot-card.featured-m5 { border-color: rgba(236, 72, 153, 0.52); background: linear-gradient(180deg, rgba(236,72,153,0.08), var(--surface)); }
+    .slot-card.selected { box-shadow: 0 0 0 2px #38bdf8; border-color: #38bdf8; }
     .slot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .slot-title { font-size: 15px; font-weight: 800; }
     .slot-role { font-size: 12px; color: var(--muted); margin-top: 2px; }
@@ -218,15 +284,29 @@
     <div class="chart-card">
       <div class="chart-top">
         <div class="legend" id="chartLegend"></div>
-        <div style="display:flex;gap:6px;">
-          <button class="btn active" id="btnPct" onclick="setChartMode('pct')">수익률 %</button>
-          <button class="btn" id="btnKrw" onclick="setChartMode('krw')">자산(만 원)</button>
+        <div class="chart-controls">
+          <button class="btn-sm" id="btnPresetAll" onclick="applyChartPreset('all')">전체</button>
+          <button class="btn-sm" id="btnPresetTop" onclick="applyChartPreset('top')">핵심(M3·M4·M5)</button>
+          <button class="btn-sm" id="btnPresetDuel" onclick="applyChartPreset('duel')">M3 vs M5</button>
+          <span style="width:1px;height:18px;background:var(--border);margin:0 2px;"></span>
+          <button class="btn-sm active" id="btnPct" onclick="setChartMode('pct')">수익률 %</button>
+          <button class="btn-sm" id="btnKrw" onclick="setChartMode('krw')">자산(만 원)</button>
         </div>
       </div>
+      <div class="chart-hint">💡 위 범례 칩(M0~M5)을 탭하면 차트에서 해당 전략 곡선을 개별 ON/OFF 할 수 있습니다.</div>
       <div class="chart-svg-wrap" id="chartWrap"></div>
     </div>
 
     <div class="slots-grid" id="slotsGrid"></div>
+
+    <!-- Selected Strategy Detail Inspector -->
+    <div class="inspector-card" id="slotInspector">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div class="sec-title" style="font-size:14px;">🔍 선택한 전략 상세 보기 (보유 자산 비중 · 총자산)</div>
+        <div class="insp-tabs" id="inspTabs"></div>
+      </div>
+      <div id="inspBody"></div>
+    </div>
 
     <!-- Layer 3 -->
     <div class="sec-head">
@@ -252,8 +332,11 @@
     </div>
 
     <div class="sec-head">
-      <div class="sec-title">최근 모의 체결 내역 (5군 통합)</div>
-      <div class="sec-sub">최신 10건</div>
+      <div class="sec-title" id="ordersTitle">최근 모의 체결 내역 (6군 통합)</div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button class="btn-sm active" id="ordAllBtn" onclick="setOrderFilter('all')">6군 통합</button>
+        <button class="btn-sm" id="ordSelBtn" onclick="setOrderFilter('selected')">선택 전략만</button>
+      </div>
     </div>
     <div class="card" id="ordersList"></div>
 
@@ -279,6 +362,10 @@
     let LIVE_PRICES = {};
     let CHART_MODE = 'pct';
     let LIVE_OK = false;
+    let SELECTED_SLOT = 'M3';
+    let ORDER_FILTER = 'all';
+    const VISIBLE_SLOTS = { M0: true, M1: true, M2: true, M3: true, M4: true, M5: true };
+    const ASSET_PALETTE = ['#f59e0b', '#38bdf8', '#a855f7', '#ec4899', '#10b981', '#f97316', '#06b6d4', '#eab308'];
 
     const fmtKrw = (v) => Math.round(v).toLocaleString('ko-KR') + '원';
     const fmtPx = (v) => {
@@ -295,6 +382,9 @@
       const res = await fetch('dashboard_data.json?t=' + Date.now(), { cache: 'no-store' });
       if (!res.ok) throw new Error('snapshot fetch failed');
       DATA = await res.json();
+      if (DATA.slots && !DATA.slots.some(s => s.key === SELECTED_SLOT) && DATA.slots.length) {
+        SELECTED_SLOT = DATA.slots[0].key;
+      }
       renderAll();
       await fetchLivePrices();
     }
@@ -336,15 +426,81 @@
         const px = getPx(p.market, p.snap_price);
         const val = p.qty * px;
         const pnlPct = p.avg_entry > 0 ? ((px / p.avg_entry) - 1) * 100 : 0;
+        const pnlKrw = p.avg_entry > 0 ? (px - p.avg_entry) * p.qty : 0;
         hold += val;
-        return { ...p, live_px: px, live_val: val, pnl_pct: pnlPct };
+        return { ...p, live_px: px, live_val: val, pnl_pct: pnlPct, pnl_krw: pnlKrw };
       });
       const eq = slot.cash_krw + hold;
+      posList.forEach(p => { p.actual_w_pct = eq > 0 ? (p.live_val / eq) * 100 : 0; });
       const pnl = eq - slot.contributed_krw;
       const retPct = slot.contributed_krw > 0 ? (pnl / slot.contributed_krw) * 100 : 0;
       const cashRatio = eq > 0 ? (slot.cash_krw / eq) * 100 : 100;
       const bufCash = Math.max(0, eq - slot.base_krw);
       return { ...slot, live_eq: eq, live_hold: hold, live_pnl: pnl, live_ret: retPct, live_cash_ratio: cashRatio, live_buf: bufCash, live_positions: posList };
+    }
+
+    function selectSlot(key, scrollToInspector = false) {
+      SELECTED_SLOT = key;
+      renderOrders();
+      renderLiveDynamic();
+      if (scrollToInspector) {
+        const el = document.getElementById('slotInspector');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function toggleChartSlot(key) {
+      VISIBLE_SLOTS[key] = !VISIBLE_SLOTS[key];
+      if (DATA) renderChart(DATA.slots.map(computeLiveSlot));
+    }
+
+    function applyChartPreset(preset) {
+      const keys = (DATA && DATA.slots ? DATA.slots.map(s => s.key) : ['M0','M1','M2','M3','M4','M5']);
+      keys.forEach(k => {
+        if (preset === 'all') VISIBLE_SLOTS[k] = true;
+        else if (preset === 'top') VISIBLE_SLOTS[k] = (k === 'M3' || k === 'M4' || k === 'M5');
+        else if (preset === 'duel') VISIBLE_SLOTS[k] = (k === 'M3' || k === 'M5');
+        else VISIBLE_SLOTS[k] = (k === preset);
+      });
+      if (DATA) renderChart(DATA.slots.map(computeLiveSlot));
+    }
+
+    function setOrderFilter(mode) {
+      ORDER_FILTER = mode;
+      document.getElementById('ordAllBtn').className = 'btn-sm' + (mode === 'all' ? ' active' : '');
+      document.getElementById('ordSelBtn').className = 'btn-sm' + (mode === 'selected' ? ' active' : '');
+      renderOrders();
+    }
+
+    function renderOrders() {
+      if (!DATA) return;
+      const ordEl = document.getElementById('ordersList');
+      const allOrders = DATA.recent_orders || [];
+      const list = ORDER_FILTER === 'selected'
+        ? allOrders.filter(o => o.slot_key === SELECTED_SLOT)
+        : allOrders.slice(0, 12);
+      document.getElementById('ordersTitle').textContent = ORDER_FILTER === 'selected'
+        ? `최근 모의 체결 내역 (${SELECTED_SLOT} 단독)`
+        : '최근 모의 체결 내역 (6군 통합)';
+      if (!list.length) {
+        ordEl.innerHTML = `<div style="color:var(--muted);font-size:13px;">${ORDER_FILTER === 'selected' ? SELECTED_SLOT + ' 전략의 체결 내역이 아직 없습니다 (현금 100% 방어 대기 중).' : '아직 체결 내역이 없습니다.'}</div>`;
+        return;
+      }
+      ordEl.innerHTML = list.map(o => `
+        <div class="list-row">
+          <div>
+            <div class="coin-name">
+              <span class="badge ${o.side === 'BUY' ? 'green' : 'red'}" style="margin-right:6px;">${o.side}</span>
+              ${o.market.replace('KRW-','')} <span style="font-size:12px;color:var(--muted);font-weight:600;">· ${o.slot}</span>
+            </div>
+            <div class="coin-sub">${o.ts} · ${o.reason}</div>
+          </div>
+          <div class="coin-right">
+            <div style="font-weight:700;font-size:14px;">${fmtKrw(o.notional_krw)}</div>
+            <div class="coin-sub">${fmtPx(o.exec_price)} (${o.prev_w_pct}%→${o.target_w_pct}%)</div>
+          </div>
+        </div>
+      `).join('');
     }
 
     function renderAll() {
@@ -366,7 +522,7 @@
       const m4Core = (1 - 0.5 * (1 - g2.k5_core_mult)).toFixed(2);
       const m4Alt = (1 - 0.5 * (1 - g2.k5_alt_mult)).toFixed(2);
       document.getElementById('k5Pills').innerHTML = `
-        <span class="pill gold">👑 M3(K5) 코어 ${Number(g2.k5_core_mult).toFixed(2)}x · 알트 ${Number(g2.k5_alt_mult).toFixed(2)}x</span>
+        <span class="pill gold">👑 M3/M5(K5) 코어 ${Number(g2.k5_core_mult).toFixed(2)}x · 알트 ${Number(g2.k5_alt_mult).toFixed(2)}x</span>
         <span class="pill emerald">⚖️ M4(반반) 코어 ${m4Core}x · 알트 ${m4Alt}x</span>
       `;
 
@@ -414,27 +570,7 @@
       document.getElementById('radarMeta').textContent = DATA.btc_gate_open ? 'BTC 4H 칼만 상승 — 알트 출격 가능' : 'BTC 4H 칼만 닫힘 — 관문 열리면 즉시 출격 대기';
       document.getElementById('footSnap').textContent = DATA.updated_kst + ' KST';
 
-      // Orders
-      const ordEl = document.getElementById('ordersList');
-      if (!DATA.recent_orders || !DATA.recent_orders.length) {
-        ordEl.innerHTML = '<div style="color:var(--muted);font-size:13px;">아직 체결 내역이 없습니다.</div>';
-      } else {
-        ordEl.innerHTML = DATA.recent_orders.map(o => `
-          <div class="list-row">
-            <div>
-              <div class="coin-name">
-                <span class="badge ${o.side === 'BUY' ? 'green' : 'red'}" style="margin-right:6px;">${o.side}</span>
-                ${o.market.replace('KRW-','')} <span style="font-size:12px;color:var(--muted);font-weight:600;">· ${o.slot}</span>
-              </div>
-              <div class="coin-sub">${o.ts} · ${o.reason}</div>
-            </div>
-            <div class="coin-right">
-              <div style="font-weight:700;font-size:14px;">${fmtKrw(o.notional_krw)}</div>
-              <div class="coin-sub">${fmtPx(o.exec_price)} (${o.prev_w_pct}%→${o.target_w_pct}%)</div>
-            </div>
-          </div>
-        `).join('');
-      }
+      renderOrders();
 
       // Layer 4 Scorecard
       const sc = DATA.scorecard || {};
@@ -466,6 +602,141 @@
       renderLiveDynamic();
     }
 
+    function renderInspector(liveSlots) {
+      const tabsEl = document.getElementById('inspTabs');
+      const bodyEl = document.getElementById('inspBody');
+      if (!tabsEl || !bodyEl || !liveSlots.length) return;
+
+      tabsEl.innerHTML = liveSlots.map(s => `
+        <button class="insp-tab ${s.key === SELECTED_SLOT ? 'active' : ''}" style="${s.key === SELECTED_SLOT ? 'color:' + s.color + ';border-color:' + s.color : ''}" onclick="selectSlot('${s.key}')">
+          <span class="leg-dot" style="background:${s.color}"></span>${s.key}
+        </button>
+      `).join('');
+
+      const sel = liveSlots.find(s => s.key === SELECTED_SLOT) || liveSlots[0];
+      const segments = [];
+      sel.live_positions.forEach((p, idx) => {
+        segments.push({
+          label: p.market.replace('KRW-', ''),
+          role: p.role === 'core' ? '코어' : '알트',
+          pct: p.actual_w_pct,
+          targetPct: p.target_w_pct,
+          val: p.live_val,
+          qty: p.qty,
+          avgEntry: p.avg_entry,
+          px: p.live_px,
+          pnlPct: p.pnl_pct,
+          pnlKrw: p.pnl_krw,
+          color: ASSET_PALETTE[idx % ASSET_PALETTE.length],
+          isCash: false,
+        });
+      });
+      segments.push({
+        label: 'KRW 현금',
+        role: '현금',
+        pct: sel.live_cash_ratio,
+        targetPct: Math.max(0, 100 - sel.live_positions.reduce((a, b) => a + b.target_w_pct, 0)),
+        val: sel.cash_krw,
+        qty: sel.cash_krw,
+        avgEntry: 1,
+        px: 1,
+        pnlPct: 0,
+        pnlKrw: 0,
+        color: '#475569',
+        isCash: true,
+      });
+
+      const barHtml = segments
+        .filter(sg => sg.pct > 0.05)
+        .map(sg => `<div class="alloc-seg" style="width:${sg.pct.toFixed(2)}%;background:${sg.color};" title="${sg.label} ${sg.pct.toFixed(1)}%"></div>`)
+        .join('');
+
+      const legHtml = segments
+        .filter(sg => sg.pct > 0.05)
+        .map(sg => `<span class="leg-item"><span class="leg-dot" style="background:${sg.color}"></span>${sg.label} <b>${sg.pct.toFixed(1)}%</b></span>`)
+        .join('');
+
+      const rowsHtml = segments.map(sg => {
+        if (sg.isCash) {
+          return `
+            <tr>
+              <td><span class="leg-dot" style="display:inline-block;vertical-align:middle;margin-right:6px;background:${sg.color}"></span><b>KRW 현금</b> <span class="badge slate">현금</span></td>
+              <td class="r"><b>${sg.pct.toFixed(1)}%</b> <span class="coin-sub">(목표 ${sg.targetPct.toFixed(1)}%)</span></td>
+              <td class="r"><b>${fmtKrw(sg.val)}</b></td>
+              <td class="r" style="color:var(--muted);">-</td>
+              <td class="r flat">-</td>
+            </tr>
+          `;
+        }
+        return `
+          <tr>
+            <td><span class="leg-dot" style="display:inline-block;vertical-align:middle;margin-right:6px;background:${sg.color}"></span><b>${sg.label}</b> <span class="badge slate">${sg.role}</span></td>
+            <td class="r"><b>${sg.pct.toFixed(1)}%</b> <span class="coin-sub">(목표 ${sg.targetPct.toFixed(1)}%)</span></td>
+            <td class="r"><b>${fmtKrw(sg.val)}</b></td>
+            <td class="r">${fmtPx(sg.avgEntry)} → <b>${fmtPx(sg.px)}</b></td>
+            <td class="r ${clsSign(sg.pnlPct)}"><b>${fmtSigned(sg.pnlPct)}</b><div class="coin-sub">${fmtSignedKrw(sg.pnlKrw)}</div></td>
+          </tr>
+        `;
+      }).join('');
+
+      bodyEl.innerHTML = `
+        <div class="insp-head">
+          <div>
+            <div style="font-size:17px;font-weight:800;color:${sel.color};">${sel.title}</div>
+            <div class="slot-role">${sel.role} · 낙폭 -${sel.drawdown_pct.toFixed(2)}% (브레이크 ${sel.dd_stage} ${sel.dd_mult.toFixed(2)}x)</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <button class="btn-sm" onclick="applyChartPreset('${sel.key}')">📈 차트에 ${sel.key}만 표시</button>
+            <button class="btn-sm" onclick="applyChartPreset('all')">전체 곡선 복원</button>
+          </div>
+        </div>
+
+        <div class="insp-kpis">
+          <div class="insp-kpi">
+            <div class="insp-kpi-lbl">실시간 총자산</div>
+            <div class="insp-kpi-val">${fmtKrw(sel.live_eq)}</div>
+            <div class="insp-kpi-sub ${clsSign(sel.live_ret)}">${fmtSignedKrw(sel.live_pnl)} (${fmtSigned(sel.live_ret)})</div>
+          </div>
+          <div class="insp-kpi">
+            <div class="insp-kpi-lbl">코인 평가액 / 현금</div>
+            <div class="insp-kpi-val">${fmtKrw(sel.live_hold)}</div>
+            <div class="insp-kpi-sub">현금 ${fmtKrw(sel.cash_krw)} (${sel.live_cash_ratio.toFixed(1)}%)</div>
+          </div>
+          <div class="insp-kpi">
+            <div class="insp-kpi-lbl">운용 Base (B안)</div>
+            <div class="insp-kpi-val">${fmtMan(sel.base_krw)}</div>
+            <div class="insp-kpi-sub">승격 ↑${fmtMan(sel.next_up_krw)} · 하향 ↓${fmtMan(sel.next_down_krw)}</div>
+          </div>
+          <div class="insp-kpi">
+            <div class="insp-kpi-lbl">납입원금 / 쿠션현금</div>
+            <div class="insp-kpi-val">${fmtKrw(sel.contributed_krw)}</div>
+            <div class="insp-kpi-sub">쿠션 ${fmtKrw(sel.live_buf)} (↑${sel.step_ups}/↓${sel.step_downs})</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:12px;font-weight:700;color:var(--muted);">보유 자산 실제 비중 분포 (${sel.live_positions.length}종목 + 현금)</div>
+          <div class="alloc-bar">${barHtml}</div>
+          <div class="alloc-legend">${legHtml}</div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="alloc-table">
+            <thead>
+              <tr>
+                <th>자산</th>
+                <th class="r">실제 비중 (목표)</th>
+                <th class="r">평가금액</th>
+                <th class="r">평단 → 현재가</th>
+                <th class="r">평가손익</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
     function renderLiveDynamic() {
       if (!DATA) return;
       // Top mini ticker
@@ -474,20 +745,21 @@
       if (btcRow) document.getElementById('topBtc').textContent = fmtPx(getPx('KRW-BTC', btcRow.snap_price));
       if (ethRow) document.getElementById('topEth').textContent = fmtPx(getPx('KRW-ETH', ethRow.snap_price));
 
-      // Compute live 5 slots
+      // Compute live 6 slots
       const liveSlots = DATA.slots.map(computeLiveSlot);
 
-      // Render 6-slot cards
+      // Render 6-slot cards (clickable to inspect!)
       document.getElementById('slotsGrid').innerHTML = liveSlots.map(s => {
         const clsFeat = s.key === 'M3' ? ' featured-m3' : (s.key === 'M4' ? ' featured-m4' : (s.key === 'M5' ? ' featured-m5' : ''));
+        const clsSel = s.key === SELECTED_SLOT ? ' selected' : '';
         const stepSpan = Math.max(1, s.next_up_krw - s.base_krw);
         const stepProg = Math.max(0, Math.min(100, ((s.live_eq - s.base_krw) / stepSpan) * 100));
         const holdsHtml = s.live_positions.length
-          ? s.live_positions.map(p => `<span class="hold-chip"><b>${p.market.replace('KRW-','')}</b> ${fmtMan(p.live_val)} <span class="${clsSign(p.pnl_pct)}">(${fmtSigned(p.pnl_pct)})</span></span>`).join('')
+          ? s.live_positions.map(p => `<span class="hold-chip"><b>${p.market.replace('KRW-','')}</b> ${p.actual_w_pct.toFixed(1)}% <span class="${clsSign(p.pnl_pct)}">(${fmtSigned(p.pnl_pct)})</span></span>`).join('')
           : `<span class="hold-chip" style="color:var(--muted);">현금 100% 대기 중</span>`;
 
         return `
-          <div class="slot-card${clsFeat}">
+          <div class="slot-card${clsFeat}${clsSel}" onclick="selectSlot('${s.key}', true)">
             <div class="slot-top">
               <div>
                 <div class="slot-title" style="color:${s.featured ? s.color : '#f1f5f9'}">${s.title}</div>
@@ -511,6 +783,9 @@
           </div>
         `;
       }).join('');
+
+      // Render Selected Strategy Detail Inspector
+      renderInspector(liveSlots);
 
       // Render Layer 3 matrix & radar with live prices
       document.getElementById('matrixList').innerHTML = (DATA.matrix || []).map(row => {
@@ -560,26 +835,45 @@
 
     function setChartMode(mode) {
       CHART_MODE = mode;
-      document.getElementById('btnPct').className = 'btn' + (mode === 'pct' ? ' active' : '');
-      document.getElementById('btnKrw').className = 'btn' + (mode === 'krw' ? ' active' : '');
+      document.getElementById('btnPct').className = 'btn-sm' + (mode === 'pct' ? ' active' : '');
+      document.getElementById('btnKrw').className = 'btn-sm' + (mode === 'krw' ? ' active' : '');
       if (DATA) renderChart(DATA.slots.map(computeLiveSlot));
     }
 
     function renderChart(liveSlots) {
       const series = DATA.equity_series || {};
-      document.getElementById('chartLegend').innerHTML = liveSlots.map(s => `
-        <span class="leg-item"><span class="leg-dot" style="background:${s.color}"></span>${s.key} (${CHART_MODE === 'pct' ? fmtSigned(s.live_ret) : fmtMan(s.live_eq)})</span>
-      `).join('');
+      // Interactive ON/OFF legend toggle buttons
+      document.getElementById('chartLegend').innerHTML = liveSlots.map(s => {
+        const isOn = VISIBLE_SLOTS[s.key] !== false;
+        return `
+          <button class="leg-btn ${isOn ? '' : 'off'}" onclick="toggleChartSlot('${s.key}')">
+            <span class="leg-dot" style="background:${s.color}"></span>
+            ${s.key} (${CHART_MODE === 'pct' ? fmtSigned(s.live_ret) : fmtMan(s.live_eq)})
+          </button>
+        `;
+      }).join('');
 
-      // Build aligned points per slot + append LIVE point at right edge
-      const slotLines = liveSlots.map(s => {
-        const pts = (series[s.key] || []).map(p => ({
-          ts: p.ts,
-          val: CHART_MODE === 'pct' ? p.ret_pct : p.eq / 10000.0,
-        }));
+      // Filter to visible slots only
+      const visibleSlots = liveSlots.filter(s => VISIBLE_SLOTS[s.key] !== false);
+      if (!visibleSlots.length) {
+        document.getElementById('chartWrap').innerHTML = '<div style="height:225px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;">표시할 전략을 위 범례에서 1개 이상 선택하세요.</div>';
+        return;
+      }
+
+      // Build unified sorted timestamp axis across visible slots so late-joining slots (e.g. M5) align at true time!
+      const tsSet = new Set();
+      const slotLines = visibleSlots.map(s => {
+        const pts = (series[s.key] || []).map(p => {
+          tsSet.add(p.ts);
+          return { ts: p.ts, val: CHART_MODE === 'pct' ? p.ret_pct : p.eq / 10000.0 };
+        });
         pts.push({ ts: 'LIVE', val: CHART_MODE === 'pct' ? s.live_ret : s.live_eq / 10000.0 });
         return { key: s.key, color: s.color, featured: s.featured, pts };
       });
+      const allTs = Array.from(tsSet).sort();
+      allTs.push('LIVE');
+      const tsIndex = {};
+      allTs.forEach((t, i) => { tsIndex[t] = i; });
 
       const allVals = slotLines.flatMap(l => l.pts.map(p => p.val));
       const baseRef = CHART_MODE === 'pct' ? 0.0 : 1000.0;
@@ -588,10 +882,12 @@
       const pad = Math.max(CHART_MODE === 'pct' ? 0.35 : 35, (maxV - minV) * 0.18);
       minV -= pad; maxV += pad;
 
-      const W = 720, H = 220, PL = 54, PR = 20, PT = 16, PB = 28;
+      const W = 720, H = 225, PL = 54, PR = 20, PT = 16, PB = 28;
       const PW = W - PL - PR, PH = H - PT - PB;
-      const maxLen = Math.max(2, ...slotLines.map(l => l.pts.length));
-      const xOf = (idx, len) => PL + (len <= 1 ? PW : (idx / (len - 1)) * PW);
+      const xOfTs = (ts) => {
+        const idx = tsIndex[ts] !== undefined ? tsIndex[ts] : (allTs.length - 1);
+        return PL + (allTs.length <= 1 ? PW : (idx / (allTs.length - 1)) * PW);
+      };
       const yOf = (v) => PT + (1 - (v - minV) / (maxV - minV)) * PH;
 
       // Grid lines (4 ticks)
@@ -607,21 +903,20 @@
       const yBase = yOf(baseRef);
       gridSvg += `<line x1="${PL}" y1="${yBase}" x2="${W - PR}" y2="${yBase}" stroke="rgba(148,163,184,0.35)" stroke-dasharray="4 4" stroke-width="1"/>`;
 
-      // Lines
+      // Lines (aligned to true timestamp X)
       let linesSvg = '';
       slotLines.forEach(l => {
         if (!l.pts.length) return;
-        const d = l.pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(i, l.pts.length).toFixed(1)},${yOf(p.val).toFixed(1)}`).join(' ');
-        const sw = l.key === 'M3' ? 3.2 : (l.key === 'M5' ? 2.9 : (l.key === 'M4' ? 2.5 : 2.0));
-        linesSvg += `<path d="${d}" fill="none" stroke="${l.color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" opacity="${l.featured ? 1 : 0.85}"/>`;
+        const d = l.pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOfTs(p.ts).toFixed(1)},${yOf(p.val).toFixed(1)}`).join(' ');
+        const sw = l.key === SELECTED_SLOT ? 3.5 : (l.key === 'M3' ? 3.0 : (l.key === 'M5' ? 2.7 : (l.key === 'M4' ? 2.4 : 1.9)));
+        linesSvg += `<path d="${d}" fill="none" stroke="${l.color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" opacity="${l.featured || l.key === SELECTED_SLOT ? 1 : 0.85}"/>`;
         const last = l.pts[l.pts.length - 1];
-        linesSvg += `<circle cx="${xOf(l.pts.length - 1, l.pts.length).toFixed(1)}" cy="${yOf(last.val).toFixed(1)}" r="${l.featured ? 4.5 : 3.5}" fill="${l.color}"/>`;
+        linesSvg += `<circle cx="${xOfTs(last.ts).toFixed(1)}" cy="${yOf(last.val).toFixed(1)}" r="${l.key === SELECTED_SLOT ? 5.0 : (l.featured ? 4.2 : 3.4)}" fill="${l.color}"/>`;
       });
 
       // X-axis labels (start, mid, LIVE)
-      const refPts = slotLines[0].pts;
-      const lblStart = refPts[0] ? refPts[0].ts.slice(5, 16) : '';
-      const lblMid = refPts.length > 2 ? refPts[Math.floor(refPts.length / 2)].ts.slice(5, 16) : '';
+      const lblStart = allTs[0] && allTs[0] !== 'LIVE' ? allTs[0].slice(5, 16) : '';
+      const lblMid = allTs.length > 2 ? allTs[Math.floor(allTs.length / 2)].slice(5, 16) : '';
       const xSvg = `
         <text x="${PL}" y="${H - 6}" text-anchor="start" fill="#94a3b8" font-size="11">${lblStart}</text>
         <text x="${PL + PW / 2}" y="${H - 6}" text-anchor="middle" fill="#94a3b8" font-size="11">${lblMid}</text>
