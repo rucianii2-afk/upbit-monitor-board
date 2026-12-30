@@ -1,13 +1,20 @@
 {
-  "updated_kst": "2026-12-31 06:30:00",
+  "board_meta": {
+    "board_id": "10m",
+    "board_title": "업비트 모니터링 v2 · 1,000만 원 (6군)",
+    "initial_capital_krw": 10000000.0,
+    "peer_board_href": "./500m/",
+    "peer_board_label": "💎 5억 원 보드"
+  },
+  "updated_kst": "2026-12-31 07:07:53",
   "market_mode": "BEAR",
   "btc_gate_open": false,
   "d2_linear": {
     "enabled": true,
-    "alt_breadth": 0.3,
-    "alt_breadth_pct": 30.0,
+    "alt_breadth": 0.25,
+    "alt_breadth_pct": 25.0,
     "passing_alts": 3,
-    "eligible_alts": 10,
+    "eligible_alts": 12,
     "eff_core_budget": 0.6,
     "eff_alt_budget": 0.4
   },
@@ -45,8 +52,8 @@
     "next_tier_threshold_krw": 500000000.0,
     "transition_policy": "new_cash_and_bear_rebalance_only"
   },
-  "total_decisions": 680,
-  "total_scored": 1316,
+  "total_decisions": 699,
+  "total_scored": 1367,
   "watch_markets": [
     "KRW-AXIS",
     "KRW-BTC",
@@ -57,17 +64,17 @@
     "KRW-STRK"
   ],
   "macro": {
-    "available_date": "2026-12-29",
+    "available_date": "2026-12-30",
     "v2_regime": "RISK_OFF",
-    "v2_score": -4,
+    "v2_score": -3,
     "us3m": 4.47,
     "us2y": 4.85,
     "us10y": 5.07,
     "real10y": 2.89,
-    "dxy": 106.81,
-    "gold": 3564.2,
+    "dxy": 106.98,
+    "gold": 3532.4,
     "fedwatch_stance": "HAWKISH_HIKE",
-    "fw_implied_rate": 4.065,
+    "fw_implied_rate": 4.35,
     "fw_2y_moves": 2.9,
     "g2": {
       "us_infl_hot": true,
@@ -75,7 +82,7 @@
       "us_cpi_yoy": 3.73,
       "us_ppi_yoy": 5.74,
       "us_core_pce_yoy": 3.41,
-      "us_t5yie": 2.16,
+      "us_t5yie": 2.15,
       "jp_carry_shock": false,
       "jp_boj_tight": true,
       "japan_label": "⚠️ BOJ 긴축 경계 (코어 1.0x · 알트 0.85x)",
@@ -95,13 +102,46 @@
       "role": "시계열 기준선 (EMA TOP3)",
       "color": "#94a3b8",
       "featured": false,
+      "summary_diff": "순수 EMA 20/60 기반 시계열 기준선 (칼만·거시·허들 미적용)",
+      "algo_specs": [
+        {
+          "category": "시계열 분석",
+          "value": "EMA 20/60 (1D·4H·1H 정배열) · 칼만 필터 미사용",
+          "highlight": false
+        },
+        {
+          "category": "매수 · 유니버스",
+          "value": "4H 정시 즉시 매수 · BTC+ETH + 알트 TOP3 (7일거래대금≥50억)",
+          "highlight": false
+        },
+        {
+          "category": "매도 · 체결 전략",
+          "value": "4H 정시 일괄 매도 + 알트 -15% 긴급손절 (S8 미사용)",
+          "highlight": false
+        },
+        {
+          "category": "코어:알트 비중",
+          "value": "고정 60:40 (코어 역변동성 · 알트 RS÷변동성)",
+          "highlight": false
+        },
+        {
+          "category": "거시 · 금리 · 미/일",
+          "value": "없음 (연준 FW-2 · US3M 허들 · K5 미/일 방어 미적용)",
+          "highlight": false
+        },
+        {
+          "category": "운용 · 리스크 · 시분할",
+          "value": "B안 계단 Base + Unit-NAV DD-Brake(-10%/-15%) · 1단계 Phase 0 단독 (4H 정시 100%) · 기본 슬리피지(알트 5bp)",
+          "highlight": false
+        }
+      ],
       "contributed_krw": 10000000.0,
       "cash_krw": 4282695.0,
-      "holdings_krw": 5563439.0,
-      "equity_krw": 9846134.0,
-      "net_profit_krw": -153866.0,
-      "return_pct": -1.54,
-      "drawdown_pct": 3.76,
+      "holdings_krw": 5568606.0,
+      "equity_krw": 9851302.0,
+      "net_profit_krw": -148698.0,
+      "return_pct": -1.49,
+      "drawdown_pct": 3.71,
       "cash_ratio_pct": 43.5,
       "base_krw": 10000000.0,
       "next_up_krw": 11000000.0,
@@ -117,7 +157,7 @@
           "role": "core",
           "qty": 0.02469483,
           "avg_entry": 66013200.0,
-          "snap_price": 65889000.0,
+          "snap_price": 66169000.0,
           "target_w_pct": 16.3
         },
         {
@@ -125,7 +165,7 @@
           "role": "core",
           "qty": 0.64591229,
           "avg_entry": 2118423.6,
-          "snap_price": 2121000.0,
+          "snap_price": 2123000.0,
           "target_w_pct": 13.7
         },
         {
@@ -133,8 +173,8 @@
           "role": "alt_rotation",
           "qty": 11805.22827213,
           "avg_entry": 93.48,
-          "snap_price": 97.3,
-          "target_w_pct": 11.9
+          "snap_price": 98.2,
+          "target_w_pct": 12.4
         },
         {
           "market": "KRW-AXIS",
@@ -142,15 +182,15 @@
           "qty": 7700.0,
           "avg_entry": 100.05,
           "snap_price": 101.0,
-          "target_w_pct": 8.4
+          "target_w_pct": 8.3
         },
         {
           "market": "KRW-PIEVERSE",
           "role": "alt_rotation",
           "qty": 109.30696081,
           "avg_entry": 6398.2,
-          "snap_price": 5855.0,
-          "target_w_pct": 3.8
+          "snap_price": 5730.0,
+          "target_w_pct": 3.2
         }
       ]
     },
@@ -160,14 +200,47 @@
       "role": "시계열 효과 (M0 vs M1)",
       "color": "#38bdf8",
       "featured": false,
+      "summary_diff": "M0 대비 표준 칼만(4H z>0) 합의 필터 추가 + 알트 TOP5 및 호가품질가드 확장",
+      "algo_specs": [
+        {
+          "category": "시계열 분석",
+          "value": "EMA 20/60 ∩ 표준 칼만 필터 (4H z>0.00σ 합의)",
+          "highlight": true
+        },
+        {
+          "category": "매수 · 유니버스",
+          "value": "4H 정시 즉시 매수 · BTC+ETH + 알트 TOP5 + 7일거래대금≥50억 + 호가품질가드",
+          "highlight": true
+        },
+        {
+          "category": "매도 · 체결 전략",
+          "value": "4H 정시 일괄 매도 + 알트 -15% 긴급손절 (S8 미사용)",
+          "highlight": false
+        },
+        {
+          "category": "코어:알트 비중",
+          "value": "고정 60:40 (코어 역변동성 · 알트 RS÷변동성, 종목 상한 18%)",
+          "highlight": false
+        },
+        {
+          "category": "거시 · 금리 · 미/일",
+          "value": "없음 (연준 FW-2 · US3M 허들 · K5 미/일 방어 미적용)",
+          "highlight": false
+        },
+        {
+          "category": "운용 · 리스크 · 시분할",
+          "value": "B안 계단 Base + Unit-NAV DD-Brake(-10%/-15%) · 1단계 Phase 0 단독 (4H 정시 100%) · 기본 슬리피지(알트 5bp)",
+          "highlight": false
+        }
+      ],
       "contributed_krw": 10000000.0,
       "cash_krw": 8639436.0,
-      "holdings_krw": 1339970.0,
-      "equity_krw": 9979406.0,
-      "net_profit_krw": -20594.0,
-      "return_pct": -0.21,
-      "drawdown_pct": 0.27,
-      "cash_ratio_pct": 86.6,
+      "holdings_krw": 1343134.0,
+      "equity_krw": 9982570.0,
+      "net_profit_krw": -17430.0,
+      "return_pct": -0.17,
+      "drawdown_pct": 0.24,
+      "cash_ratio_pct": 86.5,
       "base_krw": 10000000.0,
       "next_up_krw": 11000000.0,
       "next_down_krw": 9000000.0,
@@ -182,65 +255,50 @@
           "role": "core",
           "qty": 0.63265826,
           "avg_entry": 2117423.4,
-          "snap_price": 2118000.0,
+          "snap_price": 2123000.0,
           "target_w_pct": 13.7
         }
       ]
     },
     {
-      "key": "M2",
-      "title": "M2 · H0 연준+허들",
-      "role": "현금허들 효과 (M1 vs M2)",
-      "color": "#818cf8",
-      "featured": false,
-      "contributed_krw": 10000000.0,
-      "cash_krw": 10000000.0,
-      "holdings_krw": 0.0,
-      "equity_krw": 10000000.0,
-      "net_profit_krw": 0.0,
-      "return_pct": 0.0,
-      "drawdown_pct": 0.0,
-      "cash_ratio_pct": 100.0,
-      "base_krw": 10000000.0,
-      "next_up_krw": 11000000.0,
-      "next_down_krw": 9000000.0,
-      "buffer_cash_krw": 0.0,
-      "step_ups": 0,
-      "step_downs": 0,
-      "dd_stage": "NORMAL",
-      "dd_mult": 1.0,
-      "positions": []
-    },
-    {
-      "key": "M3",
-      "title": "👑 M3 · K5 미·일 절충",
-      "role": "메인 전략 (미·일 방어)",
-      "color": "#f59e0b",
-      "featured": true,
-      "contributed_krw": 10000000.0,
-      "cash_krw": 10000000.0,
-      "holdings_krw": 0.0,
-      "equity_krw": 10000000.0,
-      "net_profit_krw": 0.0,
-      "return_pct": 0.0,
-      "drawdown_pct": 0.0,
-      "cash_ratio_pct": 100.0,
-      "base_krw": 10000000.0,
-      "next_up_krw": 11000000.0,
-      "next_down_krw": 9000000.0,
-      "buffer_cash_krw": 0.0,
-      "step_ups": 0,
-      "step_downs": 0,
-      "dd_stage": "NORMAL",
-      "dd_mult": 1.0,
-      "positions": []
-    },
-    {
       "key": "M4",
-      "title": "⚖️ M4 · 반반 분산",
-      "role": "M2(50%) + M3(50%) 절충",
+      "title": "👑⚖️ M4 · 반반 분산 (H0+K5)",
+      "role": "연준·허들 + 미·일 50% 절충 기준",
       "color": "#10b981",
       "featured": true,
+      "summary_diff": "M1 대비 연준 FW-2 + US3M 현금허들 + K5 미/일 방어 50% 반반 절충 (구 H0+K5 블렌드)",
+      "algo_specs": [
+        {
+          "category": "시계열 분석",
+          "value": "EMA 20/60 ∩ 표준 칼만 필터 (4H z>0.00σ 합의)",
+          "highlight": false
+        },
+        {
+          "category": "매수 · 유니버스",
+          "value": "4H 정시 즉시 매수 · BTC+ETH + 알트 TOP5 + 7일거래대금≥50억 + 호가품질가드",
+          "highlight": false
+        },
+        {
+          "category": "매도 · 체결 전략",
+          "value": "4H 정시 일괄 매도 + 알트 -15% 긴급손절 (S8 미사용)",
+          "highlight": false
+        },
+        {
+          "category": "코어:알트 비중",
+          "value": "고정 60:40 (코어 역변동성 · 알트 RS÷변동성, 종목 상한 18%)",
+          "highlight": false
+        },
+        {
+          "category": "거시 · 금리 · 미/일",
+          "value": "연준 FW-2(코어 0.8x/알트 0.5x) + US3M 현금허들 + K5 미/일 폭탄 방어 50% 절충",
+          "highlight": true
+        },
+        {
+          "category": "운용 · 리스크 · 시분할",
+          "value": "B안 계단 Base + Unit-NAV DD-Brake(-10%/-15%) · 1단계 Phase 0 단독 (4H 정시 100%) · 기본 슬리피지(알트 5bp)",
+          "highlight": false
+        }
+      ],
       "contributed_krw": 10000000.0,
       "cash_krw": 10000000.0,
       "holdings_krw": 0.0,
@@ -262,9 +320,42 @@
     {
       "key": "M5",
       "title": "⚡ M5 · K5-Asym 비대칭",
-      "role": "비대칭 칼만 효과 (M3 vs M5)",
+      "role": "비대칭 칼만 ν=4 · 미·일 풀방어",
       "color": "#ec4899",
       "featured": true,
+      "summary_diff": "M4 대비 비대칭 Student-t 칼만(ν=4) 업그레이드 + K5 미/일 폭탄 방어 100% 풀적용",
+      "algo_specs": [
+        {
+          "category": "시계열 분석",
+          "value": "EMA 20/60 ∩ 비대칭 칼만 필터 (Student-t ν=4, 4H z>0.00σ)",
+          "highlight": true
+        },
+        {
+          "category": "매수 · 유니버스",
+          "value": "4H 정시 즉시 매수 · BTC+ETH + 알트 TOP5 + 7일거래대금≥50억 + 호가품질가드",
+          "highlight": false
+        },
+        {
+          "category": "매도 · 체결 전략",
+          "value": "4H 정시 일괄 매도 + 알트 -15% 긴급손절 (S8 미사용)",
+          "highlight": false
+        },
+        {
+          "category": "코어:알트 비중",
+          "value": "고정 60:40 (코어 역변동성 · 알트 RS÷변동성, 종목 상한 18%)",
+          "highlight": false
+        },
+        {
+          "category": "거시 · 금리 · 미/일",
+          "value": "연준 FW-2 + US3M 현금허들 + K5 미/일 폭탄 방어 100% 풀적용 (MIN 비중첩)",
+          "highlight": true
+        },
+        {
+          "category": "운용 · 리스크 · 시분할",
+          "value": "B안 계단 Base + Unit-NAV DD-Brake(-10%/-15%) · 1단계 Phase 0 단독 (4H 정시 100%) · 기본 슬리피지(알트 5bp)",
+          "highlight": false
+        }
+      ],
       "contributed_krw": 10000000.0,
       "cash_krw": 10000000.0,
       "holdings_krw": 0.0,
@@ -289,6 +380,39 @@
       "role": "동적 비중 효과 (M5 vs M6)",
       "color": "#06b6d4",
       "featured": true,
+      "summary_diff": "M5 대비 D2-Linear 알트 확산도 기반 연속 동적 코어:알트 비중 조절 추가",
+      "algo_specs": [
+        {
+          "category": "시계열 분석",
+          "value": "EMA 20/60 ∩ 비대칭 칼만 필터 (Student-t ν=4, 4H z>0.00σ)",
+          "highlight": false
+        },
+        {
+          "category": "매수 · 유니버스",
+          "value": "4H 정시 즉시 매수 · BTC+ETH + 알트 TOP5 + 7일거래대금≥50억 + 호가품질가드",
+          "highlight": false
+        },
+        {
+          "category": "매도 · 체결 전략",
+          "value": "4H 정시 일괄 매도 + 알트 -15% 긴급손절 (S8 미사용)",
+          "highlight": false
+        },
+        {
+          "category": "코어:알트 비중",
+          "value": "D2-Linear 동적 배분 (상승장 확산도 70:30~40:60 연속 조절, 횡보 75:25)",
+          "highlight": true
+        },
+        {
+          "category": "거시 · 금리 · 미/일",
+          "value": "연준 FW-2 + US3M 현금허들 + K5 미/일 폭탄 방어 100% 풀적용 (MIN 비중첩)",
+          "highlight": false
+        },
+        {
+          "category": "운용 · 리스크 · 시분할",
+          "value": "B안 계단 Base + Unit-NAV DD-Brake(-10%/-15%) · 1단계 Phase 0 단독 (4H 정시 100%) · 기본 슬리피지(알트 5bp)",
+          "highlight": false
+        }
+      ],
       "contributed_krw": 10000000.0,
       "cash_krw": 10000000.0,
       "holdings_krw": 0.0,
@@ -313,6 +437,39 @@
       "role": "칼만버퍼+S8매도 (M6 vs M7)",
       "color": "#a855f7",
       "featured": true,
+      "summary_diff": "M6 대비 칼만 진입버퍼(+0.10σ) + S8 15분봉 실시간 고점 추적 매도 추가",
+      "algo_specs": [
+        {
+          "category": "시계열 분석",
+          "value": "비대칭 칼만(ν=4) + 진입버퍼 +0.10σ / 청산 0.00σ (EMA 20/60 합의)",
+          "highlight": true
+        },
+        {
+          "category": "매수 · 유니버스",
+          "value": "4H 정시 즉시 매수 · BTC+ETH + 알트 TOP5 + 7일거래대금≥50억 + 호가품질가드",
+          "highlight": false
+        },
+        {
+          "category": "매도 · 체결 전략",
+          "value": "S8 15분봉 실시간 고점추적(k=0.70, 조기손절 -1.2%, 급락 -3% 우회) + -15% 긴급손절",
+          "highlight": true
+        },
+        {
+          "category": "코어:알트 비중",
+          "value": "D2-Linear 동적 배분 (상승장 확산도 70:30~40:60 연속 조절, 횡보 75:25)",
+          "highlight": true
+        },
+        {
+          "category": "거시 · 금리 · 미/일",
+          "value": "연준 FW-2 + US3M 현금허들 + K5 미/일 폭탄 방어 100% 풀적용 (MIN 비중첩)",
+          "highlight": false
+        },
+        {
+          "category": "운용 · 리스크 · 시분할",
+          "value": "B안 계단 Base + Unit-NAV DD-Brake(-10%/-15%) · 1단계 Phase 0 단독 (4H 정시 100%) · 기본 슬리피지(알트 5bp)",
+          "highlight": true
+        }
+      ],
       "contributed_krw": 10000000.0,
       "cash_krw": 10000000.0,
       "holdings_krw": 0.0,
@@ -588,6 +745,11 @@
         "ts": "2026-12-31 06:30",
         "eq": 9846134.0,
         "ret_pct": -1.539
+      },
+      {
+        "ts": "2026-12-31 07:07",
+        "eq": 9851302.0,
+        "ret_pct": -1.487
       }
     ],
     "M1": [
@@ -845,520 +1007,11 @@
         "ts": "2026-12-31 06:30",
         "eq": 9979406.0,
         "ret_pct": -0.206
-      }
-    ],
-    "M2": [
-      {
-        "ts": "2026-12-29 08:36",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 08:38",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 10:02",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 12:05",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 14:42",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 15:01",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 16:02",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 17:10",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 18:42",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 19:42",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 20:38",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 21:42",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 22:51",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 23:39",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 00:39",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 01:38",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 02:36",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 03:37",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 04:41",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 05:33",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 06:29",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 07:25",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 08:24",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 09:34",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 10:11",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 10:21",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 10:28",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 10:51",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 11:35",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 11:41",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 12:43",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 13:45",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 14:43",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 15:38",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 15:48",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 16:57",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 17:45",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 18:30",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 18:40",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 19:38",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 20:33",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 21:37",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 22:49",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 23:42",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-31 00:39",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-31 01:36",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-31 02:33",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-31 03:35",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-31 04:41",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-31 05:33",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-31 06:30",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      }
-    ],
-    "M3": [
-      {
-        "ts": "2026-12-29 08:36",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 08:38",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 10:02",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 12:05",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 14:42",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 15:01",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 16:02",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 17:10",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 18:42",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 19:42",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 20:38",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 21:42",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 22:51",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-29 23:39",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 00:39",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 01:38",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 02:36",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 03:37",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 04:41",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 05:33",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 06:29",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 07:25",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 08:24",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 09:34",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 10:11",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 10:21",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 10:28",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 10:51",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 11:35",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 11:41",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 12:43",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 13:45",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 14:43",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 15:38",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 15:48",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 16:57",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 17:45",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 18:30",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 18:40",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 19:38",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 20:33",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 21:37",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 22:49",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-30 23:42",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-31 00:39",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-31 01:36",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-31 02:33",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-31 03:35",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-31 04:41",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
-      },
-      {
-        "ts": "2026-12-31 05:33",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
       },
       {
-        "ts": "2026-12-31 06:30",
-        "eq": 10000000.0,
-        "ret_pct": 0.0
+        "ts": "2026-12-31 07:07",
+        "eq": 9982569.0,
+        "ret_pct": -0.174
       }
     ],
     "M4": [
@@ -1616,6 +1269,11 @@
         "ts": "2026-12-31 06:30",
         "eq": 10000000.0,
         "ret_pct": 0.0
+      },
+      {
+        "ts": "2026-12-31 07:07",
+        "eq": 10000000.0,
+        "ret_pct": 0.0
       }
     ],
     "M5": [
@@ -1753,6 +1411,11 @@
         "ts": "2026-12-31 06:30",
         "eq": 10000000.0,
         "ret_pct": 0.0
+      },
+      {
+        "ts": "2026-12-31 07:07",
+        "eq": 10000000.0,
+        "ret_pct": 0.0
       }
     ],
     "M6": [
@@ -1870,6 +1533,11 @@
         "ts": "2026-12-31 06:30",
         "eq": 10000000.0,
         "ret_pct": 0.0
+      },
+      {
+        "ts": "2026-12-31 07:07",
+        "eq": 10000000.0,
+        "ret_pct": 0.0
       }
     ],
     "M7": [
@@ -1942,6 +1610,11 @@
         "ts": "2026-12-31 06:30",
         "eq": 10000000.0,
         "ret_pct": 0.0
+      },
+      {
+        "ts": "2026-12-31 07:07",
+        "eq": 10000000.0,
+        "ret_pct": 0.0
       }
     ]
   },
@@ -1949,15 +1622,13 @@
     {
       "market": "KRW-BTC",
       "role": "코어",
-      "snap_price": 65900000.0,
-      "kf_z": null,
+      "snap_price": 66156000.0,
+      "kf_z": -0.64,
       "ann_30d_pct": -205.6,
       "hurdle_pass": false,
       "weights": {
         "M0": 16.3,
         "M1": 0.0,
-        "M2": 0.0,
-        "M3": 0.0,
         "M4": 0.0,
         "M5": 0.0,
         "M6": 0.0,
@@ -1967,15 +1638,13 @@
     {
       "market": "KRW-ETH",
       "role": "코어",
-      "snap_price": 2118000.0,
-      "kf_z": null,
+      "snap_price": 2123000.0,
+      "kf_z": -0.28,
       "ann_30d_pct": -50.2,
       "hurdle_pass": false,
       "weights": {
         "M0": 13.7,
         "M1": 13.7,
-        "M2": 0.0,
-        "M3": 0.0,
         "M4": 0.0,
         "M5": 0.0,
         "M6": 0.0,
@@ -1985,15 +1654,13 @@
     {
       "market": "KRW-STRK",
       "role": "알트",
-      "snap_price": 97.3,
+      "snap_price": 98.2,
       "kf_z": 3.45,
       "ann_30d_pct": 147.4,
       "hurdle_pass": true,
       "weights": {
-        "M0": 11.9,
+        "M0": 12.4,
         "M1": 0.0,
-        "M2": 0.0,
-        "M3": 0.0,
         "M4": 0.0,
         "M5": 0.0,
         "M6": 0.0,
@@ -2004,14 +1671,12 @@
       "market": "KRW-AXIS",
       "role": "알트",
       "snap_price": 101.0,
-      "kf_z": null,
+      "kf_z": 2.89,
       "ann_30d_pct": 78.1,
       "hurdle_pass": true,
       "weights": {
-        "M0": 8.4,
+        "M0": 8.3,
         "M1": 0.0,
-        "M2": 0.0,
-        "M3": 0.0,
         "M4": 0.0,
         "M5": 0.0,
         "M6": 0.0,
@@ -2021,15 +1686,13 @@
     {
       "market": "KRW-PIEVERSE",
       "role": "알트",
-      "snap_price": 5855.0,
-      "kf_z": null,
+      "snap_price": 5730.0,
+      "kf_z": 1.97,
       "ann_30d_pct": 208.6,
       "hurdle_pass": true,
       "weights": {
-        "M0": 3.8,
+        "M0": 3.2,
         "M1": 0.0,
-        "M2": 0.0,
-        "M3": 0.0,
         "M4": 0.0,
         "M5": 0.0,
         "M6": 0.0,
@@ -2040,9 +1703,9 @@
   "alt_radar": [
     {
       "market": "KRW-HOME",
-      "snap_price": 18.7,
-      "val24h_eok": 477.4,
-      "rs_7d_pct": 69.65,
+      "snap_price": 18.5,
+      "val24h_eok": 475.8,
+      "rs_7d_pct": 68.05,
       "ret24h_pct": -6.0,
       "kf_z_4h": 15.82,
       "ann_30d_pct": 2857.2,
@@ -2050,9 +1713,9 @@
     },
     {
       "market": "KRW-STRK",
-      "snap_price": 97.3,
-      "val24h_eok": 401.5,
-      "rs_7d_pct": 26.0,
+      "snap_price": 98.1,
+      "val24h_eok": 407.5,
+      "rs_7d_pct": 24.4,
       "ret24h_pct": 20.1,
       "kf_z_4h": 3.45,
       "ann_30d_pct": 147.4,
@@ -2060,9 +1723,9 @@
     },
     {
       "market": "KRW-NEAR",
-      "snap_price": 3404.0,
-      "val24h_eok": 264.0,
-      "rs_7d_pct": 12.74,
+      "snap_price": 3429.0,
+      "val24h_eok": 272.7,
+      "rs_7d_pct": 11.14,
       "ret24h_pct": 12.3,
       "kf_z_4h": 2.87,
       "ann_30d_pct": -162.5,
@@ -2280,60 +1943,60 @@
       {
         "market_mode": "BEAR",
         "label": "🔴 하락 모드",
-        "count": 260,
-        "avg_score": 48.6,
-        "hit_rate_pct": 40.4,
-        "avg_raw_ret": -0.38,
-        "avg_strat_ret": -0.4,
-        "avg_edge_bh": -0.01
+        "count": 273,
+        "avg_score": 47.6,
+        "hit_rate_pct": 39.2,
+        "avg_raw_ret": -0.36,
+        "avg_strat_ret": -0.41,
+        "avg_edge_bh": -0.05
       }
     ],
     "horizons": [
       {
         "horizon_hours": 4,
         "label": "+4시간",
-        "count": 604,
-        "avg_score": 53.7,
+        "count": 623,
+        "avg_score": 53.2,
         "core_score": null,
         "alt_score": null,
-        "hit_rate_pct": 44.4,
-        "avg_raw_ret": -0.17,
-        "avg_strat_ret": -0.14,
-        "avg_edge_bh": 0.03,
+        "hit_rate_pct": 44.5,
+        "avg_raw_ret": -0.15,
+        "avg_strat_ret": -0.13,
+        "avg_edge_bh": 0.02,
         "avg_alt_alpha": null
       },
       {
         "horizon_hours": 12,
         "label": "+12시간",
-        "count": 452,
-        "avg_score": 48.9,
+        "count": 471,
+        "avg_score": 48.5,
         "core_score": null,
         "alt_score": null,
-        "hit_rate_pct": 37.4,
-        "avg_raw_ret": -0.38,
-        "avg_strat_ret": -0.37,
-        "avg_edge_bh": 0.0,
+        "hit_rate_pct": 36.1,
+        "avg_raw_ret": -0.37,
+        "avg_strat_ret": -0.38,
+        "avg_edge_bh": -0.0,
         "avg_alt_alpha": null
       },
       {
         "horizon_hours": 24,
         "label": "+1일",
-        "count": 260,
-        "avg_score": 48.6,
+        "count": 273,
+        "avg_score": 47.6,
         "core_score": null,
         "alt_score": null,
-        "hit_rate_pct": 40.4,
-        "avg_raw_ret": -0.38,
-        "avg_strat_ret": -0.4,
-        "avg_edge_bh": -0.01,
+        "hit_rate_pct": 39.2,
+        "avg_raw_ret": -0.36,
+        "avg_strat_ret": -0.41,
+        "avg_edge_bh": -0.05,
         "avg_alt_alpha": null
       }
     ],
     "conclusions": [
-      "최적 평가 시차: +4시간 평균 53.7점(적중률 44.4%)으로 가장 높고, +1일는 48.6점으로 단기 노이즈가 가장 큽니다. 최소 +4시간 시야로 판단하는 편이 유리합니다.",
-      "가장 정확한 기어는 '알트 RS÷변동성 (11.0%)'(+1일 평균 94.2점, 단순보유 대비 -1.60%p), 가장 보완이 필요한 구간은 '알트 RS÷변동성 (5.3%)'(평균 28.6점)입니다.",
-      "거시 RISK_OFF 국면(260건): +1일 평균 48.6점, 단순보유 대비 -0.01%p 방어 이득을 냈습니다.",
-      "최근 14일 실시간 진단(+1일): 최근 평균 48.6점 vs 전체 평균 48.6점 → 주의 (단기 혼조 구간)"
+      "최적 평가 시차: +4시간 평균 53.2점(적중률 44.5%)으로 가장 높고, +1일는 47.6점으로 단기 노이즈가 가장 큽니다. 최소 +4시간 시야로 판단하는 편이 유리합니다.",
+      "가장 정확한 기어는 '알트 RS÷변동성 (11.0%)'(+1일 평균 94.2점, 단순보유 대비 -1.60%p), 가장 보완이 필요한 구간은 '알트 RS÷변동성 (10.7%)'(평균 27.9점)입니다.",
+      "거시 RISK_OFF 국면(273건): +1일 평균 47.6점, 단순보유 대비 -0.05%p 방어 이득을 냈습니다.",
+      "최근 14일 실시간 진단(+1일): 최근 평균 47.6점 vs 전체 평균 47.6점 → 주의 (단기 혼조 구간)"
     ]
   }
 }

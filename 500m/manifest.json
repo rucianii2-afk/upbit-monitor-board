@@ -1,0 +1,16 @@
+{
+  "name": "업비트 모니터링 v2 · 5억 원 (2단계 시분할) · M0~M7 · 6군",
+  "short_name": "업비트 v2 · 5억",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
