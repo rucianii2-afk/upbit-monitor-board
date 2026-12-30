@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
-  <title>업비트 모니터링 v2 · M0~M5</title>
+  <title>업비트 모니터링 v2 · M0~M6</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -95,6 +95,7 @@
     }
     .pill.gold { border-color: rgba(245,158,11,0.45); color: #fcd34d; }
     .pill.emerald { border-color: rgba(16,185,129,0.45); color: #6ee7b7; }
+    .pill.cyan { border-color: rgba(6,182,212,0.48); color: #67e8f9; }
 
     /* Macro 3 Alarms Grid */
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
@@ -201,6 +202,7 @@
     .slot-card.featured-m3 { border-color: rgba(245, 158, 11, 0.55); background: linear-gradient(180deg, rgba(245,158,11,0.08), var(--surface)); }
     .slot-card.featured-m4 { border-color: rgba(16, 185, 129, 0.45); background: linear-gradient(180deg, rgba(16,185,129,0.06), var(--surface)); }
     .slot-card.featured-m5 { border-color: rgba(236, 72, 153, 0.52); background: linear-gradient(180deg, rgba(236,72,153,0.08), var(--surface)); }
+    .slot-card.featured-m6 { border-color: rgba(6, 182, 212, 0.55); background: linear-gradient(180deg, rgba(6,182,212,0.09), var(--surface)); }
     .slot-card.selected { box-shadow: 0 0 0 2px #38bdf8; border-color: #38bdf8; }
     .slot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .slot-title { font-size: 15px; font-weight: 800; }
@@ -277,7 +279,7 @@
 
     <!-- Layer 2 -->
     <div class="sec-head">
-      <div class="sec-title">2계층 · 6개 정예군 (M0~M5) 실시간 가상 자산</div>
+      <div class="sec-title">2계층 · 7개 정예군 (M0~M6) 실시간 가상 자산</div>
       <div class="sec-sub" id="slotMeta">시작 1,000만 원 · B안 진화형 계단 (승격 +100만 / 하향 -10%)</div>
     </div>
 
@@ -286,14 +288,14 @@
         <div class="legend" id="chartLegend"></div>
         <div class="chart-controls">
           <button class="btn-sm" id="btnPresetAll" onclick="applyChartPreset('all')">전체</button>
-          <button class="btn-sm" id="btnPresetTop" onclick="applyChartPreset('top')">핵심(M3·M4·M5)</button>
-          <button class="btn-sm" id="btnPresetDuel" onclick="applyChartPreset('duel')">M3 vs M5</button>
+          <button class="btn-sm" id="btnPresetTop" onclick="applyChartPreset('top')">핵심(M3·M5·M6)</button>
+          <button class="btn-sm" id="btnPresetDuel" onclick="applyChartPreset('duel')">M5 vs M6</button>
           <span style="width:1px;height:18px;background:var(--border);margin:0 2px;"></span>
           <button class="btn-sm active" id="btnPct" onclick="setChartMode('pct')">수익률 %</button>
           <button class="btn-sm" id="btnKrw" onclick="setChartMode('krw')">자산(만 원)</button>
         </div>
       </div>
-      <div class="chart-hint">💡 위 범례 칩(M0~M5)을 탭하면 차트에서 해당 전략 곡선을 개별 ON/OFF 할 수 있습니다.</div>
+      <div class="chart-hint">💡 위 범례 칩(M0~M6)을 탭하면 차트에서 해당 전략 곡선을 개별 ON/OFF 할 수 있습니다.</div>
       <div class="chart-svg-wrap" id="chartWrap"></div>
     </div>
 
@@ -332,9 +334,9 @@
     </div>
 
     <div class="sec-head">
-      <div class="sec-title" id="ordersTitle">최근 모의 체결 내역 (6군 통합)</div>
+      <div class="sec-title" id="ordersTitle">최근 모의 체결 내역 (7군 통합)</div>
       <div style="display:flex;gap:6px;align-items:center;">
-        <button class="btn-sm active" id="ordAllBtn" onclick="setOrderFilter('all')">6군 통합</button>
+        <button class="btn-sm active" id="ordAllBtn" onclick="setOrderFilter('all')">7군 통합</button>
         <button class="btn-sm" id="ordSelBtn" onclick="setOrderFilter('selected')">선택 전략만</button>
       </div>
     </div>
@@ -364,7 +366,7 @@
     let LIVE_OK = false;
     let SELECTED_SLOT = 'M3';
     let ORDER_FILTER = 'all';
-    const VISIBLE_SLOTS = { M0: true, M1: true, M2: true, M3: true, M4: true, M5: true };
+    const VISIBLE_SLOTS = { M0: true, M1: true, M2: true, M3: true, M4: true, M5: true, M6: true };
     const ASSET_PALETTE = ['#f59e0b', '#38bdf8', '#a855f7', '#ec4899', '#10b981', '#f97316', '#06b6d4', '#eab308'];
 
     const fmtKrw = (v) => Math.round(v).toLocaleString('ko-KR') + '원';
@@ -455,11 +457,11 @@
     }
 
     function applyChartPreset(preset) {
-      const keys = (DATA && DATA.slots ? DATA.slots.map(s => s.key) : ['M0','M1','M2','M3','M4','M5']);
+      const keys = (DATA && DATA.slots ? DATA.slots.map(s => s.key) : ['M0','M1','M2','M3','M4','M5','M6']);
       keys.forEach(k => {
         if (preset === 'all') VISIBLE_SLOTS[k] = true;
-        else if (preset === 'top') VISIBLE_SLOTS[k] = (k === 'M3' || k === 'M4' || k === 'M5');
-        else if (preset === 'duel') VISIBLE_SLOTS[k] = (k === 'M3' || k === 'M5');
+        else if (preset === 'top') VISIBLE_SLOTS[k] = (k === 'M3' || k === 'M5' || k === 'M6');
+        else if (preset === 'duel') VISIBLE_SLOTS[k] = (k === 'M5' || k === 'M6');
         else VISIBLE_SLOTS[k] = (k === preset);
       });
       if (DATA) renderChart(DATA.slots.map(computeLiveSlot));
@@ -481,7 +483,7 @@
         : allOrders.slice(0, 12);
       document.getElementById('ordersTitle').textContent = ORDER_FILTER === 'selected'
         ? `최근 모의 체결 내역 (${SELECTED_SLOT} 단독)`
-        : '최근 모의 체결 내역 (6군 통합)';
+        : '최근 모의 체결 내역 (7군 통합)';
       if (!list.length) {
         ordEl.innerHTML = `<div style="color:var(--muted);font-size:13px;">${ORDER_FILTER === 'selected' ? SELECTED_SLOT + ' 전략의 체결 내역이 아직 없습니다 (현금 100% 방어 대기 중).' : '아직 체결 내역이 없습니다.'}</div>`;
         return;
@@ -521,9 +523,14 @@
       document.getElementById('modeDesc').textContent = `${(modeMap[mm] || modeMap.SIDEWAYS)[1]} · 거시 v2 ${m.v2_regime} (${m.v2_score >= 0 ? '+' : ''}${m.v2_score}점)`;
       const m4Core = (1 - 0.5 * (1 - g2.k5_core_mult)).toFixed(2);
       const m4Alt = (1 - 0.5 * (1 - g2.k5_alt_mult)).toFixed(2);
+      const d2 = DATA.d2_linear;
+      const d2Pill = d2
+        ? `<span class="pill cyan">🚀 M6(D2-Lin) 확산도 ${Number(d2.alt_breadth_pct || 0).toFixed(0)}% → ${Math.round(Number(d2.eff_core_budget || 0.6) * 100)}:${Math.round(Number(d2.eff_alt_budget || 0.4) * 100)}</span>`
+        : '';
       document.getElementById('k5Pills').innerHTML = `
-        <span class="pill gold">👑 M3/M5(K5) 코어 ${Number(g2.k5_core_mult).toFixed(2)}x · 알트 ${Number(g2.k5_alt_mult).toFixed(2)}x</span>
+        <span class="pill gold">👑 M3/M5/M6(K5) 코어 ${Number(g2.k5_core_mult).toFixed(2)}x · 알트 ${Number(g2.k5_alt_mult).toFixed(2)}x</span>
         <span class="pill emerald">⚖️ M4(반반) 코어 ${m4Core}x · 알트 ${m4Alt}x</span>
+        ${d2Pill}
       `;
 
       // Macro 3 alarms
@@ -748,9 +755,9 @@
       // Compute live 6 slots
       const liveSlots = DATA.slots.map(computeLiveSlot);
 
-      // Render 6-slot cards (clickable to inspect!)
+      // Render 7-slot cards (clickable to inspect!)
       document.getElementById('slotsGrid').innerHTML = liveSlots.map(s => {
-        const clsFeat = s.key === 'M3' ? ' featured-m3' : (s.key === 'M4' ? ' featured-m4' : (s.key === 'M5' ? ' featured-m5' : ''));
+        const clsFeat = s.key === 'M3' ? ' featured-m3' : (s.key === 'M4' ? ' featured-m4' : (s.key === 'M5' ? ' featured-m5' : (s.key === 'M6' ? ' featured-m6' : '')));
         const clsSel = s.key === SELECTED_SLOT ? ' selected' : '';
         const stepSpan = Math.max(1, s.next_up_krw - s.base_krw);
         const stepProg = Math.max(0, Math.min(100, ((s.live_eq - s.base_krw) / stepSpan) * 100));
@@ -792,7 +799,7 @@
         const px = getPx(row.market, row.snap_price);
         const hIcon = row.hurdle_pass === null ? '' : (row.hurdle_pass ? '✅' : '❌');
         const kfStr = row.kf_z !== null ? `${row.kf_z >= 0 ? '+' : ''}${row.kf_z.toFixed(2)}σ` : '-';
-        const wHtml = ['M0','M1','M2','M3','M4','M5'].map(k => {
+        const wHtml = ['M0','M1','M2','M3','M4','M5','M6'].map(k => {
           const w = row.weights[k] || 0;
           return `<span class="w-chip ${w > 0 ? 'on' : ''}">${k} ${w.toFixed(1)}%</span>`;
         }).join('');
@@ -860,7 +867,7 @@
         return;
       }
 
-      // Build unified sorted timestamp axis across visible slots so late-joining slots (e.g. M5) align at true time!
+      // Build unified sorted timestamp axis across visible slots so late-joining slots (e.g. M5/M6) align at true time!
       const tsSet = new Set();
       const slotLines = visibleSlots.map(s => {
         const pts = (series[s.key] || []).map(p => {
@@ -908,7 +915,7 @@
       slotLines.forEach(l => {
         if (!l.pts.length) return;
         const d = l.pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOfTs(p.ts).toFixed(1)},${yOf(p.val).toFixed(1)}`).join(' ');
-        const sw = l.key === SELECTED_SLOT ? 3.5 : (l.key === 'M3' ? 3.0 : (l.key === 'M5' ? 2.7 : (l.key === 'M4' ? 2.4 : 1.9)));
+        const sw = l.key === SELECTED_SLOT ? 3.5 : (l.key === 'M3' ? 3.0 : (l.key === 'M6' ? 2.8 : (l.key === 'M5' ? 2.6 : (l.key === 'M4' ? 2.3 : 1.9))));
         linesSvg += `<path d="${d}" fill="none" stroke="${l.color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" opacity="${l.featured || l.key === SELECTED_SLOT ? 1 : 0.85}"/>`;
         const last = l.pts[l.pts.length - 1];
         linesSvg += `<circle cx="${xOfTs(last.ts).toFixed(1)}" cy="${yOf(last.val).toFixed(1)}" r="${l.key === SELECTED_SLOT ? 5.0 : (l.featured ? 4.2 : 3.4)}" fill="${l.color}"/>`;

@@ -1,28 +1,36 @@
 {
-  "updated_kst": "2026-12-30 10:51:54",
+  "updated_kst": "2026-12-30 11:35:50",
   "market_mode": "BEAR",
   "btc_gate_open": false,
-  "total_decisions": 314,
-  "total_scored": 442,
+  "d2_linear": {
+    "enabled": true,
+    "alt_breadth": 0.2,
+    "alt_breadth_pct": 20.0,
+    "passing_alts": 1,
+    "eligible_alts": 5,
+    "eff_core_budget": 0.6,
+    "eff_alt_budget": 0.4
+  },
+  "total_decisions": 331,
+  "total_scored": 468,
   "watch_markets": [
     "KRW-AXIS",
     "KRW-BTC",
     "KRW-ETH",
     "KRW-HOME",
-    "KRW-HYPER",
     "KRW-META2",
     "KRW-POD"
   ],
   "macro": {
-    "available_date": "2026-12-28",
+    "available_date": "2026-12-29",
     "v2_regime": "RISK_OFF",
     "v2_score": -3,
     "us3m": 4.5,
     "us2y": 4.85,
     "us10y": 5.04,
     "real10y": 2.87,
-    "dxy": 106.4,
-    "gold": 3603.1,
+    "dxy": 106.81,
+    "gold": 3564.2,
     "fedwatch_stance": "HAWKISH_HIKE",
     "fw_implied_rate": 4.065,
     "fw_2y_moves": 2.9,
@@ -54,16 +62,16 @@
       "featured": false,
       "contributed_krw": 10000000.0,
       "cash_krw": 4931566.0,
-      "holdings_krw": 5136745.0,
-      "equity_krw": 10068311.0,
-      "net_profit_krw": 68311.0,
-      "return_pct": 0.68,
-      "drawdown_pct": 1.59,
+      "holdings_krw": 5131524.0,
+      "equity_krw": 10063090.0,
+      "net_profit_krw": 63090.0,
+      "return_pct": 0.63,
+      "drawdown_pct": 1.64,
       "cash_ratio_pct": 49.0,
       "base_krw": 10000000.0,
       "next_up_krw": 11000000.0,
       "next_down_krw": 9000000.0,
-      "buffer_cash_krw": 68311.0,
+      "buffer_cash_krw": 63090.0,
       "step_ups": 0,
       "step_downs": 0,
       "dd_stage": "NORMAL",
@@ -74,7 +82,7 @@
           "role": "core",
           "qty": 0.02469483,
           "avg_entry": 66013200.0,
-          "snap_price": 65032000.0,
+          "snap_price": 64731000.0,
           "target_w_pct": 16.5
         },
         {
@@ -82,7 +90,7 @@
           "role": "core",
           "qty": 0.64591229,
           "avg_entry": 2118423.6,
-          "snap_price": 2080000.0,
+          "snap_price": 2077000.0,
           "target_w_pct": 13.5
         },
         {
@@ -98,7 +106,7 @@
           "role": "alt_rotation",
           "qty": 7700.0,
           "avg_entry": 100.05,
-          "snap_price": 106.0,
+          "snap_price": 107.0,
           "target_w_pct": 8.6
         },
         {
@@ -106,7 +114,7 @@
           "role": "alt_rotation",
           "qty": 84.53539596,
           "avg_entry": 3369.68,
-          "snap_price": 3282.0,
+          "snap_price": 3240.0,
           "target_w_pct": 5.2
         }
       ]
@@ -210,8 +218,32 @@
     {
       "key": "M5",
       "title": "⚡ M5 · K5-Asym 비대칭",
-      "role": "M3 도전자 (하방꼬리 억제 ν=4)",
+      "role": "비대칭 칼만 효과 (M3 vs M5)",
       "color": "#ec4899",
+      "featured": true,
+      "contributed_krw": 10000000.0,
+      "cash_krw": 10000000.0,
+      "holdings_krw": 0.0,
+      "equity_krw": 10000000.0,
+      "net_profit_krw": 0.0,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "cash_ratio_pct": 100.0,
+      "base_krw": 10000000.0,
+      "next_up_krw": 11000000.0,
+      "next_down_krw": 9000000.0,
+      "buffer_cash_krw": 0.0,
+      "step_ups": 0,
+      "step_downs": 0,
+      "dd_stage": "NORMAL",
+      "dd_mult": 1.0,
+      "positions": []
+    },
+    {
+      "key": "M6",
+      "title": "🚀 M6 · K5-Asym+D2-Lin",
+      "role": "동적 비중 효과 (M5 vs M6)",
+      "color": "#06b6d4",
       "featured": true,
       "contributed_krw": 10000000.0,
       "cash_krw": 10000000.0,
@@ -373,6 +405,11 @@
         "ts": "2026-12-30 10:51",
         "eq": 10068311.0,
         "ret_pct": 0.683
+      },
+      {
+        "ts": "2026-12-30 11:35",
+        "eq": 10063090.0,
+        "ret_pct": 0.631
       }
     ],
     "M1": [
@@ -513,6 +550,11 @@
       },
       {
         "ts": "2026-12-30 10:51",
+        "eq": 9979711.0,
+        "ret_pct": -0.203
+      },
+      {
+        "ts": "2026-12-30 11:35",
         "eq": 9979711.0,
         "ret_pct": -0.203
       }
@@ -657,6 +699,11 @@
         "ts": "2026-12-30 10:51",
         "eq": 10000000.0,
         "ret_pct": 0.0
+      },
+      {
+        "ts": "2026-12-30 11:35",
+        "eq": 10000000.0,
+        "ret_pct": 0.0
       }
     ],
     "M3": [
@@ -797,6 +844,11 @@
       },
       {
         "ts": "2026-12-30 10:51",
+        "eq": 10000000.0,
+        "ret_pct": 0.0
+      },
+      {
+        "ts": "2026-12-30 11:35",
         "eq": 10000000.0,
         "ret_pct": 0.0
       }
@@ -941,6 +993,11 @@
         "ts": "2026-12-30 10:51",
         "eq": 10000000.0,
         "ret_pct": 0.0
+      },
+      {
+        "ts": "2026-12-30 11:35",
+        "eq": 10000000.0,
+        "ret_pct": 0.0
       }
     ],
     "M5": [
@@ -963,6 +1020,18 @@
         "ts": "2026-12-30 10:51",
         "eq": 10000000.0,
         "ret_pct": 0.0
+      },
+      {
+        "ts": "2026-12-30 11:35",
+        "eq": 10000000.0,
+        "ret_pct": 0.0
+      }
+    ],
+    "M6": [
+      {
+        "ts": "2026-12-30 11:35",
+        "eq": 10000000.0,
+        "ret_pct": 0.0
       }
     ]
   },
@@ -970,7 +1039,7 @@
     {
       "market": "KRW-BTC",
       "role": "코어",
-      "snap_price": 65032000.0,
+      "snap_price": 64749000.0,
       "kf_z": null,
       "ann_30d_pct": -244.6,
       "hurdle_pass": false,
@@ -980,13 +1049,14 @@
         "M2": 0.0,
         "M3": 0.0,
         "M4": 0.0,
-        "M5": 0.0
+        "M5": 0.0,
+        "M6": 0.0
       }
     },
     {
       "market": "KRW-ETH",
       "role": "코어",
-      "snap_price": 2080000.0,
+      "snap_price": 2076000.0,
       "kf_z": null,
       "ann_30d_pct": -93.4,
       "hurdle_pass": false,
@@ -996,13 +1066,14 @@
         "M2": 0.0,
         "M3": 0.0,
         "M4": 0.0,
-        "M5": 0.0
+        "M5": 0.0,
+        "M6": 0.0
       }
     },
     {
       "market": "KRW-META2",
       "role": "알트",
-      "snap_price": 3282.0,
+      "snap_price": 3240.0,
       "kf_z": null,
       "ann_30d_pct": -71.2,
       "hurdle_pass": false,
@@ -1012,7 +1083,8 @@
         "M2": 0.0,
         "M3": 0.0,
         "M4": 0.0,
-        "M5": 0.0
+        "M5": 0.0,
+        "M6": 0.0
       }
     },
     {
@@ -1028,13 +1100,14 @@
         "M2": 0.0,
         "M3": 0.0,
         "M4": 0.0,
-        "M5": 0.0
+        "M5": 0.0,
+        "M6": 0.0
       }
     },
     {
       "market": "KRW-AXIS",
       "role": "알트",
-      "snap_price": 106.0,
+      "snap_price": 107.0,
       "kf_z": null,
       "ann_30d_pct": 116.5,
       "hurdle_pass": true,
@@ -1044,30 +1117,21 @@
         "M2": 0.0,
         "M3": 0.0,
         "M4": 0.0,
-        "M5": 0.0
+        "M5": 0.0,
+        "M6": 0.0
       }
     }
   ],
   "alt_radar": [
     {
       "market": "KRW-HOME",
-      "snap_price": 21.8,
-      "val24h_eok": 506.2,
-      "rs_7d_pct": 96.92,
+      "snap_price": 20.7,
+      "val24h_eok": 518.2,
+      "rs_7d_pct": 96.43,
       "ret24h_pct": 3.1,
       "kf_z_4h": 18.04,
       "ann_30d_pct": 3127.9,
       "hurdle_pass": true
-    },
-    {
-      "market": "KRW-HYPER",
-      "snap_price": 45.6,
-      "val24h_eok": 99.6,
-      "rs_7d_pct": 14.91,
-      "ret24h_pct": 7.7,
-      "kf_z_4h": 3.44,
-      "ann_30d_pct": -51.6,
-      "hurdle_pass": false
     }
   ],
   "recent_orders": [
@@ -1185,27 +1249,27 @@
       {
         "horizon_hours": 4,
         "label": "+4시간",
-        "count": 260,
-        "avg_score": 60.3,
+        "count": 273,
+        "avg_score": 60.7,
         "core_score": null,
         "alt_score": null,
-        "hit_rate_pct": 54.6,
-        "avg_raw_ret": -0.11,
+        "hit_rate_pct": 55.7,
+        "avg_raw_ret": -0.12,
         "avg_strat_ret": -0.01,
-        "avg_edge_bh": 0.1,
+        "avg_edge_bh": 0.11,
         "avg_alt_alpha": null
       },
       {
         "horizon_hours": 12,
         "label": "+12시간",
-        "count": 156,
-        "avg_score": 67.9,
+        "count": 169,
+        "avg_score": 67.6,
         "core_score": null,
         "alt_score": null,
-        "hit_rate_pct": 69.9,
-        "avg_raw_ret": -0.91,
-        "avg_strat_ret": -0.29,
-        "avg_edge_bh": 0.62,
+        "hit_rate_pct": 70.4,
+        "avg_raw_ret": -0.86,
+        "avg_strat_ret": -0.26,
+        "avg_edge_bh": 0.6,
         "avg_alt_alpha": null
       },
       {
@@ -1223,7 +1287,7 @@
       }
     ],
     "conclusions": [
-      "최적 평가 시차: +1일 평균 75.6점(적중률 92.3%)으로 가장 높고, +4시간는 60.3점으로 단기 노이즈가 가장 큽니다. 최소 +1일 시야로 판단하는 편이 유리합니다.",
+      "최적 평가 시차: +1일 평균 75.6점(적중률 92.3%)으로 가장 높고, +4시간는 60.7점으로 단기 노이즈가 가장 큽니다. 최소 +1일 시야로 판단하는 편이 유리합니다.",
       "가장 정확한 기어는 '알트 RS÷변동성 (10.1%)'(+1일 평균 99.7점, 단순보유 대비 -3.77%p), 가장 보완이 필요한 구간은 '알트 RS÷변동성 (2.5%)'(평균 44.9점)입니다.",
       "거시 RISK_OFF 국면(26건): +1일 평균 75.6점, 단순보유 대비 +1.23%p 방어 이득을 냈습니다.",
       "최근 14일 실시간 진단(+1일): 최근 평균 75.6점 vs 전체 평균 75.6점 → 정상 (전략 유효성 유지 중)"
