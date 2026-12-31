@@ -347,7 +347,7 @@
     "next_tier_threshold_krw": 1500000000.0,
     "transition_policy": "new_cash_and_bear_rebalance_only"
   },
-  "total_decisions": 57,
+  "total_decisions": 76,
   "total_scored": 0,
   "watch_markets": [
     "KRW-BTC",
@@ -872,6 +872,81 @@
       "dd_stage": "NORMAL",
       "dd_mult": 1.0,
       "positions": []
+    },
+    {
+      "id": "500m_C1",
+      "board_id": "500m",
+      "key": "C1",
+      "title": "C1 · M7 기반 커스텀",
+      "role": "칼만+0.10σ · TOP5 · K5 100% · D2-Lin · S8 15m",
+      "color": "#f97316",
+      "featured": false,
+      "builtin": false,
+      "enabled": true,
+      "preset": "M7",
+      "mode": "custom_500m_c1",
+      "capital_krw": 500000000.0,
+      "monthly_dca_krw": 0.0,
+      "base_mode": "adaptive_step",
+      "modules": {
+        "ts_type": "kalman_asym_hyst010",
+        "universe": "top5_guarded",
+        "macro_filter": "k5_full",
+        "allocation": "d2_linear",
+        "sell_exec": "s8_15m_trail",
+        "phase_mode": "auto",
+        "alt_slippage_bp": 12.0
+      },
+      "summary_diff": "커스텀 모듈 조합 · 비대칭 칼만(+0.10σ 버퍼) + 알트 TOP5+호가가드 + K5 미/일 풀방어 + D2-Linear 동적비중 + S8 15m 고점추적 매도",
+      "algo_specs": [
+        {
+          "category": "시계열 분석",
+          "value": "비대칭 칼만(ν=4) + 진입버퍼 +0.10σ / 청산 0.00σ (EMA 20/60 합의)",
+          "highlight": true
+        },
+        {
+          "category": "매수 · 유니버스",
+          "value": "4H 정시 즉시 매수 · BTC+ETH + 알트 TOP5 + 7일거래대금≥50억 + 호가품질가드",
+          "highlight": true
+        },
+        {
+          "category": "매도 · 체결 전략",
+          "value": "S8 15분봉 실시간 고점추적(k=0.70, 조기손절 -1.2%, 급락 -3% 우회) + -15% 긴급손절",
+          "highlight": true
+        },
+        {
+          "category": "코어:알트 비중",
+          "value": "D2-Linear 동적 배분 (상승장 확산도 70:30~40:60 연속 조절, 횡보 75:25)",
+          "highlight": true
+        },
+        {
+          "category": "거시 · 금리 · 미/일",
+          "value": "연준 FW-2 + US3M 현금허들 + K5 미/일 폭탄 방어 100% 풀적용 (MIN 비중첩)",
+          "highlight": true
+        },
+        {
+          "category": "운용 · 리스크 · 시분할",
+          "value": "B안 계단 Base + Unit-NAV DD-Brake(-10%/-15%) · 2단계 Phase 0+3 시분할 (각 50%) · 5억 슬리피지(알트 12bp)",
+          "highlight": false
+        }
+      ],
+      "contributed_krw": 500000000.0,
+      "cash_krw": 500000000.0,
+      "holdings_krw": 0.0,
+      "equity_krw": 500000000.0,
+      "net_profit_krw": 0.0,
+      "return_pct": 0.0,
+      "drawdown_pct": 0.0,
+      "cash_ratio_pct": 100.0,
+      "base_krw": 500000000.0,
+      "next_up_krw": 550000000.0,
+      "next_down_krw": 450000000.0,
+      "buffer_cash_krw": 0.0,
+      "step_ups": 0,
+      "step_downs": 0,
+      "dd_stage": "NORMAL",
+      "dd_mult": 1.0,
+      "positions": []
     }
   ],
   "equity_series": {
@@ -1086,6 +1161,13 @@
         "eq": 500000000.0,
         "ret_pct": 0.0
       }
+    ],
+    "C1": [
+      {
+        "ts": "2026-12-31 11:34",
+        "eq": 500000000.0,
+        "ret_pct": 0.0
+      }
     ]
   },
   "matrix": [
@@ -1102,7 +1184,8 @@
         "M4": 0.0,
         "M5": 0.0,
         "M6": 0.0,
-        "M7": 0.0
+        "M7": 0.0,
+        "C1": 0.0
       }
     },
     {
@@ -1118,7 +1201,8 @@
         "M4": 0.0,
         "M5": 0.0,
         "M6": 0.0,
-        "M7": 0.0
+        "M7": 0.0,
+        "C1": 0.0
       }
     },
     {
@@ -1134,7 +1218,8 @@
         "M4": 0.0,
         "M5": 0.0,
         "M6": 0.0,
-        "M7": 0.0
+        "M7": 0.0,
+        "C1": 0.0
       }
     },
     {
@@ -1150,7 +1235,8 @@
         "M4": 0.0,
         "M5": 0.0,
         "M6": 0.0,
-        "M7": 0.0
+        "M7": 0.0,
+        "C1": 0.0
       }
     }
   ],
