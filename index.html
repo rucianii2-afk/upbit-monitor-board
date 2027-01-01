@@ -2942,6 +2942,10 @@
         ];
         if (d2) parts.push(`확산도 ${Number(d2.alt_breadth_pct || 0).toFixed(0)}%`);
         if (s8) parts.push(`M7 S8 ${Number(s8.active_count || 0)}건`);
+        const rt = DATA.runtime || {};
+        if (rt.started_kst) {
+          parts.push(`⏱ ${Number(rt.elapsed_ticks_4h || 0)}틱(4H · ${Math.floor(Number(rt.elapsed_hours || 0))}h)`);
+        }
         stripTxtEl.textContent = parts.join(' · ');
       }
 
@@ -3094,7 +3098,7 @@
                   ${s.builtin === false ? '<span class="badge violet">커스텀</span>' : ''}
                   ${pending ? pendingPillHtml() : ''}
                 </div>
-                <div class="slot-role">${escHtml(s.role)}</div>
+                <div class="slot-role">${escHtml(s.role)}${s.started_kst ? ` · ⏱ <b>${Number(s.elapsed_ticks_4h || 0)}틱</b>(4H)` : ''}</div>
               </div>
               ${quickCtrlHtml}
             </div>
