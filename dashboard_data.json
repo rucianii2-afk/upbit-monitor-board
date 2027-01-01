@@ -291,15 +291,15 @@
       }
     }
   },
-  "updated_kst": "2027-01-01 14:48:27",
+  "updated_kst": "2027-01-01 15:53:19",
   "market_mode": "SIDEWAYS",
   "btc_gate_open": true,
   "d2_linear": {
     "enabled": true,
-    "alt_breadth": 0.1667,
-    "alt_breadth_pct": 16.7,
+    "alt_breadth": 0.2222,
+    "alt_breadth_pct": 22.2,
     "passing_alts": 2,
-    "eligible_alts": 12,
+    "eligible_alts": 9,
     "eff_core_budget": 0.75,
     "eff_alt_budget": 0.25
   },
@@ -317,7 +317,7 @@
   "phase_router": {
     "tier": 1,
     "tier_label": "1단계 · Phase 0 단독 (글로벌 4H 정시 100%)",
-    "total_equity_krw": 10101333.0,
+    "total_equity_krw": 10103531.0,
     "active_phases": [
       0
     ],
@@ -337,8 +337,8 @@
     "next_tier_threshold_krw": 500000000.0,
     "transition_policy": "new_cash_and_bear_rebalance_only"
   },
-  "total_decisions": 677,
-  "total_scored": 1129,
+  "total_decisions": 702,
+  "total_scored": 1200,
   "watch_markets": [
     "KRW-BTC",
     "KRW-COW",
@@ -440,30 +440,30 @@
       ],
       "contributed_krw": 10100000.0,
       "cash_krw": 4394021.0,
-      "holdings_krw": 5580233.0,
-      "equity_krw": 9974254.0,
-      "net_profit_krw": -125746.0,
-      "return_pct": -1.25,
-      "drawdown_pct": 2.4,
-      "cash_ratio_pct": 44.1,
+      "holdings_krw": 5663052.0,
+      "equity_krw": 10057073.0,
+      "net_profit_krw": -42927.0,
+      "return_pct": -0.42,
+      "drawdown_pct": 1.59,
+      "cash_ratio_pct": 43.7,
       "base_krw": 10000000.0,
       "next_up_krw": 11000000.0,
       "next_down_krw": 9000000.0,
-      "buffer_cash_krw": 0.0,
+      "buffer_cash_krw": 57073.0,
       "step_ups": 0,
       "step_downs": 0,
       "dd_stage": "NORMAL",
       "dd_mult": 1.0,
       "started_kst": "2026-12-31 07:12",
-      "elapsed_hours": 31.6,
-      "elapsed_ticks_4h": 7,
+      "elapsed_hours": 32.7,
+      "elapsed_ticks_4h": 8,
       "positions": [
         {
           "market": "KRW-BTC",
           "role": "core",
           "qty": 0.02429702,
           "avg_entry": 67217440.8,
-          "snap_price": 66517000.0,
+          "snap_price": 66773000.0,
           "target_w_pct": 15.8
         },
         {
@@ -471,7 +471,7 @@
           "role": "core",
           "qty": 0.63668113,
           "avg_entry": 2144428.8,
-          "snap_price": 2157000.0,
+          "snap_price": 2171000.0,
           "target_w_pct": 14.2
         },
         {
@@ -479,7 +479,7 @@
           "role": "alt_rotation",
           "qty": 367.37951172,
           "avg_entry": 3418.38,
-          "snap_price": 3437.0,
+          "snap_price": 3528.0,
           "target_w_pct": 9.8
         },
         {
@@ -487,16 +487,16 @@
           "role": "alt_rotation",
           "qty": 7462.53559877,
           "avg_entry": 100.05,
-          "snap_price": 104.0,
-          "target_w_pct": 8.7
+          "snap_price": 108.0,
+          "target_w_pct": 8.6
         },
         {
           "market": "KRW-PIEVERSE",
           "role": "alt_rotation",
           "qty": 97.86518123,
           "avg_entry": 5598.47,
-          "snap_price": 5640.0,
-          "target_w_pct": 5.5
+          "snap_price": 5685.0,
+          "target_w_pct": 5.6
         }
       ]
     },
@@ -559,12 +559,12 @@
       ],
       "contributed_krw": 10100000.0,
       "cash_krw": 8805433.0,
-      "holdings_krw": 1145483.0,
-      "equity_krw": 9950916.0,
-      "net_profit_krw": -149084.0,
-      "return_pct": -1.48,
-      "drawdown_pct": 1.92,
-      "cash_ratio_pct": 88.5,
+      "holdings_krw": 1169290.0,
+      "equity_krw": 9974723.0,
+      "net_profit_krw": -125277.0,
+      "return_pct": -1.24,
+      "drawdown_pct": 1.68,
+      "cash_ratio_pct": 88.3,
       "base_krw": 10000000.0,
       "next_up_krw": 11000000.0,
       "next_down_krw": 9000000.0,
@@ -574,24 +574,24 @@
       "dd_stage": "NORMAL",
       "dd_mult": 1.0,
       "started_kst": "2026-12-31 07:12",
-      "elapsed_hours": 31.6,
-      "elapsed_ticks_4h": 7,
+      "elapsed_hours": 32.7,
+      "elapsed_ticks_4h": 8,
       "positions": [
         {
           "market": "KRW-COW",
           "role": "alt_rotation",
           "qty": 3585.73424155,
           "avg_entry": 180.09,
-          "snap_price": 182.0,
-          "target_w_pct": 6.5
+          "snap_price": 185.0,
+          "target_w_pct": 6.4
         },
         {
           "market": "KRW-NEAR",
           "role": "alt_rotation",
           "qty": 143.40403027,
           "avg_entry": 3519.76,
-          "snap_price": 3437.0,
-          "target_w_pct": 3.1
+          "snap_price": 3528.0,
+          "target_w_pct": 3.2
         }
       ]
     },
@@ -810,30 +810,30 @@
       ],
       "contributed_krw": 10100000.0,
       "cash_krw": 9792106.0,
-      "holdings_krw": 270707.0,
-      "equity_krw": 10062812.0,
-      "net_profit_krw": -37188.0,
-      "return_pct": -0.37,
-      "drawdown_pct": 0.37,
+      "holdings_krw": 275169.0,
+      "equity_krw": 10067275.0,
+      "net_profit_krw": -32725.0,
+      "return_pct": -0.32,
+      "drawdown_pct": 0.33,
       "cash_ratio_pct": 97.3,
       "base_krw": 10000000.0,
       "next_up_krw": 11000000.0,
       "next_down_krw": 9000000.0,
-      "buffer_cash_krw": 62812.0,
+      "buffer_cash_krw": 67275.0,
       "step_ups": 0,
       "step_downs": 0,
       "dd_stage": "NORMAL",
       "dd_mult": 1.0,
       "started_kst": "2026-12-31 07:12",
-      "elapsed_hours": 31.6,
-      "elapsed_ticks_4h": 7,
+      "elapsed_hours": 32.7,
+      "elapsed_ticks_4h": 8,
       "positions": [
         {
           "market": "KRW-COW",
           "role": "alt_rotation",
           "qty": 1487.40111592,
           "avg_entry": 180.09,
-          "snap_price": 182.0,
+          "snap_price": 185.0,
           "target_w_pct": 2.7
         }
       ]
@@ -897,30 +897,30 @@
       ],
       "contributed_krw": 10100000.0,
       "cash_krw": 9859655.0,
-      "holdings_krw": 213131.0,
-      "equity_krw": 10072786.0,
-      "net_profit_krw": -27214.0,
-      "return_pct": -0.27,
-      "drawdown_pct": 0.27,
-      "cash_ratio_pct": 97.9,
+      "holdings_krw": 216644.0,
+      "equity_krw": 10076299.0,
+      "net_profit_krw": -23701.0,
+      "return_pct": -0.23,
+      "drawdown_pct": 0.24,
+      "cash_ratio_pct": 97.8,
       "base_krw": 10000000.0,
       "next_up_krw": 11000000.0,
       "next_down_krw": 9000000.0,
-      "buffer_cash_krw": 72786.0,
+      "buffer_cash_krw": 76299.0,
       "step_ups": 0,
       "step_downs": 0,
       "dd_stage": "NORMAL",
       "dd_mult": 1.0,
       "started_kst": "2026-12-31 07:12",
-      "elapsed_hours": 31.6,
-      "elapsed_ticks_4h": 7,
+      "elapsed_hours": 32.7,
+      "elapsed_ticks_4h": 8,
       "positions": [
         {
           "market": "KRW-COW",
           "role": "alt_rotation",
           "qty": 1171.05087858,
           "avg_entry": 180.09,
-          "snap_price": 182.0,
+          "snap_price": 185.0,
           "target_w_pct": 2.1
         }
       ]
@@ -984,30 +984,30 @@
       ],
       "contributed_krw": 10100000.0,
       "cash_krw": 9968000.0,
-      "holdings_krw": 133333.0,
-      "equity_krw": 10101333.0,
-      "net_profit_krw": 1333.0,
-      "return_pct": 0.01,
+      "holdings_krw": 135531.0,
+      "equity_krw": 10103531.0,
+      "net_profit_krw": 3531.0,
+      "return_pct": 0.04,
       "drawdown_pct": 0.0,
       "cash_ratio_pct": 98.7,
       "base_krw": 10000000.0,
       "next_up_krw": 11000000.0,
       "next_down_krw": 9000000.0,
-      "buffer_cash_krw": 101333.0,
+      "buffer_cash_krw": 103531.0,
       "step_ups": 0,
       "step_downs": 0,
       "dd_stage": "NORMAL",
       "dd_mult": 1.0,
       "started_kst": "2026-12-31 07:12",
-      "elapsed_hours": 31.6,
-      "elapsed_ticks_4h": 7,
+      "elapsed_hours": 32.7,
+      "elapsed_ticks_4h": 8,
       "positions": [
         {
           "market": "KRW-COW",
           "role": "alt_rotation",
           "qty": 732.60054963,
           "avg_entry": 180.09,
-          "snap_price": 182.0,
+          "snap_price": 185.0,
           "target_w_pct": 1.3
         }
       ]
@@ -1071,30 +1071,30 @@
       ],
       "contributed_krw": 10100000.0,
       "cash_krw": 9968000.0,
-      "holdings_krw": 133333.0,
-      "equity_krw": 10101333.0,
-      "net_profit_krw": 1333.0,
-      "return_pct": 0.01,
+      "holdings_krw": 135531.0,
+      "equity_krw": 10103531.0,
+      "net_profit_krw": 3531.0,
+      "return_pct": 0.04,
       "drawdown_pct": 0.0,
       "cash_ratio_pct": 98.7,
       "base_krw": 10000000.0,
       "next_up_krw": 11000000.0,
       "next_down_krw": 9000000.0,
-      "buffer_cash_krw": 101333.0,
+      "buffer_cash_krw": 103531.0,
       "step_ups": 0,
       "step_downs": 0,
       "dd_stage": "NORMAL",
       "dd_mult": 1.0,
       "started_kst": "2026-12-31 07:12",
-      "elapsed_hours": 31.6,
-      "elapsed_ticks_4h": 7,
+      "elapsed_hours": 32.7,
+      "elapsed_ticks_4h": 8,
       "positions": [
         {
           "market": "KRW-COW",
           "role": "alt_rotation",
           "qty": 732.60054963,
           "avg_entry": 180.09,
-          "snap_price": 182.0,
+          "snap_price": 185.0,
           "target_w_pct": 1.3
         }
       ]
@@ -1158,30 +1158,30 @@
       ],
       "contributed_krw": 10100000.0,
       "cash_krw": 9968000.0,
-      "holdings_krw": 133333.0,
-      "equity_krw": 10101333.0,
-      "net_profit_krw": 1333.0,
-      "return_pct": 0.01,
+      "holdings_krw": 135531.0,
+      "equity_krw": 10103531.0,
+      "net_profit_krw": 3531.0,
+      "return_pct": 0.04,
       "drawdown_pct": 0.0,
       "cash_ratio_pct": 98.7,
       "base_krw": 10000000.0,
       "next_up_krw": 11000000.0,
       "next_down_krw": 9000000.0,
-      "buffer_cash_krw": 101333.0,
+      "buffer_cash_krw": 103531.0,
       "step_ups": 0,
       "step_downs": 0,
       "dd_stage": "NORMAL",
       "dd_mult": 1.0,
       "started_kst": "2026-12-31 11:38",
-      "elapsed_hours": 27.2,
-      "elapsed_ticks_4h": 6,
+      "elapsed_hours": 28.2,
+      "elapsed_ticks_4h": 7,
       "positions": [
         {
           "market": "KRW-COW",
           "role": "alt_rotation",
           "qty": 732.60054963,
           "avg_entry": 180.09,
-          "snap_price": 182.0,
+          "snap_price": 185.0,
           "target_w_pct": 1.3
         }
       ]
@@ -1244,13 +1244,13 @@
         }
       ],
       "contributed_krw": 10100000.0,
-      "cash_krw": 2527619.0,
-      "holdings_krw": 7424472.0,
-      "equity_krw": 9952091.0,
-      "net_profit_krw": -147909.0,
-      "return_pct": -1.46,
-      "drawdown_pct": 1.48,
-      "cash_ratio_pct": 25.4,
+      "cash_krw": 3713407.0,
+      "holdings_krw": 6280439.0,
+      "equity_krw": 9993846.0,
+      "net_profit_krw": -106154.0,
+      "return_pct": -1.05,
+      "drawdown_pct": 1.07,
+      "cash_ratio_pct": 37.2,
       "base_krw": 10000000.0,
       "next_up_krw": 11000000.0,
       "next_down_krw": 9000000.0,
@@ -1260,7 +1260,7 @@
       "dd_stage": "NORMAL",
       "dd_mult": 1.0,
       "started_kst": "2026-12-31 14:11",
-      "elapsed_hours": 24.6,
+      "elapsed_hours": 25.7,
       "elapsed_ticks_4h": 6,
       "positions": [
         {
@@ -1268,16 +1268,16 @@
           "role": "core",
           "qty": 2.31741343,
           "avg_entry": 2188421.8,
-          "snap_price": 2157000.0,
+          "snap_price": 2171000.0,
           "target_w_pct": 50.0
         },
         {
           "market": "KRW-BTC",
           "role": "core",
-          "qty": 0.03648056,
+          "qty": 0.0187099,
           "avg_entry": 68450669.87,
-          "snap_price": 66496000.0,
-          "target_w_pct": 25.0
+          "snap_price": 66774000.0,
+          "target_w_pct": 12.5
         }
       ]
     },
@@ -1340,22 +1340,22 @@
       ],
       "contributed_krw": 10100000.0,
       "cash_krw": 7814715.0,
-      "holdings_krw": 2235880.0,
-      "equity_krw": 10050596.0,
-      "net_profit_krw": -49404.0,
-      "return_pct": -0.49,
-      "drawdown_pct": 0.49,
-      "cash_ratio_pct": 77.8,
+      "holdings_krw": 2247313.0,
+      "equity_krw": 10062028.0,
+      "net_profit_krw": -37972.0,
+      "return_pct": -0.38,
+      "drawdown_pct": 0.38,
+      "cash_ratio_pct": 77.7,
       "base_krw": 10000000.0,
       "next_up_krw": 11000000.0,
       "next_down_krw": 9000000.0,
-      "buffer_cash_krw": 50596.0,
+      "buffer_cash_krw": 62028.0,
       "step_ups": 0,
       "step_downs": 0,
       "dd_stage": "NORMAL",
       "dd_mult": 1.0,
       "started_kst": "2026-12-31 14:11",
-      "elapsed_hours": 24.6,
+      "elapsed_hours": 25.7,
       "elapsed_ticks_4h": 6,
       "positions": [
         {
@@ -1363,7 +1363,7 @@
           "role": "core",
           "qty": 0.69916778,
           "avg_entry": 2192785.69,
-          "snap_price": 2157000.0,
+          "snap_price": 2169000.0,
           "target_w_pct": 15.0
         },
         {
@@ -1371,16 +1371,16 @@
           "role": "core",
           "qty": 0.01094465,
           "avg_entry": 68619614.16,
-          "snap_price": 66496000.0,
-          "target_w_pct": 7.5
+          "snap_price": 66774000.0,
+          "target_w_pct": 3.8
         }
       ]
     }
   ],
   "runtime": {
     "started_kst": "2026-12-31 07:12",
-    "elapsed_hours": 31.6,
-    "elapsed_ticks_4h": 7
+    "elapsed_hours": 32.7,
+    "elapsed_ticks_4h": 8
   },
   "equity_series": {
     "M0": [
@@ -1573,6 +1573,11 @@
         "ts": "2027-01-01 14:48",
         "eq": 9974254.0,
         "ret_pct": -1.245
+      },
+      {
+        "ts": "2027-01-01 15:53",
+        "eq": 10057073.0,
+        "ret_pct": -0.425
       }
     ],
     "M1": [
@@ -1765,6 +1770,11 @@
         "ts": "2027-01-01 14:48",
         "eq": 9950916.0,
         "ret_pct": -1.476
+      },
+      {
+        "ts": "2027-01-01 15:53",
+        "eq": 9974723.0,
+        "ret_pct": -1.24
       }
     ],
     "M2": [
@@ -1991,6 +2001,11 @@
         "ts": "2027-01-01 14:48",
         "eq": 10062812.0,
         "ret_pct": -0.368
+      },
+      {
+        "ts": "2027-01-01 15:53",
+        "eq": 10067275.0,
+        "ret_pct": -0.324
       }
     ],
     "M5": [
@@ -2183,6 +2198,11 @@
         "ts": "2027-01-01 14:48",
         "eq": 10072786.0,
         "ret_pct": -0.269
+      },
+      {
+        "ts": "2027-01-01 15:53",
+        "eq": 10076299.0,
+        "ret_pct": -0.235
       }
     ],
     "M6": [
@@ -2375,6 +2395,11 @@
         "ts": "2027-01-01 14:48",
         "eq": 10101333.0,
         "ret_pct": 0.013
+      },
+      {
+        "ts": "2027-01-01 15:53",
+        "eq": 10103531.0,
+        "ret_pct": 0.035
       }
     ],
     "M7": [
@@ -2567,6 +2592,11 @@
         "ts": "2027-01-01 14:48",
         "eq": 10101333.0,
         "ret_pct": 0.013
+      },
+      {
+        "ts": "2027-01-01 15:53",
+        "eq": 10103531.0,
+        "ret_pct": 0.035
       }
     ],
     "C1": [
@@ -2724,6 +2754,11 @@
         "ts": "2027-01-01 14:48",
         "eq": 10101333.0,
         "ret_pct": 0.013
+      },
+      {
+        "ts": "2027-01-01 15:53",
+        "eq": 10103531.0,
+        "ret_pct": 0.035
       }
     ],
     "M8": [
@@ -2861,6 +2896,11 @@
         "ts": "2027-01-01 14:48",
         "eq": 9952091.0,
         "ret_pct": -1.464
+      },
+      {
+        "ts": "2027-01-01 15:53",
+        "eq": 9993846.0,
+        "ret_pct": -1.051
       }
     ],
     "M9": [
@@ -2998,6 +3038,11 @@
         "ts": "2027-01-01 14:48",
         "eq": 10050596.0,
         "ret_pct": -0.489
+      },
+      {
+        "ts": "2027-01-01 15:53",
+        "eq": 10062028.0,
+        "ret_pct": -0.376
       }
     ]
   },
@@ -3005,7 +3050,7 @@
     {
       "market": "KRW-BTC",
       "role": "코어",
-      "snap_price": 66496000.0,
+      "snap_price": 66774000.0,
       "kf_z": 0.6,
       "ann_30d_pct": -207.4,
       "hurdle_pass": false,
@@ -3019,14 +3064,14 @@
         "M6": 0.0,
         "M7": 0.0,
         "C1": 0.0,
-        "M8": 25.0,
-        "M9": 7.5
+        "M8": 12.5,
+        "M9": 3.8
       }
     },
     {
       "market": "KRW-ETH",
       "role": "코어",
-      "snap_price": 2157000.0,
+      "snap_price": 2169000.0,
       "kf_z": 0.94,
       "ann_30d_pct": -44.5,
       "hurdle_pass": false,
@@ -3047,12 +3092,12 @@
     {
       "market": "KRW-STRK",
       "role": "알트",
-      "snap_price": 104.0,
+      "snap_price": 108.0,
       "kf_z": 9.74,
       "ann_30d_pct": 287.7,
       "hurdle_pass": true,
       "weights": {
-        "M0": 8.7,
+        "M0": 8.6,
         "M1": 0.0,
         "M2": 0.0,
         "M3": 0.0,
@@ -3068,13 +3113,13 @@
     {
       "market": "KRW-NEAR",
       "role": "알트",
-      "snap_price": 3437.0,
+      "snap_price": 3528.0,
       "kf_z": 4.74,
       "ann_30d_pct": -228.2,
       "hurdle_pass": false,
       "weights": {
         "M0": 9.8,
-        "M1": 3.1,
+        "M1": 3.2,
         "M2": 0.0,
         "M3": 0.0,
         "M4": 0.0,
@@ -3089,12 +3134,12 @@
     {
       "market": "KRW-PIEVERSE",
       "role": "알트",
-      "snap_price": 5640.0,
+      "snap_price": 5685.0,
       "kf_z": -3.6,
       "ann_30d_pct": 573.0,
       "hurdle_pass": true,
       "weights": {
-        "M0": 5.5,
+        "M0": 5.6,
         "M1": 0.0,
         "M2": 0.0,
         "M3": 0.0,
@@ -3110,13 +3155,13 @@
     {
       "market": "KRW-COW",
       "role": "알트",
-      "snap_price": 182.0,
+      "snap_price": 185.0,
       "kf_z": 5.73,
       "ann_30d_pct": 436.4,
       "hurdle_pass": true,
       "weights": {
         "M0": 0.0,
-        "M1": 6.5,
+        "M1": 6.4,
         "M2": 0.0,
         "M3": 0.0,
         "M4": 2.7,
@@ -3152,6 +3197,18 @@
     }
   ],
   "recent_orders": [
+    {
+      "ts": "2027-01-01 15:53",
+      "slot_key": "M8",
+      "slot": "M8·R7",
+      "market": "KRW-BTC",
+      "side": "SELL",
+      "exec_price": 66760645.2,
+      "notional_krw": 1186381.0,
+      "prev_w_pct": 24.4,
+      "target_w_pct": 12.5,
+      "reason": "일봉 하락(4H 기어) + 4H 상승 → 50% 방어 진입"
+    },
     {
       "ts": "2027-01-01 13:49",
       "slot_key": "C1",
@@ -3499,18 +3556,6 @@
       "prev_w_pct": 0.0,
       "target_w_pct": 1.9,
       "reason": "BTC관문 ON · RS +54.6%p · 14일변동성 9.20% | 정상 주행 (1.0x)"
-    },
-    {
-      "ts": "2026-12-31 13:45",
-      "slot_key": "M1",
-      "slot": "M1·KF5",
-      "market": "KRW-NEAR",
-      "side": "BUY",
-      "exec_price": 3519.76,
-      "notional_krw": 505000.0,
-      "prev_w_pct": 0.0,
-      "target_w_pct": 5.1,
-      "reason": "BTC관문 ON · RS +12.4%p · 14일변동성 1.88% | 정상 주행 (1.0x)"
     }
   ],
   "scorecard": {
@@ -3518,70 +3563,70 @@
       {
         "market_mode": "SIDEWAYS",
         "label": "🟡 횡보 모드",
-        "count": 35,
-        "avg_score": 67.5,
-        "hit_rate_pct": 74.3,
-        "avg_raw_ret": -6.68,
-        "avg_strat_ret": -3.83,
-        "avg_edge_bh": 2.84
+        "count": 52,
+        "avg_score": 66.1,
+        "hit_rate_pct": 75.0,
+        "avg_raw_ret": -5.85,
+        "avg_strat_ret": -3.36,
+        "avg_edge_bh": 2.5
       },
       {
         "market_mode": "BEAR",
         "label": "🔴 하락 모드",
-        "count": 126,
-        "avg_score": 65.8,
-        "hit_rate_pct": 70.6,
-        "avg_raw_ret": -1.93,
-        "avg_strat_ret": -0.82,
-        "avg_edge_bh": 1.11
+        "count": 132,
+        "avg_score": 65.7,
+        "hit_rate_pct": 70.5,
+        "avg_raw_ret": -1.85,
+        "avg_strat_ret": -0.78,
+        "avg_edge_bh": 1.07
       }
     ],
     "horizons": [
       {
         "horizon_hours": 4,
         "label": "+4시간",
-        "count": 577,
-        "avg_score": 61.2,
+        "count": 602,
+        "avg_score": 61.3,
         "core_score": null,
         "alt_score": null,
-        "hit_rate_pct": 59.3,
-        "avg_raw_ret": -0.42,
-        "avg_strat_ret": -0.34,
-        "avg_edge_bh": 0.08,
+        "hit_rate_pct": 58.6,
+        "avg_raw_ret": -0.34,
+        "avg_strat_ret": -0.29,
+        "avg_edge_bh": 0.05,
         "avg_alt_alpha": null
       },
       {
         "horizon_hours": 12,
         "label": "+12시간",
-        "count": 391,
-        "avg_score": 65.2,
+        "count": 414,
+        "avg_score": 65.7,
         "core_score": null,
         "alt_score": null,
-        "hit_rate_pct": 70.8,
-        "avg_raw_ret": -1.89,
-        "avg_strat_ret": -1.12,
-        "avg_edge_bh": 0.78,
+        "hit_rate_pct": 72.0,
+        "avg_raw_ret": -1.67,
+        "avg_strat_ret": -0.99,
+        "avg_edge_bh": 0.68,
         "avg_alt_alpha": null
       },
       {
         "horizon_hours": 24,
         "label": "+1일",
-        "count": 161,
-        "avg_score": 66.2,
+        "count": 184,
+        "avg_score": 65.8,
         "core_score": null,
         "alt_score": null,
-        "hit_rate_pct": 71.4,
-        "avg_raw_ret": -2.96,
-        "avg_strat_ret": -1.48,
-        "avg_edge_bh": 1.49,
+        "hit_rate_pct": 71.7,
+        "avg_raw_ret": -2.98,
+        "avg_strat_ret": -1.51,
+        "avg_edge_bh": 1.47,
         "avg_alt_alpha": null
       }
     ],
     "conclusions": [
-      "최적 평가 시차: +1일 평균 66.2점(적중률 71.4%)으로 가장 높고, +4시간는 61.2점으로 단기 노이즈가 가장 큽니다. 최소 +1일 시야로 판단하는 편이 유리합니다.",
+      "최적 평가 시차: +1일 평균 65.8점(적중률 71.7%)으로 가장 높고, +4시간는 61.3점으로 단기 노이즈가 가장 큽니다. 최소 +1일 시야로 판단하는 편이 유리합니다.",
       "가장 정확한 기어는 '알트 RS÷변동성 (7.5%)'(+1일 평균 95.3점, 단순보유 대비 -2.15%p), 가장 보완이 필요한 구간은 '알트 RS÷변동성 (9.5%)'(평균 18.4점)입니다.",
-      "거시 RISK_OFF 국면(161건): +1일 평균 66.2점, 단순보유 대비 +1.49%p 방어 이득을 냈습니다.",
-      "최근 14일 실시간 진단(+1일): 최근 평균 66.2점 vs 전체 평균 66.2점 → 정상 (전략 유효성 유지 중)"
+      "거시 RISK_OFF 국면(184건): +1일 평균 65.8점, 단순보유 대비 +1.47%p 방어 이득을 냈습니다.",
+      "최근 14일 실시간 진단(+1일): 최근 평균 65.8점 vs 전체 평균 65.8점 → 정상 (전략 유효성 유지 중)"
     ]
   }
 }
